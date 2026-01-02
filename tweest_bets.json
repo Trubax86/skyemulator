@@ -1,0 +1,31 @@
+[
+  {
+    "id": "c4063dae-ca16-4fe2-8f72-485dce107456",
+    "createdAt": "2025-11-14T15:46:45.7613888+01:00",
+    "userName": "Trubax86",
+    "betAmount": 10.00,
+    "potentialWinning": 26.5600000,
+    "totalOdds": 2.65600,
+    "hasRealOdds": true,
+    "selections": [
+      {
+        "eventName": "J. Sinner vs Ben Shelton",
+        "selection": "Prossimo Gol Trasferta",
+        "odds": 1.66,
+        "isRealOdds": false,
+        "source": "Estimate",
+        "eventDate": "2025-11-14T14:00:00"
+      },
+      {
+        "eventName": "New Zealand vs Poland",
+        "selection": "Prossimo Gol Casa",
+        "odds": 1.60,
+        "isRealOdds": false,
+        "source": "Estimate",
+        "eventDate": "2025-11-14T14:00:00"
+      }
+    ],
+    "status": 0,
+    "notes": ""
+  }
+]

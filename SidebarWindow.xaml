@@ -1,0 +1,89 @@
+<Window x:Class="SKYEmulator.SidebarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sidebar Canali"
+        Width="300" 
+        Height="{Binding Source={x:Static SystemParameters.PrimaryScreenHeight}}"
+        Left="-300"
+        Top="0"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize">
+    
+    <Window.Resources>
+        <Storyboard x:Key="ShowSidebar">
+            <DoubleAnimation Storyboard.TargetProperty="Left" 
+                           From="-300" To="0" Duration="0:0:0.3">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetProperty="Opacity" 
+                           From="0" To="1" Duration="0:0:0.3"/>
+        </Storyboard>
+        
+        <Storyboard x:Key="HideSidebar">
+            <DoubleAnimation Storyboard.TargetProperty="Left" 
+                           From="0" To="-300" Duration="0:0:0.3">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseIn"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetProperty="Opacity" 
+                           From="1" To="0" Duration="0:0:0.3"/>
+        </Storyboard>
+    </Window.Resources>
+    
+    <Border Background="#E6000000" CornerRadius="0,10,10,0">
+        <Grid>
+            <!-- Header -->
+            <Border Background="#FF1E88E5" 
+                    Height="60" 
+                    VerticalAlignment="Top"
+                    CornerRadius="0,10,0,0">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" 
+                               VerticalAlignment="Center" 
+                               Margin="20,0">
+                        <TextBlock Text="📺" FontSize="24" Margin="0,0,10,0"/>
+                        <TextBlock Text="Canali IPTV" 
+                                  FontSize="18" 
+                                  FontWeight="Bold" 
+                                  Foreground="White"/>
+                    </StackPanel>
+                    
+                    <!-- Indicatore posizione canale corrente -->
+                    <TextBlock x:Name="PositionIndicator"
+                              Text="🎯 Centro"
+                              FontSize="12"
+                              Foreground="White"
+                              HorizontalAlignment="Right"
+                              VerticalAlignment="Center"
+                              Margin="0,0,20,0"
+                              Opacity="0.8"/>
+                </Grid>
+            </Border>
+            
+            <!-- Lista canali senza scrollbar -->
+            <ScrollViewer x:Name="ChannelScrollViewer" 
+                         Margin="0,60,0,0"
+                         VerticalScrollBarVisibility="Hidden"
+                         HorizontalScrollBarVisibility="Hidden"
+                         CanContentScroll="True">
+                <StackPanel x:Name="ChannelList" Margin="10"/>
+            </ScrollViewer>
+            
+            <!-- Messaggio se nessun canale -->
+            <TextBlock x:Name="NoChannelsMessage"
+                      Text="Nessun canale IPTV caricato"
+                      Foreground="#AAA"
+                      FontSize="14"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"
+                      Visibility="Collapsed"/>
+        </Grid>
+    </Border>
+</Window>

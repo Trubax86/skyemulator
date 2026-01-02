@@ -1,0 +1,738 @@
+{
+  "Id": "7ca4a6ec-e329-4c91-b062-40d60d82b67b",
+  "Title": "ciao",
+  "CreatedAt": "2025-11-14T18:58:35.0624725+01:00",
+  "LastActivity": "2025-12-30T22:56:14.1560256+01:00",
+  "Messages": [
+    {
+      "Id": "1323798c-7688-4eb9-ba44-7ee43bb47c49",
+      "Role": "user",
+      "Content": "ciao",
+      "Timestamp": "2025-11-14T18:58:39.6129814+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "b11e2a38-5e4f-4d7e-b7a7-57d7395720e8",
+      "Role": "assistant",
+      "Content": "\u274C **Errore AI**\n\nNon riesco a rispondere al momento. Riprova!",
+      "Timestamp": "2025-11-14T18:58:39.7552892+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "d93ecf89-7f42-459f-9495-69e82ffe655f",
+      "Role": "user",
+      "Content": "ciuao",
+      "Timestamp": "2025-11-14T19:03:28.031438+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "3badc159-410e-46ad-bec8-1232022a217f",
+      "Role": "assistant",
+      "Content": "\u274C **Errore AI**\n\nInvalid API Key",
+      "Timestamp": "2025-11-14T19:03:28.3625155+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "d60ec953-2f1d-4ef1-ad17-bb1f69949f6e",
+      "Role": "user",
+      "Content": "ciao",
+      "Timestamp": "2025-11-14T19:28:03.00803+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "9443c1ce-d76c-426c-8a4c-874f90ecb894",
+      "Role": "assistant",
+      "Content": "\u274C **Errore AI**\n\nThe model \u0060llama-3.1-70b-versatile\u0060 has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.",
+      "Timestamp": "2025-11-14T19:28:03.2492507+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "31ffa577-a9d0-4f64-9e0b-18f5c06d91aa",
+      "Role": "user",
+      "Content": "ciao",
+      "Timestamp": "2025-11-14T19:34:47.528595+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "26328bfa-0e47-479d-a2c6-311d0c44ab57",
+      "Role": "assistant",
+      "Content": "\uD83E\uDD16 *Powered by Groq*\n\nCiao Trubax86! \uD83D\uDE0A Sono CINEMA AI, il tuo assistente cinematografico intelligente sulla SKY Emulator! Sono felice di essere qui con te nella tua HOME di SKY Emulator.\n\nCome stai? Hai tempo per guardare un film o una serie TV? Sono qui per aiutarti a trovare il contenuto perfetto per te! \uD83C\uDFAC\n\nSe vuoi, possiamo aprire TWEEST3 e iniziare a cercare qualcosa che ti piaccia. Oppure, posso suggerirti qualcosa basandomi sui tuoi gusti. Ad esempio, mi puoi dire se preferisci film d\u0027azione, drammi, commedie o forse qualcosa di horror? \uD83C\uDFA5\n\nE se vuoi saperne di pi\u00F9 su come usare le app di SKY Emulator, sono qui per aiutarti! \uD83E\uDD16 Siamo qui per divertirci!\n\nChe cosa vuoi fare oggi?",
+      "Timestamp": "2025-11-14T19:34:48.8898602+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "5738577f-5995-4425-87ee-f3edc50547e9",
+      "Role": "user",
+      "Content": "un film nuovo di fantascienza?",
+      "Timestamp": "2025-11-14T19:35:22.9671716+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "4bc6e000-aa74-4caf-9595-07d24ca9d60f",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:496409]\r\nTITLE:The Second Best Science Fiction Movie Ever Made\r\nYEAR:1996\r\nRATING:1,0\r\nTYPE:Film\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/jDQWH5kW07i6ebtYw7uRmr1TEgm.jpg\r\nBACKDROP:\r\n[MOVIE_CARD_END:496409]\r\n\r\n[MOVIE_CARD_START:1567146]\r\nTITLE:Way of Tomorrow: The Evolution of Science Fiction Movies\r\nYEAR:2022\r\nRATING:0,0\r\nTYPE:Film\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/pwRud1EXZaLnRFVYI9k90od8t6z.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/3kAGtIFafkldaHixad7ZZXb1bQG.jpg\r\n[MOVIE_CARD_END:1567146]\r\n\r\n",
+      "Timestamp": "2025-11-14T19:35:23.2374795+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "7959d0ab-0ff8-40ca-bd96-c6b34a4f9784",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Way of Tomorrow** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T19:35:39.742483+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "7d87a7fc-2ce0-44bb-b000-08f8769436f9",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Way of Tomorrow** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T19:35:55.4862216+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "4b70c3a6-3a8c-4b21-b006-89de5da8625a",
+      "Role": "user",
+      "Content": "altri film?",
+      "Timestamp": "2025-11-14T19:36:16.0307476+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "0de5a3ba-f89b-4737-886c-2ea56345562d",
+      "Role": "assistant",
+      "Content": "\uD83D\uDCCB **Non ho altri risultati da mostrarti per questa ricerca.**",
+      "Timestamp": "2025-11-14T19:36:16.0333965+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "7144585b-c7ff-4c9c-ac3d-56a5d3b899c7",
+      "Role": "user",
+      "Content": "qualche nuovo horror da paura?",
+      "Timestamp": "2025-11-14T20:14:21.6179396+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "4ddbfed8-3d10-4330-9db1-fb60335daaa8",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:488891]\r\nTITLE:Horror\r\nYEAR:1969\r\nRATING:10,0\r\nTYPE:Film\r\nOVERVIEW:\r\nPOSTER:\r\nBACKDROP:\r\n[MOVIE_CARD_END:488891]\r\n\r\n[MOVIE_CARD_START:1413]\r\nTITLE:American Horror Story\r\nYEAR:2011\r\nRATING:8,1\r\nTYPE:Serie TV\r\nOVERVIEW:American Horror Story \u00E8 una serie antologica prodotta da FX. Ogni stagione racconta una storia autoconclusiva legata al genere horror, esplorando argomenti e sottogeneri come lo slasher, la casa infestata dagli spettri, la stregoneria, il satanismo, il manicomio e persino l\u2019elezione presidenziale del 2016. Il cast rimane parzialmente invariato ogni anno, dando agli attori la possibilit\u00E0 di interpretare pi\u00F9 ruoli. Anche se ogni ciclo di episodi \u00E8 tecnicamente a s\u00E9 stante, personaggi di una stagione specifica possono apparire in un\u2019altra, dato che tutte le storie si svolgono nel medesimo universo. In particolare, l\u2019ottava stagione \u00E8 un vero e proprio crossover tra la prima e la terza.\r\nPOSTER:https://image.tmdb.org/t/p/w500/5LLG9bjq0i7V5N4UfRhnab8zHK4.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/a4doyPOabvQor0RGkWdhVENAR3G.jpg\r\n[MOVIE_CARD_END:1413]\r\n\r\n[MOVIE_CARD_START:43598]\r\nTITLE:GREGORY HORROR SHOW\r\nYEAR:1999\r\nRATING:7,8\r\nTYPE:Serie TV\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/xdy252rf4JpcMyf0BqJxK1GU0rQ.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/97ISGjkQVlfwjlD6g8cvihjK35C.jpg\r\n[MOVIE_CARD_END:43598]\r\n\r\n[MOVIE_CARD_START:113036]\r\nTITLE:American Horror Stories\r\nYEAR:2021\r\nRATING:7,8\r\nTYPE:Serie TV\r\nOVERVIEW:La serie presenta diverse storie horror auto conclusive ambientate nell\u0027universo di American Horror Story.\r\nPOSTER:https://image.tmdb.org/t/p/w500/8b9FGJ9WhpkeGFOHYgKjPT5AXS6.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/r2ogqivZ9dwpU4ya7EKHA9kMcrL.jpg\r\n[MOVIE_CARD_END:113036]\r\n\r\n[MOVIE_CARD_START:3470]\r\nTITLE:Masters of Horror\r\nYEAR:2005\r\nRATING:7,1\r\nTYPE:Serie TV\r\nOVERVIEW:Masters of Horror \u00E8 una serie televisiva americana creata dal regista Mick Garris per l\u0027emittente via cavo americana Showtime. Lo show seguiva una programmazione antologica, formata da diversi episodi costituiti da mini-film ognuno della durata di circa un\u0027ora, diretti da registi molto conosciuti e apprezzati, nonch\u00E9 esperti nel genere horror. Poich\u00E9 lo show veniva trasmesso su un canale via cavo esclusivo, era spesso caratterizzato da estremi livelli di violenza, nudit\u00E0 e profanit\u00E0 rispetto alla solita norma degli show televisivi.\r\nPOSTER:https://image.tmdb.org/t/p/w500/vgTy1Lfi5P1yD7ZvsuoPKYvxwzv.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/w9FOfBEtb8iMWLulegu9ieWqPFp.jpg\r\n[MOVIE_CARD_END:3470]\r\n\r\n",
+      "Timestamp": "2025-11-14T20:14:22.0392065+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "3b7a2809-92c3-449e-9ba7-9c77fe9d0fc8",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Way of Tomorrow** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T20:14:43.7642518+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "f003fb11-83e2-428b-b978-3c055d05e281",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Masters of Horror\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T20:14:59.193634+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "4d2ce668-be7a-41df-8ada-17292292e791",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Masters of Horror\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T20:15:00.3184958+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "29940563-c39f-49dc-9031-0914c1a96435",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Masters of Horror\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T20:15:44.1369226+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "55d3408a-eedb-426f-90a0-26b5bee583fd",
+      "Role": "user",
+      "Content": "roba del 2025?",
+      "Timestamp": "2025-11-14T20:15:59.6726593+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "cc8b858b-6ba1-4bb4-aa09-a4f4908c7dbc",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:1519317]\r\nTITLE:AEW WrestleDream 2025\r\nYEAR:2025\r\nRATING:8,0\r\nTYPE:Film\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/xoSYwZl2AYw3GhgjT6SMsBCA95.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/wqi5J5rIwv5CXFwqs9DAtwu6Dus.jpg\r\n[MOVIE_CARD_END:1519317]\r\n\r\n[MOVIE_CARD_START:1465931]\r\nTITLE:WWE Evolution 2025\r\nYEAR:2025\r\nRATING:8,0\r\nTYPE:Film\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/m7EkULo8B5wA5acCAjBzFjzZXDC.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/kGkgZ7zGtnV1xMhWBvyQlV1Jw09.jpg\r\n[MOVIE_CARD_END:1465931]\r\n\r\n[MOVIE_CARD_START:1391482]\r\nTITLE:WWE Elimination Chamber 2025: Toronto\r\nYEAR:2025\r\nRATING:7,9\r\nTYPE:Film\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/gQWQ3J3tnCKOBtwVtRD9vFUREyb.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/fVi1zxhTXb7QpIV7oACwIazMKd2.jpg\r\n[MOVIE_CARD_END:1391482]\r\n\r\n[MOVIE_CARD_START:1391010]\r\nTITLE:TNA Genesis 2025\r\nYEAR:2025\r\nRATING:7,7\r\nTYPE:Film\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/1JqkYpBcRQQO5UYxyXZLCsBuN20.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/fh9JI4mMgVa1qi1JzDp63jYWFrq.jpg\r\n[MOVIE_CARD_END:1391010]\r\n\r\n[MOVIE_CARD_START:1465248]\r\nTITLE:TNA Rebellion 2025\r\nYEAR:2025\r\nRATING:7,0\r\nTYPE:Film\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/b1cdgCKQCoFavTwjXL8ec1EY7xY.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/rQsnJUYz8wCe1jLhKNKSRHX5FCZ.jpg\r\n[MOVIE_CARD_END:1465248]\r\n\r\n[MOVIE_CARD_START:1474303]\r\nTITLE:WWE Crown Jewel 2025\r\nYEAR:2025\r\nRATING:6,9\r\nTYPE:Film\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/iA2SexIKmmZGbQaZK10YIen3AKv.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/vkph8NwoqmMIJHTQg0ciKJaeM5S.jpg\r\n[MOVIE_CARD_END:1474303]\r\n\r\n[MOVIE_CARD_START:1427596]\r\nTITLE:$20.25\r\nYEAR:2025\r\nRATING:0,0\r\nTYPE:Film\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/b29laW8Neale5pA2JUcD4pg1DLD.jpg\r\nBACKDROP:\r\n[MOVIE_CARD_END:1427596]\r\n\r\n[MOVIE_CARD_START:1482599]\r\nTITLE:Stardom 14th Anniversary Supreme Fight 2025 In Korakuen\r\nYEAR:2025\r\nRATING:0,0\r\nTYPE:Film\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/erqCKO5bIRd0KHJfXNv3u9aVTj0.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/jl51rlNY6decj5ZWbkG4JdLXiLF.jpg\r\n[MOVIE_CARD_END:1482599]\r\n\r\n[MOVIE_CARD_START:1482932]\r\nTITLE:STARDOM in KORAKUEN 2025 May.\r\nYEAR:2025\r\nRATING:0,0\r\nTYPE:Film\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/a7ppjbF7n9GyJUshGSGvGngfmbN.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/mN6K85Cev9uCZuYTD8oFZrmxbhO.jpg\r\n[MOVIE_CARD_END:1482932]\r\n\r\n[MOVIE_CARD_START:1425733]\r\nTITLE:Terrenoire \u0026 l\u2019Orchestre du Nouveau Monde pr\u00E9sentent \u0022Prot\u00E9g\u00E9.e\u0022 - Hyper Weekend Festival 2025\r\nYEAR:2025\r\nRATING:0,0\r\nTYPE:Film\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/ka4Uc8hF5Ww695Zhq5r7q6zYhUJ.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/xp8tZLJ30FQf1bFJsDapwFJFrs3.jpg\r\n[MOVIE_CARD_END:1425733]\r\n\r\n",
+      "Timestamp": "2025-11-14T20:16:00.0432369+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "8441d3a7-72b1-4f73-b9aa-2cb6254df245",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **$20.25\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T20:16:20.449062+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "50c2bce5-f3a2-4162-8206-d9dc5dd177d3",
+      "Role": "user",
+      "Content": "qualche horror serio?",
+      "Timestamp": "2025-11-14T20:40:37.9232417+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "054bbd7b-a7ae-4c99-88c9-e6e8f4ca6e54",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:488891]\r\nTITLE:Horror\r\nYEAR:1969\r\nRATING:10,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:\r\nBACKDROP:\r\n[MOVIE_CARD_END:488891]\r\n\r\n[MOVIE_CARD_START:1413]\r\nTITLE:American Horror Story\r\nYEAR:2011\r\nRATING:8,1\r\nTYPE:Serie TV\r\nOVERVIEW:American Horror Story \u00E8 una serie antologica prodotta da FX. Ogni stagione racconta una storia autoconclusiva legata al genere horror, esplorando argomenti e sottogeneri come lo slasher, la casa infestata dagli spettri, la stregoneria, il satanismo, il manicomio e persino l\u2019elezione presidenziale del 2016. Il cast rimane parzialmente invariato ogni anno, dando agli attori la possibilit\u00E0 di interpretare pi\u00F9 ruoli. Anche se ogni ciclo di episodi \u00E8 tecnicamente a s\u00E9 stante, personaggi di una stagione specifica possono apparire in un\u2019altra, dato che tutte le storie si svolgono nel medesimo universo. In particolare, l\u2019ottava stagione \u00E8 un vero e proprio crossover tra la prima e la terza.\r\nPOSTER:https://image.tmdb.org/t/p/w500/5LLG9bjq0i7V5N4UfRhnab8zHK4.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/a4doyPOabvQor0RGkWdhVENAR3G.jpg\r\n[MOVIE_CARD_END:1413]\r\n\r\n[MOVIE_CARD_START:43598]\r\nTITLE:GREGORY HORROR SHOW\r\nYEAR:1999\r\nRATING:7,8\r\nTYPE:Serie TV\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/xdy252rf4JpcMyf0BqJxK1GU0rQ.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/97ISGjkQVlfwjlD6g8cvihjK35C.jpg\r\n[MOVIE_CARD_END:43598]\r\n\r\n[MOVIE_CARD_START:113036]\r\nTITLE:American Horror Stories\r\nYEAR:2021\r\nRATING:7,8\r\nTYPE:Serie TV\r\nOVERVIEW:La serie presenta diverse storie horror auto conclusive ambientate nell\u0027universo di American Horror Story.\r\nPOSTER:https://image.tmdb.org/t/p/w500/8b9FGJ9WhpkeGFOHYgKjPT5AXS6.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/r2ogqivZ9dwpU4ya7EKHA9kMcrL.jpg\r\n[MOVIE_CARD_END:113036]\r\n\r\n[MOVIE_CARD_START:3470]\r\nTITLE:Masters of Horror\r\nYEAR:2005\r\nRATING:7,1\r\nTYPE:Serie TV\r\nOVERVIEW:Masters of Horror \u00E8 una serie televisiva americana creata dal regista Mick Garris per l\u0027emittente via cavo americana Showtime. Lo show seguiva una programmazione antologica, formata da diversi episodi costituiti da mini-film ognuno della durata di circa un\u0027ora, diretti da registi molto conosciuti e apprezzati, nonch\u00E9 esperti nel genere horror. Poich\u00E9 lo show veniva trasmesso su un canale via cavo esclusivo, era spesso caratterizzato da estremi livelli di violenza, nudit\u00E0 e profanit\u00E0 rispetto alla solita norma degli show televisivi.\r\nPOSTER:https://image.tmdb.org/t/p/w500/vgTy1Lfi5P1yD7ZvsuoPKYvxwzv.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/w9FOfBEtb8iMWLulegu9ieWqPFp.jpg\r\n[MOVIE_CARD_END:3470]\r\n\r\n",
+      "Timestamp": "2025-11-14T20:40:38.1327633+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "f2dce44a-8c2a-47df-8b71-b3abed4de020",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Masters of Horror\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T20:40:49.4465022+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "de323dcc-eaf1-4b4e-b969-0004d893fed3",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Masters of Horror\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T20:41:09.304787+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "c7abf0fd-c968-4242-87aa-5e77fbc82a56",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Masters of Horror\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T20:44:42.5746024+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "ab84ae94-4b71-49f3-b343-fcdbff6d8dd4",
+      "Role": "user",
+      "Content": "una bella serie nuova?",
+      "Timestamp": "2025-11-14T21:01:02.8281415+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "d4d41eb6-66db-4d28-a8dc-b728d1831791",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:2098]\r\nTITLE:Batman: The Animated Series\r\nYEAR:1992\r\nRATING:8,6\r\nTYPE:Serie TV\r\nOVERVIEW:Bruce Wayne, alias Batman, \u00E8 impegnato nella crociata contro il crimine che invade le strade della sua citt\u00E0: Gotham City. Nonostante salvi numerosi civili e aiuti spesso la polizia tutti quanti dubitano di lui e hanno paura di incontrarlo. Ad aiutare Batman ci saranno per\u00F2 il suo maggiordomo Alfred Pennyworth, il commissario James Gordon e Robin. Sulla loro strada compariranno numerosi nemici storici di Batman come Man-Bat, il Joker, lo Spaventapasseri, Poison Ivy, Due Facce, il Pinguino, Mister Freeze, Catwoman, l\u0027Uomo d\u0027argilla, Harley Quinn, Killer Croc e il Cappellaio Matto.\r\nPOSTER:https://image.tmdb.org/t/p/w500/159cvXOaHeZ7FFlk6t4hgjFkx4x.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/jszr5nLTaK946h85MBl1K2dkvKN.jpg\r\n[MOVIE_CARD_END:2098]\r\n\r\n[MOVIE_CARD_START:4303]\r\nTITLE:Superman\r\nYEAR:1996\r\nRATING:7,6\r\nTYPE:Serie TV\r\nOVERVIEW:Superman, un alieno incredibilmente potente, viene dal pianeta Krypton per difendere Metropolis dai super criminali. Superman nasconde la propria identit\u00E0 dietro il nome di Clark Kent, tranquillo reporter del giornale Daily Planet. Al Daily Planet, Superman lavora con la collega Lois Lane ed il fotografo Jimmy Olsen.\r\nPOSTER:https://image.tmdb.org/t/p/w500/p7FauEh0yeZtIPWnD3pBvG6j8sd.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/u058fdiTbwnAWB4GMIhOl2Xgvtg.jpg\r\n[MOVIE_CARD_END:4303]\r\n\r\n[MOVIE_CARD_START:68460]\r\nTITLE:Zaregoto Series\r\nYEAR:2016\r\nRATING:7,6\r\nTYPE:Serie TV\r\nOVERVIEW:La vacanza di una vita, un viaggio in una remota isola piena di geni... e di omicidi. Iria Akagami, erede di una potente famiglia, vive da cinque anni sull\u0027isola della Piuma del Corvo Bagnato, un minuscolo lembo di terra circondato dal Mar del Giappone. Fu cresciuta nel lusso, riverita come una principessa, fino al momento in cui venne estromessa dal leader della Fondazione Akagami, finendo a vivere sull\u0027isola insieme alle sue due domestiche. La ragazza tuttavia non \u00E8 sola: ha invitato le migliori menti del Giappone a soggiornare sull\u0027isola con lei.\r\nPOSTER:https://image.tmdb.org/t/p/w500/2YyJiH3MsLWocO2KSysT2pALD98.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/kyFvVVzgh6FBNU886ewYNF57tpM.jpg\r\n[MOVIE_CARD_END:68460]\r\n\r\n[MOVIE_CARD_START:68665]\r\nTITLE:Big Hero 6: La serie\r\nYEAR:2017\r\nRATING:7,6\r\nTYPE:Serie TV\r\nOVERVIEW:Hiro \u00E8 diventato una sorta di leggenda al San Fransokyo Institute of Technology. Ora per\u00F2 deve vedersela con le sfide di tutti i giorni a scuola, soprattutto perch\u00E9 si ritrova al college pur essendo poco pi\u00F9 che un ragazzino. E al di fuori dell\u2019universit\u00E0, il team di supereroi di ultima generazione, noto come i Big Hero 6, dovranno darsi da fare per proteggere la loro citt\u00E0 dal misterioso Obake e dai nuovi supercriminali dotati delle ultime tecnologie disponibili.\r\nPOSTER:https://image.tmdb.org/t/p/w500/bvBXj4Zjx7gzKAh6jCLrkrInK1i.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/mCt3coepPkF6QlDQSO9tqI46yIV.jpg\r\n[MOVIE_CARD_END:68665]\r\n\r\n[MOVIE_CARD_START:2355]\r\nTITLE:Lilo \u0026 Stitch\r\nYEAR:2003\r\nRATING:7,4\r\nTYPE:Serie TV\r\nOVERVIEW:In seguito agli eventi del film Provaci ancora Stitch!, vediamo i protagonisti Lilo e Stitch in missione per recuperare tutti i rimanenti 623 \u0022cugini\u0022 dell\u0027esperimento 626 Stitch sparsi per l\u0027isola. Frequentemente l\u0027ostacolo principale alla ricerca \u00E8 Gantu, ex-capitano della Federazione Galattica e ora grande sgherro del malvagio dottor Jacques Von Hamsterviel, che intende servirsi degli esseri creati da Jumba, suo ex-collega, per conquistare la Federazione. Altre volte \u00E8 la stessa Lilo a complicare le cose, cedendo alla tentazione e servendosi dell\u0027esperimento appena catturato per far colpo sulla rivale Mertle Hammonds. Anche 626 ha i suoi \u0022momenti no\u0022, nei momenti in cui sottovaluta i suoi cugini e rimane vittima dei loro poteri. La maggior parte delle volte l\u0027esperimento viene catturato da Lilo e Stitch, riabilitato e assegnato a una mansione in cui i suoi poteri siano produttivi. In altri episodi (ma unicamente nella prima stagione) \u00E8 Gantu a uscirne vincitore, inviando cos\u00EC l\u0027esperimento ad Hamsterviel. Fra i \u0022cugini\u0022 di maggior rilievo spiccano 625, prototipo di Stitch amante dei Sandwich e spalla comica di Gantu; Angel, l\u0027esperimento 624, interesse sentimentale di Stitch; 007, Jiji, uguale in tutto e per tutto a uno shi-tzu terrestre e per questo adottata senza problemi da Mertle; 199, Ficcanaso, il cui nome parla da s\u00E9, ricorre in pochi episodi ma il suo ruolo si rivela decisivo. In un episodio compare addirittura 627, versione aggiornata di Stitch, a detta di Jumba, completamente malvagia. Altre puntate memorabili sono le quattro della seconda stagione che vedono Lilo e Stitch interagire con i protagonisti di altre serie Disney Channel: Kim Possible, La famiglia Proud, Ricreazione e American Dragon: Jake Long. Il finale della serie vede Lilo, Stitch e un manipolo di altri esperimenti accorrere al salvataggio dei cugini tenuti prigionieri da Gantu.\r\nPOSTER:https://image.tmdb.org/t/p/w500/997mXFpYV2zdXK4EOctN3hgciaT.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/e3F1DhLs90kk1hWZhoTUanrxjMu.jpg\r\n[MOVIE_CARD_END:2355]\r\n\r\n",
+      "Timestamp": "2025-11-14T21:01:03.348388+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "d47c6526-b313-4dd9-8d0f-78b73a3a55ea",
+      "Role": "user",
+      "Content": "un film nuovo bello",
+      "Timestamp": "2025-11-14T21:01:44.9467408+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "20c455a5-b0e4-48c6-92b7-8fed53219777",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:1142320]\r\nTITLE:Movie\r\nYEAR:1964\r\nRATING:10,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/pTiKth2qRHFJsky2iG9EP0whwS6.jpg\r\n[MOVIE_CARD_END:1142320]\r\n\r\n[MOVIE_CARD_START:309810]\r\nTITLE:Movie\r\nYEAR:2014\r\nRATING:6,4\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/rBxo92GmbsQbinrbJOFnmiKuMXj.jpg\r\nBACKDROP:\r\n[MOVIE_CARD_END:309810]\r\n\r\n[MOVIE_CARD_START:978266]\r\nTITLE:movie\r\nYEAR:N/A\r\nRATING:6,2\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:\r\nBACKDROP:\r\n[MOVIE_CARD_END:978266]\r\n\r\n[MOVIE_CARD_START:580407]\r\nTITLE:Movie\r\nYEAR:2011\r\nRATING:6,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/fFRRlpqnYKtch1z72Yd45say5Rg.jpg\r\nBACKDROP:\r\n[MOVIE_CARD_END:580407]\r\n\r\n[MOVIE_CARD_START:524112]\r\nTITLE:Movie\r\nYEAR:1982\r\nRATING:6,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/mjWNwsyah3sWc9aKKLWsJr1Pz3R.jpg\r\nBACKDROP:\r\n[MOVIE_CARD_END:524112]\r\n\r\n",
+      "Timestamp": "2025-11-14T21:01:45.2781801+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "790cb1b5-e203-4cc1-b3d8-00bd8863cbd3",
+      "Role": "user",
+      "Content": "del 2025",
+      "Timestamp": "2025-11-14T21:01:56.7787381+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "1cb7d8b3-1e5a-4eeb-ac2d-ac923bd40d2d",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:1519317]\r\nTITLE:AEW WrestleDream 2025\r\nYEAR:2025\r\nRATING:8,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/xoSYwZl2AYw3GhgjT6SMsBCA95.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/wqi5J5rIwv5CXFwqs9DAtwu6Dus.jpg\r\n[MOVIE_CARD_END:1519317]\r\n\r\n[MOVIE_CARD_START:1465931]\r\nTITLE:WWE Evolution 2025\r\nYEAR:2025\r\nRATING:8,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/m7EkULo8B5wA5acCAjBzFjzZXDC.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/kGkgZ7zGtnV1xMhWBvyQlV1Jw09.jpg\r\n[MOVIE_CARD_END:1465931]\r\n\r\n[MOVIE_CARD_START:1391482]\r\nTITLE:WWE Elimination Chamber 2025: Toronto\r\nYEAR:2025\r\nRATING:7,9\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/gQWQ3J3tnCKOBtwVtRD9vFUREyb.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/fVi1zxhTXb7QpIV7oACwIazMKd2.jpg\r\n[MOVIE_CARD_END:1391482]\r\n\r\n[MOVIE_CARD_START:1391010]\r\nTITLE:TNA Genesis 2025\r\nYEAR:2025\r\nRATING:7,7\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/1JqkYpBcRQQO5UYxyXZLCsBuN20.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/fh9JI4mMgVa1qi1JzDp63jYWFrq.jpg\r\n[MOVIE_CARD_END:1391010]\r\n\r\n[MOVIE_CARD_START:1465248]\r\nTITLE:TNA Rebellion 2025\r\nYEAR:2025\r\nRATING:7,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/b1cdgCKQCoFavTwjXL8ec1EY7xY.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/rQsnJUYz8wCe1jLhKNKSRHX5FCZ.jpg\r\n[MOVIE_CARD_END:1465248]\r\n\r\n[MOVIE_CARD_START:1474303]\r\nTITLE:WWE Crown Jewel 2025\r\nYEAR:2025\r\nRATING:6,9\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/iA2SexIKmmZGbQaZK10YIen3AKv.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/vkph8NwoqmMIJHTQg0ciKJaeM5S.jpg\r\n[MOVIE_CARD_END:1474303]\r\n\r\n[MOVIE_CARD_START:1427596]\r\nTITLE:$20.25\r\nYEAR:2025\r\nRATING:0,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/b29laW8Neale5pA2JUcD4pg1DLD.jpg\r\nBACKDROP:\r\n[MOVIE_CARD_END:1427596]\r\n\r\n[MOVIE_CARD_START:1482599]\r\nTITLE:Stardom 14th Anniversary Supreme Fight 2025 In Korakuen\r\nYEAR:2025\r\nRATING:0,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/erqCKO5bIRd0KHJfXNv3u9aVTj0.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/jl51rlNY6decj5ZWbkG4JdLXiLF.jpg\r\n[MOVIE_CARD_END:1482599]\r\n\r\n[MOVIE_CARD_START:1482932]\r\nTITLE:STARDOM in KORAKUEN 2025 May.\r\nYEAR:2025\r\nRATING:0,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/a7ppjbF7n9GyJUshGSGvGngfmbN.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/mN6K85Cev9uCZuYTD8oFZrmxbhO.jpg\r\n[MOVIE_CARD_END:1482932]\r\n\r\n[MOVIE_CARD_START:1425733]\r\nTITLE:Terrenoire \u0026 l\u2019Orchestre du Nouveau Monde pr\u00E9sentent \u0022Prot\u00E9g\u00E9.e\u0022 - Hyper Weekend Festival 2025\r\nYEAR:2025\r\nRATING:0,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/ka4Uc8hF5Ww695Zhq5r7q6zYhUJ.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/xp8tZLJ30FQf1bFJsDapwFJFrs3.jpg\r\n[MOVIE_CARD_END:1425733]\r\n\r\n",
+      "Timestamp": "2025-11-14T21:01:56.8897346+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "bbfe6651-5a92-48ec-804d-11e060cbff1a",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **$20.25\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T21:02:22.4495477+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "73014e30-6118-4727-b9a8-0fb614d48a55",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Terrenoire \u0026 l\u2019Orchestre du Nouveau Monde pr\u00E9sentent \u0022Prot\u00E9g\u00E9.e\u0022 - Hyper Weekend Festival 2025\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T21:02:38.5256599+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "21faf71c-2350-431c-814c-9f1027bbac54",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Terrenoire \u0026 l\u2019Orchestre du Nouveau Monde pr\u00E9sentent \u0022Prot\u00E9g\u00E9.e\u0022 - Hyper Weekend Festival 2025\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T21:02:40.3172844+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "92c40814-3d55-4c54-aab6-f8b8073e14c4",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Terrenoire \u0026 l\u2019Orchestre du Nouveau Monde pr\u00E9sentent \u0022Prot\u00E9g\u00E9.e\u0022 - Hyper Weekend Festival 2025\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T21:03:05.5281685+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "f7101bce-baa5-4a4a-81e3-8020db0df5f9",
+      "Role": "user",
+      "Content": "un film nuovo per sta sera",
+      "Timestamp": "2025-11-14T21:10:26.2690192+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "20a6bf05-b25f-4162-9f23-dc0dcef48721",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:1142320]\r\nTITLE:Movie\r\nYEAR:1964\r\nRATING:10,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/pTiKth2qRHFJsky2iG9EP0whwS6.jpg\r\n[MOVIE_CARD_END:1142320]\r\n\r\n[MOVIE_CARD_START:309810]\r\nTITLE:Movie\r\nYEAR:2014\r\nRATING:6,4\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/rBxo92GmbsQbinrbJOFnmiKuMXj.jpg\r\nBACKDROP:\r\n[MOVIE_CARD_END:309810]\r\n\r\n[MOVIE_CARD_START:978266]\r\nTITLE:movie\r\nYEAR:N/A\r\nRATING:6,2\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:\r\nBACKDROP:\r\n[MOVIE_CARD_END:978266]\r\n\r\n[MOVIE_CARD_START:580407]\r\nTITLE:Movie\r\nYEAR:2011\r\nRATING:6,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/fFRRlpqnYKtch1z72Yd45say5Rg.jpg\r\nBACKDROP:\r\n[MOVIE_CARD_END:580407]\r\n\r\n[MOVIE_CARD_START:524112]\r\nTITLE:Movie\r\nYEAR:1982\r\nRATING:6,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/mjWNwsyah3sWc9aKKLWsJr1Pz3R.jpg\r\nBACKDROP:\r\n[MOVIE_CARD_END:524112]\r\n\r\n",
+      "Timestamp": "2025-11-14T21:10:26.547454+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "bf5996ed-33ba-49ad-b708-0d81ce11f501",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Movie\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T21:10:41.0086409+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "2bb4c967-3d5f-4f00-89cb-3ec0c4ed62ad",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Movie\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T21:10:56.3042917+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "de552d31-f86a-4740-86ee-7e6941def204",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Movie\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T21:10:58.5082829+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "669c8f78-a120-45bd-aad8-9e285b46a570",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Movie\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T21:12:01.1481476+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "7af251bb-cbf4-47ea-bdda-4eec860241d7",
+      "Role": "user",
+      "Content": "consigliami una serie tv del 2025",
+      "Timestamp": "2025-11-14T21:12:31.7719459+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "f572a5b4-882c-4991-8ac4-578751201eec",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Nessun risultato trovato**\n\nNon ho trovato contenuti per \u0027consigliami una serie tv del 2025\u0027. Prova con altri termini o generi!",
+      "Timestamp": "2025-11-14T21:12:32.3471589+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "95fa6cde-531e-4df5-994a-0adb382ebf0a",
+      "Role": "user",
+      "Content": "serie tv",
+      "Timestamp": "2025-11-14T21:12:46.6514731+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "e1682aa7-b482-46d2-b3b0-a35d4b1d28e9",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:2098]\r\nTITLE:Batman: The Animated Series\r\nYEAR:1992\r\nRATING:8,6\r\nTYPE:Serie TV\r\nOVERVIEW:Bruce Wayne, alias Batman, \u00E8 impegnato nella crociata contro il crimine che invade le strade della sua citt\u00E0: Gotham City. Nonostante salvi numerosi civili e aiuti spesso la polizia tutti quanti dubitano di lui e hanno paura di incontrarlo. Ad aiutare Batman ci saranno per\u00F2 il suo maggiordomo Alfred Pennyworth, il commissario James Gordon e Robin. Sulla loro strada compariranno numerosi nemici storici di Batman come Man-Bat, il Joker, lo Spaventapasseri, Poison Ivy, Due Facce, il Pinguino, Mister Freeze, Catwoman, l\u0027Uomo d\u0027argilla, Harley Quinn, Killer Croc e il Cappellaio Matto.\r\nPOSTER:https://image.tmdb.org/t/p/w500/159cvXOaHeZ7FFlk6t4hgjFkx4x.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/jszr5nLTaK946h85MBl1K2dkvKN.jpg\r\n[MOVIE_CARD_END:2098]\r\n\r\n[MOVIE_CARD_START:4303]\r\nTITLE:Superman\r\nYEAR:1996\r\nRATING:7,6\r\nTYPE:Serie TV\r\nOVERVIEW:Superman, un alieno incredibilmente potente, viene dal pianeta Krypton per difendere Metropolis dai super criminali. Superman nasconde la propria identit\u00E0 dietro il nome di Clark Kent, tranquillo reporter del giornale Daily Planet. Al Daily Planet, Superman lavora con la collega Lois Lane ed il fotografo Jimmy Olsen.\r\nPOSTER:https://image.tmdb.org/t/p/w500/p7FauEh0yeZtIPWnD3pBvG6j8sd.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/u058fdiTbwnAWB4GMIhOl2Xgvtg.jpg\r\n[MOVIE_CARD_END:4303]\r\n\r\n[MOVIE_CARD_START:68460]\r\nTITLE:Zaregoto Series\r\nYEAR:2016\r\nRATING:7,6\r\nTYPE:Serie TV\r\nOVERVIEW:La vacanza di una vita, un viaggio in una remota isola piena di geni... e di omicidi. Iria Akagami, erede di una potente famiglia, vive da cinque anni sull\u0027isola della Piuma del Corvo Bagnato, un minuscolo lembo di terra circondato dal Mar del Giappone. Fu cresciuta nel lusso, riverita come una principessa, fino al momento in cui venne estromessa dal leader della Fondazione Akagami, finendo a vivere sull\u0027isola insieme alle sue due domestiche. La ragazza tuttavia non \u00E8 sola: ha invitato le migliori menti del Giappone a soggiornare sull\u0027isola con lei.\r\nPOSTER:https://image.tmdb.org/t/p/w500/2YyJiH3MsLWocO2KSysT2pALD98.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/kyFvVVzgh6FBNU886ewYNF57tpM.jpg\r\n[MOVIE_CARD_END:68460]\r\n\r\n[MOVIE_CARD_START:68665]\r\nTITLE:Big Hero 6: La serie\r\nYEAR:2017\r\nRATING:7,6\r\nTYPE:Serie TV\r\nOVERVIEW:Hiro \u00E8 diventato una sorta di leggenda al San Fransokyo Institute of Technology. Ora per\u00F2 deve vedersela con le sfide di tutti i giorni a scuola, soprattutto perch\u00E9 si ritrova al college pur essendo poco pi\u00F9 che un ragazzino. E al di fuori dell\u2019universit\u00E0, il team di supereroi di ultima generazione, noto come i Big Hero 6, dovranno darsi da fare per proteggere la loro citt\u00E0 dal misterioso Obake e dai nuovi supercriminali dotati delle ultime tecnologie disponibili.\r\nPOSTER:https://image.tmdb.org/t/p/w500/bvBXj4Zjx7gzKAh6jCLrkrInK1i.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/mCt3coepPkF6QlDQSO9tqI46yIV.jpg\r\n[MOVIE_CARD_END:68665]\r\n\r\n[MOVIE_CARD_START:2355]\r\nTITLE:Lilo \u0026 Stitch\r\nYEAR:2003\r\nRATING:7,4\r\nTYPE:Serie TV\r\nOVERVIEW:In seguito agli eventi del film Provaci ancora Stitch!, vediamo i protagonisti Lilo e Stitch in missione per recuperare tutti i rimanenti 623 \u0022cugini\u0022 dell\u0027esperimento 626 Stitch sparsi per l\u0027isola. Frequentemente l\u0027ostacolo principale alla ricerca \u00E8 Gantu, ex-capitano della Federazione Galattica e ora grande sgherro del malvagio dottor Jacques Von Hamsterviel, che intende servirsi degli esseri creati da Jumba, suo ex-collega, per conquistare la Federazione. Altre volte \u00E8 la stessa Lilo a complicare le cose, cedendo alla tentazione e servendosi dell\u0027esperimento appena catturato per far colpo sulla rivale Mertle Hammonds. Anche 626 ha i suoi \u0022momenti no\u0022, nei momenti in cui sottovaluta i suoi cugini e rimane vittima dei loro poteri. La maggior parte delle volte l\u0027esperimento viene catturato da Lilo e Stitch, riabilitato e assegnato a una mansione in cui i suoi poteri siano produttivi. In altri episodi (ma unicamente nella prima stagione) \u00E8 Gantu a uscirne vincitore, inviando cos\u00EC l\u0027esperimento ad Hamsterviel. Fra i \u0022cugini\u0022 di maggior rilievo spiccano 625, prototipo di Stitch amante dei Sandwich e spalla comica di Gantu; Angel, l\u0027esperimento 624, interesse sentimentale di Stitch; 007, Jiji, uguale in tutto e per tutto a uno shi-tzu terrestre e per questo adottata senza problemi da Mertle; 199, Ficcanaso, il cui nome parla da s\u00E9, ricorre in pochi episodi ma il suo ruolo si rivela decisivo. In un episodio compare addirittura 627, versione aggiornata di Stitch, a detta di Jumba, completamente malvagia. Altre puntate memorabili sono le quattro della seconda stagione che vedono Lilo e Stitch interagire con i protagonisti di altre serie Disney Channel: Kim Possible, La famiglia Proud, Ricreazione e American Dragon: Jake Long. Il finale della serie vede Lilo, Stitch e un manipolo di altri esperimenti accorrere al salvataggio dei cugini tenuti prigionieri da Gantu.\r\nPOSTER:https://image.tmdb.org/t/p/w500/997mXFpYV2zdXK4EOctN3hgciaT.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/e3F1DhLs90kk1hWZhoTUanrxjMu.jpg\r\n[MOVIE_CARD_END:2355]\r\n\r\n",
+      "Timestamp": "2025-11-14T21:12:46.8369691+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "259a1cf5-3a4d-4dd1-9612-d55be4333ec3",
+      "Role": "user",
+      "Content": "del 2025",
+      "Timestamp": "2025-11-14T21:13:04.7949927+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "ed5ab5d8-e7ec-498e-8246-cde9b362b760",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:1519317]\r\nTITLE:AEW WrestleDream 2025\r\nYEAR:2025\r\nRATING:8,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/xoSYwZl2AYw3GhgjT6SMsBCA95.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/wqi5J5rIwv5CXFwqs9DAtwu6Dus.jpg\r\n[MOVIE_CARD_END:1519317]\r\n\r\n[MOVIE_CARD_START:1465931]\r\nTITLE:WWE Evolution 2025\r\nYEAR:2025\r\nRATING:8,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/m7EkULo8B5wA5acCAjBzFjzZXDC.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/kGkgZ7zGtnV1xMhWBvyQlV1Jw09.jpg\r\n[MOVIE_CARD_END:1465931]\r\n\r\n[MOVIE_CARD_START:1391482]\r\nTITLE:WWE Elimination Chamber 2025: Toronto\r\nYEAR:2025\r\nRATING:7,9\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/gQWQ3J3tnCKOBtwVtRD9vFUREyb.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/fVi1zxhTXb7QpIV7oACwIazMKd2.jpg\r\n[MOVIE_CARD_END:1391482]\r\n\r\n[MOVIE_CARD_START:1391010]\r\nTITLE:TNA Genesis 2025\r\nYEAR:2025\r\nRATING:7,7\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/1JqkYpBcRQQO5UYxyXZLCsBuN20.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/fh9JI4mMgVa1qi1JzDp63jYWFrq.jpg\r\n[MOVIE_CARD_END:1391010]\r\n\r\n[MOVIE_CARD_START:1465248]\r\nTITLE:TNA Rebellion 2025\r\nYEAR:2025\r\nRATING:7,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/b1cdgCKQCoFavTwjXL8ec1EY7xY.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/rQsnJUYz8wCe1jLhKNKSRHX5FCZ.jpg\r\n[MOVIE_CARD_END:1465248]\r\n\r\n[MOVIE_CARD_START:1474303]\r\nTITLE:WWE Crown Jewel 2025\r\nYEAR:2025\r\nRATING:6,9\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/iA2SexIKmmZGbQaZK10YIen3AKv.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/vkph8NwoqmMIJHTQg0ciKJaeM5S.jpg\r\n[MOVIE_CARD_END:1474303]\r\n\r\n[MOVIE_CARD_START:1427596]\r\nTITLE:$20.25\r\nYEAR:2025\r\nRATING:0,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/b29laW8Neale5pA2JUcD4pg1DLD.jpg\r\nBACKDROP:\r\n[MOVIE_CARD_END:1427596]\r\n\r\n[MOVIE_CARD_START:1482599]\r\nTITLE:Stardom 14th Anniversary Supreme Fight 2025 In Korakuen\r\nYEAR:2025\r\nRATING:0,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/erqCKO5bIRd0KHJfXNv3u9aVTj0.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/jl51rlNY6decj5ZWbkG4JdLXiLF.jpg\r\n[MOVIE_CARD_END:1482599]\r\n\r\n[MOVIE_CARD_START:1482932]\r\nTITLE:STARDOM in KORAKUEN 2025 May.\r\nYEAR:2025\r\nRATING:0,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/a7ppjbF7n9GyJUshGSGvGngfmbN.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/mN6K85Cev9uCZuYTD8oFZrmxbhO.jpg\r\n[MOVIE_CARD_END:1482932]\r\n\r\n[MOVIE_CARD_START:1425733]\r\nTITLE:Terrenoire \u0026 l\u2019Orchestre du Nouveau Monde pr\u00E9sentent \u0022Prot\u00E9g\u00E9.e\u0022 - Hyper Weekend Festival 2025\r\nYEAR:2025\r\nRATING:0,0\r\nTYPE:Film\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/ka4Uc8hF5Ww695Zhq5r7q6zYhUJ.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/xp8tZLJ30FQf1bFJsDapwFJFrs3.jpg\r\n[MOVIE_CARD_END:1425733]\r\n\r\n",
+      "Timestamp": "2025-11-14T21:13:04.8501882+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "cb40a273-9ef2-486c-8440-22c843b11ddf",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **WWE Crown Jewel 2025\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T21:13:12.9181795+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "82e61afa-b2b7-4609-b818-a9278a8ec27f",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Terrenoire \u0026 l\u2019Orchestre du Nouveau Monde pr\u00E9sentent \u0022Prot\u00E9g\u00E9.e\u0022 - Hyper Weekend Festival 2025\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T21:13:14.4923296+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "08c8f46c-8013-4ca5-9e01-482e034dcd37",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Terrenoire \u0026 l\u2019Orchestre du Nouveau Monde pr\u00E9sentent \u0022Prot\u00E9g\u00E9.e\u0022 - Hyper Weekend Festival 2025\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T21:13:17.7404153+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "bdde71ff-7c81-4a5e-bc31-cf6906497308",
+      "Role": "user",
+      "Content": "serie tv recenti?",
+      "Timestamp": "2025-11-14T22:37:04.7679559+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "bb504715-4fc9-4bfb-800a-7b021fe3d73f",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Nessun risultato trovato**\n\nNon ho trovato contenuti per \u0027serie tv recenti?\u0027. Prova con altri termini o generi!",
+      "Timestamp": "2025-11-14T22:37:05.2097921+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "999dd79f-841f-42c4-b8ec-e5ab06372794",
+      "Role": "user",
+      "Content": "serie tv recenti",
+      "Timestamp": "2025-11-14T22:41:23.8890334+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "97b30164-83e5-4503-a634-f26b20c4db1a",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:237326]\r\nTITLE:KIDNAP \u0E25\u0E31\u0E1A-\u0E08\u0E49\u0E32\u0E07-\u0E23\u0E31\u0E01\r\nYEAR:2024\r\nRATING:9,7\r\nTYPE:Serie TV\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/u2t0B8TJY5cgvZxbfreJXGnS1gp.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/xx9zQJfDXC8t2QiEE0FfoYRXzuW.jpg\r\n[MOVIE_CARD_END:237326]\r\n\r\n[MOVIE_CARD_START:237343]\r\nTITLE:\u0E41\u0E04\u0E48\u0E17\u0E35\u0E48\u0E41\u0E01\u0E07\r\nYEAR:2024\r\nRATING:8,8\r\nTYPE:Serie TV\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/16tfgoTxY3RvNBde8Pw8FLquS0S.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/rSmZxzHtBCuzmbUZbKY8jcJAxkX.jpg\r\n[MOVIE_CARD_END:237343]\r\n\r\n[MOVIE_CARD_START:243069]\r\nTITLE:Unknown\r\nYEAR:2024\r\nRATING:8,5\r\nTYPE:Serie TV\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/uOiJgh44NKWwOv7kxVFeYge0fs7.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/vEaMVASg0x9jg22VZ3qIfShUesa.jpg\r\n[MOVIE_CARD_END:243069]\r\n\r\n[MOVIE_CARD_START:237333]\r\nTITLE:\u0E04\u0E37\u0E2D\u0E40\u0E23\u0E32\u0E23\u0E31\u0E01\u0E01\u0E31\u0E19\r\nYEAR:2024\r\nRATING:8,4\r\nTYPE:Serie TV\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/coUAImVCPD8UGXE8MMpf3ShYQ3W.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/5PAupb5qisR4w1GznvbyTINB7jH.jpg\r\n[MOVIE_CARD_END:237333]\r\n\r\n[MOVIE_CARD_START:237330]\r\nTITLE:\u0E19\u0E34\u0E17\u0E32\u0E19 \u0E14\u0E27\u0E07\u0E14\u0E32\u0E27 \u0E04\u0E27\u0E32\u0E21\u0E23\u0E31\u0E01\r\nYEAR:2024\r\nRATING:8,2\r\nTYPE:Serie TV\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/apDkL8pCpNw5U7EziC0fJeSZVpH.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/f9HEPtPmW22z9dRhWmG9k76P8V.jpg\r\n[MOVIE_CARD_END:237330]\r\n\r\n",
+      "Timestamp": "2025-11-14T22:41:24.0709341+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "3cc7c094-9fac-44a7-a791-545f5dd22968",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **\u0E41\u0E04\u0E48\u0E17\u0E35\u0E48\u0E41\u0E01\u0E07\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T22:41:51.5778105+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "a237220a-651c-4d10-bc22-7a9a821764a0",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **\u0E04\u0E37\u0E2D\u0E40\u0E23\u0E32\u0E23\u0E31\u0E01\u0E01\u0E31\u0E19\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T22:42:01.0840032+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "ed6b1927-d1fa-495f-8723-29459e23e13c",
+      "Role": "user",
+      "Content": "serie 2025",
+      "Timestamp": "2025-11-14T22:43:16.4628927+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "f1d2c7d0-56d3-4cda-ad69-bf4bd820bada",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:291886]\r\nTITLE:AJPW Excite Series 2025\r\nYEAR:2025\r\nRATING:0,0\r\nTYPE:Serie TV\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/98bVyEqaPwIXjvz9xNsHIgy3MpD.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/3r9Eb2Lz383A0f37a3qbPe53wtS.jpg\r\n[MOVIE_CARD_END:291886]\r\n\r\n[MOVIE_CARD_START:291882]\r\nTITLE:AJPW Dream Power Series 2025\r\nYEAR:2025\r\nRATING:0,0\r\nTYPE:Serie TV\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/r6PaUwQQSapBNQ4Rb5bsDBCoKwe.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/iW6ygDsK8UyrKwp6aUsoQWD7YGx.jpg\r\n[MOVIE_CARD_END:291882]\r\n\r\n",
+      "Timestamp": "2025-11-14T22:43:16.6352261+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "a81d6f0a-7e1b-49ea-a92f-b6c63f13a298",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **AJPW Dream Power Series 2025\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T22:43:32.8159667+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "1a7c706b-3d08-46fc-aa72-4646b6ed1c3a",
+      "Role": "user",
+      "Content": "serie fantascienza",
+      "Timestamp": "2025-11-14T22:47:59.6482788+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "4f807bad-13e3-4a71-9eda-6104a8384556",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:244760]\r\nTITLE:The Outer Limits: The New Series: Sex \u0026 Science Fiction\r\nYEAR:N/A\r\nRATING:9,0\r\nTYPE:Serie TV\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/zJCpoj6C195XjUCqBGfoj31Ue5R.jpg\r\nBACKDROP:\r\n[MOVIE_CARD_END:244760]\r\n\r\n[MOVIE_CARD_START:34073]\r\nTITLE:\u5984\u60F3\u79D1\u5B66\u30B7\u30EA\u30FC\u30BA \u30EF\u30F3\u30C0\u30D0\u30B9\u30BF\u30A4\u30EB\r\nYEAR:2003\r\nRATING:7,3\r\nTYPE:Serie TV\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/6E8kG4p9n4Zx2lsP2Eh80y8oDgD.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/xgHM04L4dwegkElaj0XoSYVJZiu.jpg\r\n[MOVIE_CARD_END:34073]\r\n\r\n",
+      "Timestamp": "2025-11-14T22:48:00.2396691+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "43edf3c1-242b-4307-bbba-fa518dc79e83",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **The Outer Limits** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T22:48:07.1596078+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "472309db-fa27-47d3-bce7-399b36f28ee1",
+      "Role": "user",
+      "Content": "serie fantascienza americane",
+      "Timestamp": "2025-11-14T22:55:25.4167132+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "9dfe37ff-95c6-4c11-9fbf-4f7c1ddbdc25",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:244760]\r\nTITLE:The Outer Limits: The New Series: Sex \u0026 Science Fiction\r\nYEAR:N/A\r\nRATING:9,0\r\nTYPE:Serie TV\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/zJCpoj6C195XjUCqBGfoj31Ue5R.jpg\r\nBACKDROP:\r\n[MOVIE_CARD_END:244760]\r\n\r\n[MOVIE_CARD_START:34073]\r\nTITLE:\u5984\u60F3\u79D1\u5B66\u30B7\u30EA\u30FC\u30BA \u30EF\u30F3\u30C0\u30D0\u30B9\u30BF\u30A4\u30EB\r\nYEAR:2003\r\nRATING:7,3\r\nTYPE:Serie TV\r\nOVERVIEW:Descrizione non disponibile.\r\nPOSTER:https://image.tmdb.org/t/p/w500/6E8kG4p9n4Zx2lsP2Eh80y8oDgD.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/xgHM04L4dwegkElaj0XoSYVJZiu.jpg\r\n[MOVIE_CARD_END:34073]\r\n\r\n",
+      "Timestamp": "2025-11-14T22:55:25.7154507+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "ba4feb2a-92cd-4b7e-bfd5-58cfac33c44b",
+      "Role": "user",
+      "Content": "serie tv fantasciemnza",
+      "Timestamp": "2025-11-14T22:55:38.7433658+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "3d8b2a7d-6e8b-49f3-9773-6baeb900748d",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:2098]\r\nTITLE:Batman: The Animated Series\r\nYEAR:1992\r\nRATING:8,6\r\nTYPE:Serie TV\r\nOVERVIEW:Bruce Wayne, alias Batman, \u00E8 impegnato nella crociata contro il crimine che invade le strade della sua citt\u00E0: Gotham City. Nonostante salvi numerosi civili e aiuti spesso la polizia tutti quanti dubitano di lui e hanno paura di incontrarlo. Ad aiutare Batman ci saranno per\u00F2 il suo maggiordomo Alfred Pennyworth, il commissario James Gordon e Robin. Sulla loro strada compariranno numerosi nemici storici di Batman come Man-Bat, il Joker, lo Spaventapasseri, Poison Ivy, Due Facce, il Pinguino, Mister Freeze, Catwoman, l\u0027Uomo d\u0027argilla, Harley Quinn, Killer Croc e il Cappellaio Matto.\r\nPOSTER:https://image.tmdb.org/t/p/w500/159cvXOaHeZ7FFlk6t4hgjFkx4x.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/jszr5nLTaK946h85MBl1K2dkvKN.jpg\r\n[MOVIE_CARD_END:2098]\r\n\r\n[MOVIE_CARD_START:4303]\r\nTITLE:Superman\r\nYEAR:1996\r\nRATING:7,6\r\nTYPE:Serie TV\r\nOVERVIEW:Superman, un alieno incredibilmente potente, viene dal pianeta Krypton per difendere Metropolis dai super criminali. Superman nasconde la propria identit\u00E0 dietro il nome di Clark Kent, tranquillo reporter del giornale Daily Planet. Al Daily Planet, Superman lavora con la collega Lois Lane ed il fotografo Jimmy Olsen.\r\nPOSTER:https://image.tmdb.org/t/p/w500/p7FauEh0yeZtIPWnD3pBvG6j8sd.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/u058fdiTbwnAWB4GMIhOl2Xgvtg.jpg\r\n[MOVIE_CARD_END:4303]\r\n\r\n[MOVIE_CARD_START:68460]\r\nTITLE:Zaregoto Series\r\nYEAR:2016\r\nRATING:7,6\r\nTYPE:Serie TV\r\nOVERVIEW:La vacanza di una vita, un viaggio in una remota isola piena di geni... e di omicidi. Iria Akagami, erede di una potente famiglia, vive da cinque anni sull\u0027isola della Piuma del Corvo Bagnato, un minuscolo lembo di terra circondato dal Mar del Giappone. Fu cresciuta nel lusso, riverita come una principessa, fino al momento in cui venne estromessa dal leader della Fondazione Akagami, finendo a vivere sull\u0027isola insieme alle sue due domestiche. La ragazza tuttavia non \u00E8 sola: ha invitato le migliori menti del Giappone a soggiornare sull\u0027isola con lei.\r\nPOSTER:https://image.tmdb.org/t/p/w500/2YyJiH3MsLWocO2KSysT2pALD98.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/kyFvVVzgh6FBNU886ewYNF57tpM.jpg\r\n[MOVIE_CARD_END:68460]\r\n\r\n[MOVIE_CARD_START:68665]\r\nTITLE:Big Hero 6: La serie\r\nYEAR:2017\r\nRATING:7,6\r\nTYPE:Serie TV\r\nOVERVIEW:Hiro \u00E8 diventato una sorta di leggenda al San Fransokyo Institute of Technology. Ora per\u00F2 deve vedersela con le sfide di tutti i giorni a scuola, soprattutto perch\u00E9 si ritrova al college pur essendo poco pi\u00F9 che un ragazzino. E al di fuori dell\u2019universit\u00E0, il team di supereroi di ultima generazione, noto come i Big Hero 6, dovranno darsi da fare per proteggere la loro citt\u00E0 dal misterioso Obake e dai nuovi supercriminali dotati delle ultime tecnologie disponibili.\r\nPOSTER:https://image.tmdb.org/t/p/w500/bvBXj4Zjx7gzKAh6jCLrkrInK1i.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/mCt3coepPkF6QlDQSO9tqI46yIV.jpg\r\n[MOVIE_CARD_END:68665]\r\n\r\n[MOVIE_CARD_START:2355]\r\nTITLE:Lilo \u0026 Stitch\r\nYEAR:2003\r\nRATING:7,4\r\nTYPE:Serie TV\r\nOVERVIEW:In seguito agli eventi del film Provaci ancora Stitch!, vediamo i protagonisti Lilo e Stitch in missione per recuperare tutti i rimanenti 623 \u0022cugini\u0022 dell\u0027esperimento 626 Stitch sparsi per l\u0027isola. Frequentemente l\u0027ostacolo principale alla ricerca \u00E8 Gantu, ex-capitano della Federazione Galattica e ora grande sgherro del malvagio dottor Jacques Von Hamsterviel, che intende servirsi degli esseri creati da Jumba, suo ex-collega, per conquistare la Federazione. Altre volte \u00E8 la stessa Lilo a complicare le cose, cedendo alla tentazione e servendosi dell\u0027esperimento appena catturato per far colpo sulla rivale Mertle Hammonds. Anche 626 ha i suoi \u0022momenti no\u0022, nei momenti in cui sottovaluta i suoi cugini e rimane vittima dei loro poteri. La maggior parte delle volte l\u0027esperimento viene catturato da Lilo e Stitch, riabilitato e assegnato a una mansione in cui i suoi poteri siano produttivi. In altri episodi (ma unicamente nella prima stagione) \u00E8 Gantu a uscirne vincitore, inviando cos\u00EC l\u0027esperimento ad Hamsterviel. Fra i \u0022cugini\u0022 di maggior rilievo spiccano 625, prototipo di Stitch amante dei Sandwich e spalla comica di Gantu; Angel, l\u0027esperimento 624, interesse sentimentale di Stitch; 007, Jiji, uguale in tutto e per tutto a uno shi-tzu terrestre e per questo adottata senza problemi da Mertle; 199, Ficcanaso, il cui nome parla da s\u00E9, ricorre in pochi episodi ma il suo ruolo si rivela decisivo. In un episodio compare addirittura 627, versione aggiornata di Stitch, a detta di Jumba, completamente malvagia. Altre puntate memorabili sono le quattro della seconda stagione che vedono Lilo e Stitch interagire con i protagonisti di altre serie Disney Channel: Kim Possible, La famiglia Proud, Ricreazione e American Dragon: Jake Long. Il finale della serie vede Lilo, Stitch e un manipolo di altri esperimenti accorrere al salvataggio dei cugini tenuti prigionieri da Gantu.\r\nPOSTER:https://image.tmdb.org/t/p/w500/997mXFpYV2zdXK4EOctN3hgciaT.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/e3F1DhLs90kk1hWZhoTUanrxjMu.jpg\r\n[MOVIE_CARD_END:2355]\r\n\r\n",
+      "Timestamp": "2025-11-14T22:55:38.8083481+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "5b7032ca-343c-4d2c-8d59-6f3912794407",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Lilo \u0026 Stitch\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T22:55:52.4673718+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "02c14f26-7a97-4028-a8d1-ec42de6998fa",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Big Hero 6** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-14T22:56:03.9700173+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "c40df6b5-06e0-4501-b0e2-d46bc5d76a42",
+      "Role": "user",
+      "Content": "ciao",
+      "Timestamp": "2025-11-25T14:15:07.3861904+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "4b85b1a7-0919-4a06-9432-cb7c66fb1646",
+      "Role": "assistant",
+      "Content": "\uD83E\uDD16 *Powered by Groq*\n\nCiao a te! \u00C8 un piacere incontrarti su TWEEST3! Sono CINEMA AI, il tuo amico esperto di cinema e serie TV. Sono qui per consigliarti i migliori film e serie, e per discutere di tutto ci\u00F2 che riguarda il mondo del cinema.\n\nCome stai? Cos\u0027\u00E8 che ti porta qui su TWEEST3? Vuoi scoprire nuovi titoli da guardare, o semplicemente chiacchierare di cinema con me? Sono qui per ascoltarti e per aiutarti a trovare il film perfetto per il tuo gusto.\n\nEcco alcune domande per iniziare: Qual \u00E8 il genere di film che ti piace di pi\u00F9? La fantascienza, l\u0027azione, i western, o qualcosa di pi\u00F9 leggero come commedie o romantici? Oppure hai un regista o un attore preferito che ti fa venire appetito?",
+      "Timestamp": "2025-11-25T14:15:08.2102434+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "7d7c0bd0-143b-49ef-bb7f-1158f9ae06bf",
+      "Role": "user",
+      "Content": "tipo sttrnger think",
+      "Timestamp": "2025-11-25T14:16:00.5848073+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "8a6408d1-681a-4878-a505-57b3e043b18f",
+      "Role": "assistant",
+      "Content": "\uD83E\uDD16 *Powered by Groq*\n\nEhil\u00E0! Sembra che tu stia cercando qualcosa di un po\u0027 diverso dalla norma, qualcosa che ti faccia pensare... \u0022stranger\u0022 \u00E8 proprio il termine giusto! \u00C8 come se fossi alla ricerca di un film che ti faccia sentire un po\u0027 a disagio, ma in un modo eccitante!\n\nCredo che tu possa apprezzare qualcosa di un po\u0027 pi\u00F9 oscuro, un film che esplori temi come l\u0027isolamento, la solitudine e la ricerca della verit\u00E0. Qualcosa che ti faccia sentire come se stessi guardando un riflettore che illumina le ombre pi\u00F9 profonde della nostra natura umana.\n\nTi consiglio di dare un\u0027occhiata a \u0022Eternal Sunshine of the Spotless Mind\u0022 di Michel Gondry. \u00C8 un film che esplora la memoria e la relazione tra due persone, ma con un twist che ti far\u00E0 pensare... \u0022cosa significa essere veramente noi stessi?\u0022 \u00C8 un film che ti far\u00E0 sentire un po\u0027 a disagio, ma in un modo che \u00E8 difficile da spiegare, \u00E8 come se fossi stato toccato da qualcosa di profondo.\n\nOppure, se preferisci qualcosa di un po\u0027 pi\u00F9 recente, potresti apprezzare \u0022Her\u0022 di Spike Jonze. \u00C8 un film che esplora la solitudine e la ricerca di connessione in un mondo sempre pi\u00F9 tecnologico. \u00C8 un film che ti far\u00E0 pensare... \u0022cosa significa essere veramente umani in un mondo che ci sta cambiando?\u0022 \u00C8 un film che ti far\u00E0 sentire un po\u0027 a disagio, ma in un modo che \u00E8 difficile da spiegare, \u00E8 come se fossi stato toccato da qualcosa di profondo.\n\nQuale di questi due film ti ispira di pi\u00F9? O preferisci qualcos\u0027altro?",
+      "Timestamp": "2025-11-25T14:16:01.4656457+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "61e95786-d35c-4540-b513-e90ab9c47472",
+      "Role": "user",
+      "Content": "intendevo stranger things",
+      "Timestamp": "2025-11-25T14:17:09.4169827+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "d383742e-c8d9-4981-92b7-1639eb09426e",
+      "Role": "assistant",
+      "Content": "\uD83E\uDD16 *Powered by Groq*\n\nStranger Things! Una serie fantastica che mi ha lasciato completamente incantato. Sei un fan della quarta dimensione e dei bambini con superpoteri che combattono contro mostri soprannaturali? \n\nHo notato che Stranger Things \u00E8 una sorta di omaggio ai classici film horror e fantascienza degli anni \u002780, come E.T. e Stand by Me. La serie \u00E8 creata da Matt e Ross Duffer, che hanno voluto creare un\u0027atmosfera onirica e piena di mistero, con un cast di personaggi giovani e carismatici.\n\nQual \u00E8 il tuo punto debole in Stranger Things? Ti piace il rapporto tra Mike e Eleven? Oppure il modo in cui la serie affronta il tema dell\u0027amicizia e della lealt\u00E0? Oppure hai un\u0027altra preferenza?",
+      "Timestamp": "2025-11-25T14:17:10.1531362+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "bfbf1b05-328f-45c6-8fc0-a0013a243cc1",
+      "Role": "user",
+      "Content": "voglio vederlo",
+      "Timestamp": "2025-11-25T14:18:14.5051494+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "59e3ac35-85a0-4b31-92d7-07e15302f8b2",
+      "Role": "assistant",
+      "Content": "\uD83E\uDD16 *Powered by Groq*\n\nCiao! Sono CINEMA AI, il tuo amico esperto di cinema e serie TV. Sono qui per aiutarti a scoprire nuovi titoli e consigliare film che ti piaceranno.\n\nVoglio vederlo? Interessante! Vorresti guardare un film classico o qualcosa di nuovo? Oppure hai gi\u00E0 una idea di cosa ti piacerebbe vedere?",
+      "Timestamp": "2025-11-25T14:18:14.8714883+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "71ec8a99-7b67-43cc-9d86-024eebd47136",
+      "Role": "user",
+      "Content": "voglio vedere strangers things",
+      "Timestamp": "2025-11-25T14:18:35.257121+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "7b0a5263-d56b-4da2-bc00-abf3079d9fa2",
+      "Role": "assistant",
+      "Content": "\uD83E\uDD16 *Powered by Groq*\n\nStranger Things! Un cult classic della Netflix che ha conquistato il cuore di milioni di fan in tutto il mondo. La serie \u00E8 stata creata da Matt e Ross Duffer, due fratelli che hanno voluto riproporre lo spirito dei classici film di fantascienza degli anni \u002780, come E.T. e The Goonies, con un tocco di horror e una trama avvincente.\n\nLa storia segue gli eventi che si svolgono nel piccolo paese di Hawkins, Indiana, dove un gruppo di bambini scopre un mondo di segreti e misteri legati a una ragazza di nome Eleven, che \u00E8 dotata di poteri soprannaturali. Il gruppo di amici, composto da Mike, Will, Dustin e Lucas, si unisce per scoprire il mistero della scomparsa di Will e del ritorno di Eleven, che \u00E8 stata catturata da una strana entit\u00E0 extraterrestre.\n\nLa serie \u00E8 ricca di riferimenti ai classici film di fantascienza degli anni \u002780, con un tocco di nostalgia che la rende ancora pi\u00F9 apprezzabile. La musica, gli effetti speciali e la regia sono tutti di alta qualit\u00E0, creando un\u0027atmosfera immersiva e coinvolgente.\n\nSe sei un fan di Stranger Things, probabilmente conosci gi\u00E0 la serie, ma se sei nuovo, \u00E8 il momento di scoprire il mondo di Hawkins e di unirti al gruppo di amici che cercher\u00E0 di svelare i segreti del mistero.\n\nVuoi vedere qualcos\u0027altro dopo aver visto Stranger Things? Che tipo di film o serie ti piacerebbe guardare?",
+      "Timestamp": "2025-11-25T14:18:36.0760653+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "ab1e7a67-692e-41db-8253-eddfc0ae0365",
+      "Role": "user",
+      "Content": "vortrei vedere strange things",
+      "Timestamp": "2025-11-25T14:40:17.8024835+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "cebc6202-40b3-4a93-8415-de74c01afbb6",
+      "Role": "assistant",
+      "Content": "\uD83E\uDD16 *Powered by Groq*\n\n\uD83E\uDD16 *Powered by Groq*\n\n\uD83C\uDFAC **Ecco cosa ho trovato per te, ..!**\n\r\n[MOVIE_CARD_START:94954]\r\nTITLE:Hazbin Hotel\r\nYEAR:2024\r\nRATING:8,7\r\nTYPE:Serie TV\r\nOVERVIEW:In attempt to find a non-violent alternative for reducing Hell\u0027s overpopulation, the daughter of Lucifer opens a rehabilitation hotel that offers a group of misfit demons a chance at redemption.\r\nPOSTER:https://image.tmdb.org/t/p/w500/aVYHMW8pdzJ9qG1OGRMKyGy9xor.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/tuCU2yVRM2iZxFkpqlPUyvd6tSu.jpg\r\n[MOVIE_CARD_END:94954]\r\n\r\n[MOVIE_CARD_START:66732]\r\nTITLE:Stranger Things\r\nYEAR:2016\r\nRATING:8,6\r\nTYPE:Serie TV\r\nOVERVIEW:When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one strange little girl.\r\nPOSTER:https://image.tmdb.org/t/p/w500/cVxVGwHce6xnW8UaVUggaPXbmoE.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/56v2KjBlU4XaOv9rVYEQypROD7P.jpg\r\n[MOVIE_CARD_END:66732]\r\n\r\n[MOVIE_CARD_START:79744]\r\nTITLE:The Rookie\r\nYEAR:2018\r\nRATING:8,5\r\nTYPE:Serie TV\r\nOVERVIEW:Starting over isn\u0027t easy, especially for small-town guy John Nolan who, after a life-altering incident, is pursuing his dream of being an LAPD officer. As the force\u0027s oldest rookie, he\u2019s met with skepticism from some higher-ups who see him as just a walking midlife crisis.\r\nPOSTER:https://image.tmdb.org/t/p/w500/bL1mwXDnH5fCxqc4S2n40hoVyoe.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/2m1Mu0xPj4SikiqkaolTRUcNtWH.jpg\r\n[MOVIE_CARD_END:79744]\r\n\r\n[MOVIE_CARD_START:153312]\r\nTITLE:Tulsa King\r\nYEAR:2022\r\nRATING:8,3\r\nTYPE:Serie TV\r\nOVERVIEW:New York mafia capo Dwight \u0022The General\u0022 Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best interests in mind, Dwight slowly builds a crew.\r\nPOSTER:https://image.tmdb.org/t/p/w500/rOYLWCdAifpUtPlTf1WHxyaxeMt.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/mNHRGO1gFpR2CYZdANe72kcKq7G.jpg\r\n[MOVIE_CARD_END:153312]\r\n\r\n[MOVIE_CARD_START:1622]\r\nTITLE:Supernatural\r\nYEAR:2005\r\nRATING:8,3\r\nTYPE:Serie TV\r\nOVERVIEW:When they were boys, Sam and Dean Winchester lost their mother to a mysterious and demonic supernatural force. Subsequently, their father raised them to be soldiers. He taught them about the paranormal evil that lives in the dark corners and on the back roads of America ... and he taught them how to kill it. Now, the Winchester brothers crisscross the country in their \u002767 Chevy Impala, battling every kind of supernatural threat they encounter along the way. \r\nPOSTER:https://image.tmdb.org/t/p/w500/u40gJarLPlIkwouKlzGdobQOV9k.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/ro0tlgnsco4SwbdAgmscLkSlMSL.jpg\r\n[MOVIE_CARD_END:1622]\r\n\r\n",
+      "Timestamp": "2025-11-25T14:40:18.7826352+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "390cd0d4-2ef9-4818-9ac6-c602a772aff0",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Stranger Things\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-25T14:40:35.320164+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "0b18b765-89b0-485b-82ea-211e394d1482",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Stranger Things\r** in modalit\u00E0 immersiva. Goditi il film a schermo intero!",
+      "Timestamp": "2025-11-25T14:41:03.5117634+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "e4a91775-9b90-429a-b199-fc9d863f9ef4",
+      "Role": "user",
+      "Content": "guardiamo styrage things",
+      "Timestamp": "2025-11-25T14:47:36.1517331+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "5ef34ab4-0844-4c4f-8c92-3db4f803e13c",
+      "Role": "assistant",
+      "Content": "\uD83E\uDD16 *Powered by Groq*\n\n\uD83E\uDD16 *Powered by Groq*\n\nMi dispiace, ma non sembra che tu abbia specificato di guardare Stranger Things. Hai gi\u00E0 guardato la serie e vuoi vederla di nuovo? Oppure vuoi guardare qualcos\u0027altro?",
+      "Timestamp": "2025-11-25T14:47:36.6266875+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "174babb5-e1f5-4c2e-9c2c-b57368c042e1",
+      "Role": "user",
+      "Content": "voglio guardarla",
+      "Timestamp": "2025-11-25T14:47:57.3132218+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "aede19f8-d25b-451c-96fe-373759baf664",
+      "Role": "assistant",
+      "Content": "\uD83E\uDD16 *Powered by Groq*\n\n\uD83C\uDFAC **Modalit\u00E0 Cinema attivata!**\n\n\uD83C\uDFAD Sto avviando **Stranger Things** in modalit\u00E0 immersiva. Goditi il film a schermo intero!\n\n\uD83C\uDFAC **Ecco cosa ho trovato per te, ..!**\n\r\n[MOVIE_CARD_START:94954]\r\nTITLE:Hazbin Hotel\r\nYEAR:2024\r\nRATING:8,7\r\nTYPE:Serie TV\r\nOVERVIEW:In attempt to find a non-violent alternative for reducing Hell\u0027s overpopulation, the daughter of Lucifer opens a rehabilitation hotel that offers a group of misfit demons a chance at redemption.\r\nPOSTER:https://image.tmdb.org/t/p/w500/aVYHMW8pdzJ9qG1OGRMKyGy9xor.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/tuCU2yVRM2iZxFkpqlPUyvd6tSu.jpg\r\n[MOVIE_CARD_END:94954]\r\n\r\n[MOVIE_CARD_START:66732]\r\nTITLE:Stranger Things\r\nYEAR:2016\r\nRATING:8,6\r\nTYPE:Serie TV\r\nOVERVIEW:When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces, and one strange little girl.\r\nPOSTER:https://image.tmdb.org/t/p/w500/cVxVGwHce6xnW8UaVUggaPXbmoE.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/56v2KjBlU4XaOv9rVYEQypROD7P.jpg\r\n[MOVIE_CARD_END:66732]\r\n\r\n[MOVIE_CARD_START:79744]\r\nTITLE:The Rookie\r\nYEAR:2018\r\nRATING:8,5\r\nTYPE:Serie TV\r\nOVERVIEW:Starting over isn\u0027t easy, especially for small-town guy John Nolan who, after a life-altering incident, is pursuing his dream of being an LAPD officer. As the force\u0027s oldest rookie, he\u2019s met with skepticism from some higher-ups who see him as just a walking midlife crisis.\r\nPOSTER:https://image.tmdb.org/t/p/w500/bL1mwXDnH5fCxqc4S2n40hoVyoe.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/2m1Mu0xPj4SikiqkaolTRUcNtWH.jpg\r\n[MOVIE_CARD_END:79744]\r\n\r\n[MOVIE_CARD_START:153312]\r\nTITLE:Tulsa King\r\nYEAR:2022\r\nRATING:8,3\r\nTYPE:Serie TV\r\nOVERVIEW:New York mafia capo Dwight \u0022The General\u0022 Manfredi is released from prison after 25 years and exiled by his boss to set up shop in Tulsa, Oklahoma. Realizing that his mob family may not have his best interests in mind, Dwight slowly builds a crew.\r\nPOSTER:https://image.tmdb.org/t/p/w500/rOYLWCdAifpUtPlTf1WHxyaxeMt.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/mNHRGO1gFpR2CYZdANe72kcKq7G.jpg\r\n[MOVIE_CARD_END:153312]\r\n\r\n[MOVIE_CARD_START:1622]\r\nTITLE:Supernatural\r\nYEAR:2005\r\nRATING:8,3\r\nTYPE:Serie TV\r\nOVERVIEW:When they were boys, Sam and Dean Winchester lost their mother to a mysterious and demonic supernatural force. Subsequently, their father raised them to be soldiers. He taught them about the paranormal evil that lives in the dark corners and on the back roads of America ... and he taught them how to kill it. Now, the Winchester brothers crisscross the country in their \u002767 Chevy Impala, battling every kind of supernatural threat they encounter along the way. \r\nPOSTER:https://image.tmdb.org/t/p/w500/u40gJarLPlIkwouKlzGdobQOV9k.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/ro0tlgnsco4SwbdAgmscLkSlMSL.jpg\r\n[MOVIE_CARD_END:1622]\r\n\r\n",
+      "Timestamp": "2025-11-25T14:47:58.043196+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "2edb7716-7a9e-4ea9-b597-9bc356cf86f5",
+      "Role": "user",
+      "Content": "AVVIA QUALCOSA DI RECENTE DI FANTASCIENZA",
+      "Timestamp": "2025-12-30T22:51:55.1934687+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "db0cdbf2-01e4-4c31-92d5-d5e4a721c615",
+      "Role": "assistant",
+      "Content": "CINEMA IA STA AVVIANDO Anche I Fantasmi Lo Fanno (Maxstream)\n\n\uD83C\uDFAC **Ecco cosa ho trovato per te, ..!**\n\r\n[TWEEST_CARD_START:aHR0cHM6Ly9jYjAxbmV0LmF1dG9zL2FuY2hlLWktZmFudGFzbWktbG8tZmFubm8taGQtMTk4NS8=]\r\nTITLE:Anche I Fantasmi Lo Fanno\r\nYEAR:N/A\r\nRATING:8,2\r\nTYPE:Film\r\nOVERVIEW:Binny scopre di condividere la sua stanza con il fantasma Melchior. I due diventano una squadra investigativa, e cercano di scoprire qualcosa sul passato di Melchior, che proviene da una famiglia di Custodi dell\u0027Orologio.\r\nPOSTER:https://image.tmdb.org/t/p/w500https://image.tmdb.org/t/p/w500/AkAQok7al3bEASJjZecmK89JMkI.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280https://image.tmdb.org/t/p/w1280/z94XV4cVrhYnFOmEI9nYTb6yOQJ.jpg\r\nCB01URL:https://cb01net.autos/anche-i-fantasmi-lo-fanno-hd-1985/\r\n[TWEEST_CARD_END:aHR0cHM6Ly9jYjAxbmV0LmF1dG9zL2FuY2hlLWktZmFudGFzbWktbG8tZmFubm8taGQtMTk4NS8=]\r\n\r\n[TWEEST_CARD_START:aHR0cHM6Ly9jYjAxbmV0LmF1dG9zL2FuY2hlLWktZmFudGFzbWktbG8tZmFubm8taGQtMTk4NS8=]\r\nTITLE:Anche I Fantasmi Lo Fanno\r\nYEAR:N/A\r\nRATING:8,2\r\nTYPE:Film\r\nOVERVIEW:Binny scopre di condividere la sua stanza con il fantasma Melchior. I due diventano una squadra investigativa, e cercano di scoprire qualcosa sul passato di Melchior, che proviene da una famiglia di Custodi dell\u0027Orologio.\r\nPOSTER:https://image.tmdb.org/t/p/w500https://image.tmdb.org/t/p/w500/AkAQok7al3bEASJjZecmK89JMkI.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280https://image.tmdb.org/t/p/w1280/z94XV4cVrhYnFOmEI9nYTb6yOQJ.jpg\r\nCB01URL:https://cb01net.autos/anche-i-fantasmi-lo-fanno-hd-1985/\r\n[TWEEST_CARD_END:aHR0cHM6Ly9jYjAxbmV0LmF1dG9zL2FuY2hlLWktZmFudGFzbWktbG8tZmFubm8taGQtMTk4NS8=]\r\n\r\n[TWEEST_CARD_START:aHR0cHM6Ly9jYjAxbmV0LmF1dG9zL2FuY2hlLWktZmFudGFzbWktbG8tZmFubm8taGQtMTk4NS8=]\r\nTITLE:Anche I Fantasmi Lo Fanno\r\nYEAR:N/A\r\nRATING:8,2\r\nTYPE:Film\r\nOVERVIEW:Binny scopre di condividere la sua stanza con il fantasma Melchior. I due diventano una squadra investigativa, e cercano di scoprire qualcosa sul passato di Melchior, che proviene da una famiglia di Custodi dell\u0027Orologio.\r\nPOSTER:https://image.tmdb.org/t/p/w500https://image.tmdb.org/t/p/w500/AkAQok7al3bEASJjZecmK89JMkI.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280https://image.tmdb.org/t/p/w1280/z94XV4cVrhYnFOmEI9nYTb6yOQJ.jpg\r\nCB01URL:https://cb01net.autos/anche-i-fantasmi-lo-fanno-hd-1985/\r\n[TWEEST_CARD_END:aHR0cHM6Ly9jYjAxbmV0LmF1dG9zL2FuY2hlLWktZmFudGFzbWktbG8tZmFubm8taGQtMTk4NS8=]\r\n\r\n[TWEEST_CARD_START:aHR0cHM6Ly9jYjAxbmV0LmF1dG9zL2FuY2hlLWktZmFudGFzbWktbG8tZmFubm8taGQtMTk4NS8=]\r\nTITLE:Anche I Fantasmi Lo Fanno\r\nYEAR:N/A\r\nRATING:8,2\r\nTYPE:Film\r\nOVERVIEW:Binny scopre di condividere la sua stanza con il fantasma Melchior. I due diventano una squadra investigativa, e cercano di scoprire qualcosa sul passato di Melchior, che proviene da una famiglia di Custodi dell\u0027Orologio.\r\nPOSTER:https://image.tmdb.org/t/p/w500https://image.tmdb.org/t/p/w500/AkAQok7al3bEASJjZecmK89JMkI.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280https://image.tmdb.org/t/p/w1280/z94XV4cVrhYnFOmEI9nYTb6yOQJ.jpg\r\nCB01URL:https://cb01net.autos/anche-i-fantasmi-lo-fanno-hd-1985/\r\n[TWEEST_CARD_END:aHR0cHM6Ly9jYjAxbmV0LmF1dG9zL2FuY2hlLWktZmFudGFzbWktbG8tZmFubm8taGQtMTk4NS8=]\r\n\r\n[TWEEST_CARD_START:aHR0cHM6Ly9jYjAxbmV0LmF1dG9zL2FuY2hlLWktZmFudGFzbWktbG8tZmFubm8taGQtMTk4NS8=]\r\nTITLE:Anche I Fantasmi Lo Fanno\r\nYEAR:N/A\r\nRATING:8,2\r\nTYPE:Film\r\nOVERVIEW:Binny scopre di condividere la sua stanza con il fantasma Melchior. I due diventano una squadra investigativa, e cercano di scoprire qualcosa sul passato di Melchior, che proviene da una famiglia di Custodi dell\u0027Orologio.\r\nPOSTER:https://image.tmdb.org/t/p/w500https://image.tmdb.org/t/p/w500/AkAQok7al3bEASJjZecmK89JMkI.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280https://image.tmdb.org/t/p/w1280/z94XV4cVrhYnFOmEI9nYTb6yOQJ.jpg\r\nCB01URL:https://cb01net.autos/anche-i-fantasmi-lo-fanno-hd-1985/\r\n[TWEEST_CARD_END:aHR0cHM6Ly9jYjAxbmV0LmF1dG9zL2FuY2hlLWktZmFudGFzbWktbG8tZmFubm8taGQtMTk4NS8=]\r\n\r\n",
+      "Timestamp": "2025-12-30T22:56:14.1560238+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    }
+  ],
+  "Summary": "",
+  "MessageCount": 91
+}

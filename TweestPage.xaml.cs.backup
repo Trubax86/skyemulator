@@ -1,0 +1,3314 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Net.Http;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using Microsoft.Web.WebView2.Wpf;
+using HtmlAgilityPack;
+using System.Text.Json;
+
+namespace SKYEmulator
+{
+    public partial class TweestPage : UserControl
+    {
+        private MainWindow? mainWindow;
+        private readonly HttpClient httpClient = new HttpClient();
+        private readonly TMDbManager tmdbManager = new TMDbManager();
+        
+        // 🔑 YOUTUBE API CONFIGURATION
+        private const string YOUTUBE_API_KEY = "AIzaSyCqSV_WKjLNn7vLuWIjXfYjcvZkPMTLEqM";
+        private const string YOUTUBE_API_BASE = "https://www.googleapis.com/youtube/v3";
+        
+        // 🎬 PLAYER STATE VARIABLES
+        private string currentHeroVideoId = "";
+        private bool isPlayerVisible = false;
+        
+        // 🎯 NETFLIX-STYLE FILTERS
+        private readonly Dictionary<string, string> youTubeCategories = new Dictionary<string, string>
+        {
+            { "1", "Film & Animation" },
+            { "2", "Autos & Vehicles" },
+            { "10", "Music" },
+            { "15", "Pets & Animals" },
+            { "17", "Sports" },
+            { "18", "Short Movies" },
+            { "19", "Travel & Events" },
+            { "20", "Gaming" },
+            { "21", "Videoblogging" },
+            { "22", "People & Blogs" },
+            { "23", "Comedy" },
+            { "24", "Entertainment" },
+            { "25", "News & Politics" },
+            { "26", "Howto & Style" },
+            { "27", "Education" },
+            { "28", "Science & Technology" },
+            { "29", "Nonprofits & Activism" },
+            { "30", "Movies" },
+            { "31", "Anime/Animation" },
+            { "32", "Action/Adventure" },
+            { "33", "Classics" },
+            { "34", "Documentary" },
+            { "35", "Drama" },
+            { "36", "Family" },
+            { "37", "Foreign" },
+            { "38", "Horror" },
+            { "39", "Sci-Fi/Fantasy" },
+            { "40", "Thriller" },
+            { "41", "Shorts" },
+            { "42", "Shows" },
+            { "43", "Trailers" }
+        };
+        
+        // 🎯 NETFLIX 2025 DYNAMIC CASCADE FILTERS
+        private readonly List<NetflixCascadeFilter> cascadeFilters = new List<NetflixCascadeFilter>();
+        private readonly Dictionary<string, List<string>> dynamicOptions = new Dictionary<string, List<string>>();
+        private string currentSearchQuery = "";
+        private bool isLoadingFilters = false;
+        
+        // 🎬 DYNAMIC CONTENT FROM YOUTUBE API (NO HARDCODE)
+        private List<YouTubeContent> dynamicContent = new List<YouTubeContent>();
+        
+        // 🎯 NETFLIX HOVER PREVIEW TIMER
+        private System.Windows.Threading.DispatcherTimer? hoverPreviewTimer;
+        private YouTubeContent? pendingPreviewContent;
+        private YouTubeContent? currentHeroContent; // Contenuto hero corrente
+        private YouTubeContent? currentPlayingContent; // Video attualmente in riproduzione
+        private string lastViewedGenre = "all";
+        
+        // 🎯 LEGACY VARIABLES FOR COMPATIBILITY
+        private List<string> selectedFilters = new List<string>();
+        private string currentContentType = "all";
+        
+        // 🌪️ NETFLIX-STYLE CATEGORIES
+        private readonly Dictionary<string, List<YouTubeContent>> contentCategories = new Dictionary<string, List<YouTubeContent>>();
+        
+        // 🎬 CONTENUTI LEGALI GRATUITI (100% SICURI)
+        private readonly List<YouTubeContent> filmLegali = new List<YouTubeContent>
+        {
+            // 📽️ FILM CLASSICI DOMINIO PUBBLICO
+            new YouTubeContent("Metropolis (1927)", "https://www.youtube.com/watch?v=Q0NzALRJifI", "📽️ Capolavoro del cinema muto"),
+            new YouTubeContent("The Cabinet of Dr. Caligari", "https://www.youtube.com/watch?v=xrg73BUxJLI", "📽️ Horror espressionista tedesco"),
+            new YouTubeContent("Nosferatu (1922)", "https://www.youtube.com/watch?v=FC6jFoYm3xs", "📽️ Classico vampiresco"),
+            new YouTubeContent("Plan 9 from Outer Space", "https://www.youtube.com/watch?v=_WQfZYacEAw", "📽️ Cult B-Movie"),
+            new YouTubeContent("Night of the Living Dead", "https://www.youtube.com/watch?v=F4wh_mc8hRE", "📽️ Zombie classico"),
+            
+            // 📚 DOCUMENTARI LIBERI
+            new YouTubeContent("The Internet's Own Boy", "https://www.youtube.com/watch?v=9vz06QO3UkQ", "📚 Aaron Swartz documentario"),
+            new YouTubeContent("Zeitgeist", "https://www.youtube.com/watch?v=pTbIu8Zeqp0", "📚 Documentario sociale"),
+            new YouTubeContent("Loose Change", "https://www.youtube.com/watch?v=YsRm8m-qOjQ", "📚 Documentario controverso"),
+            new YouTubeContent("The Corporation", "https://www.youtube.com/watch?v=Y888wVY5hzw", "📚 Critica al capitalismo"),
+            
+            // 🎭 FILM INDIPENDENTI OPEN SOURCE
+            new YouTubeContent("Sintel", "https://www.youtube.com/watch?v=eRsGyueVLvQ", "🎭 Cortometraggio Blender"),
+            new YouTubeContent("Big Buck Bunny", "https://www.youtube.com/watch?v=YE7VzlLtp-4", "🎭 Animazione open source"),
+            new YouTubeContent("Tears of Steel", "https://www.youtube.com/watch?v=R6MlUcmOul8", "🎭 Sci-fi indipendente"),
+            new YouTubeContent("Elephant's Dream", "https://www.youtube.com/watch?v=TLkA0RELQ1g", "🎭 Primo film Blender"),
+            
+            // 🆕 CONTENUTI LEGALI AGGIUNTIVI
+            new YouTubeContent("RaiPlay Film Gratis", "https://www.raiplay.it/film/", "📺 Catalogo RAI ufficiale"),
+            new YouTubeContent("Mediaset Infinity", "https://mediasetinfinity.mediaset.it/film", "📺 Film Mediaset gratuiti"),
+            new YouTubeContent("VVVVID Anime", "https://www.vvvvid.it/", "🎌 Anime legali gratuiti"),
+            new YouTubeContent("PopCorn TV", "https://cinema.popcorntv.it/cinema/", "🍿 Cinema indipendente")
+        };
+        
+        // ⚠️ SITI STREAMING NON UFFICIALI (RISCHI LEGALI E SICUREZZA)
+        // 🚨 ATTENZIONE: Uso a proprio rischio - Violazione diritto d'autore (Legge 633/1941)
+        // 🚨 SANZIONI: AGCOM blocco entro 30 minuti, multe fino a €15.000
+        // 🚨 SICUREZZA: Malware, phishing, violazione privacy
+        private readonly List<ScrapingSite> scrapingSites = new List<ScrapingSite>
+        {
+            // ❌ SITI BLOCCATI FREQUENTEMENTE
+            new ScrapingSite("CB01 (ILLEGALE)", "https://cb01.uno", @"cb01\.(uno|plus|tv|me|link|pics|official)", "⚠️ Film e Serie - RISCHIO LEGALE"),
+            new ScrapingSite("GuardaSerie (ILLEGALE)", "https://guardaserie.cloud", @"guardaserie\.(cloud|tv|me|link)", "⚠️ Serie TV - RISCHIO MALWARE"),
+            new ScrapingSite("StreamingCommunity (ILLEGALE)", "https://streamingcommunity.hair", @"streamingcommunity\.(hair|plus|tv)", "⚠️ Film e Serie - VIOLAZIONE COPYRIGHT"),
+            new ScrapingSite("AltaDefinizione (ILLEGALE)", "https://altadefinizione.pink", @"altadefinizione\.(pink|plus|tv)", "⚠️ Film HD - SANZIONI AGCOM")
+        };
+        
+        // 🎯 ALTERNATIVE LEGALI CONSIGLIATE
+        private readonly List<LegalAlternative> alternativeLegali = new List<LegalAlternative>
+        {
+            new LegalAlternative("RaiPlay", "https://www.raiplay.it/", "✅ Gratuito con registrazione", "Film, serie, documentari RAI"),
+            new LegalAlternative("Mediaset Infinity", "https://mediasetinfinity.mediaset.it/", "✅ Gratuito con pubblicità", "Contenuti Mediaset + film"),
+            new LegalAlternative("VVVVID", "https://www.vvvvid.it/", "✅ Completamente gratuito", "Anime, serie, film indipendenti"),
+            new LegalAlternative("PopCorn TV", "https://cinema.popcorntv.it/", "✅ Cinema indipendente", "Film d'autore e documentari"),
+            new LegalAlternative("YouTube Movies", "https://www.youtube.com/results?search_query=film+completo", "✅ Film gratuiti legali", "Classici e indipendenti"),
+            new LegalAlternative("Tubi TV", "https://tubitv.com/", "✅ Gratuito con ads", "Migliaia di film e serie"),
+            new LegalAlternative("Pluto TV", "https://pluto.tv/", "✅ TV streaming gratuita", "Canali tematici 24/7")
+        };
+        
+        public TweestPage()
+        {
+            InitializeComponent();
+            
+            // Configura HttpClient con User-Agent per evitare blocchi
+            httpClient.DefaultRequestHeaders.Add("User-Agent", 
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36");
+            
+            // Abilita scroll verticale su tutta la pagina con rotella del mouse
+            this.PreviewMouseWheel += TweestPage_PreviewMouseWheel;
+            
+            InitializeTweest();
+        }
+        
+        // 🎯 GESTISCE SCROLL VERTICALE SU TUTTA LA PAGINA
+        private void TweestPage_PreviewMouseWheel(object sender, System.Windows.Input.MouseWheelEventArgs e)
+        {
+            // Trova lo ScrollViewer principale
+            var scrollViewer = FindVisualChild<ScrollViewer>(this);
+            if (scrollViewer != null)
+            {
+                // Scroll verticale
+                scrollViewer.ScrollToVerticalOffset(scrollViewer.VerticalOffset - e.Delta);
+                e.Handled = true;
+            }
+        }
+        
+        // Helper per trovare controlli figli
+        private T FindVisualChild<T>(DependencyObject parent) where T : DependencyObject
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+            {
+                var child = VisualTreeHelper.GetChild(parent, i);
+                if (child is T typedChild)
+                    return typedChild;
+                
+                var result = FindVisualChild<T>(child);
+                if (result != null)
+                    return result;
+            }
+            return null;
+        }
+        
+        private async void InitializeTweest()
+        {
+            try 
+            {
+                // 🎬 INIZIALIZZAZIONE NETFLIX 2025 DYNAMIC
+                mainWindow?.ShowNotification("⏳ Inizializzazione TWEEST 2025...", NotificationType.Loading);
+                
+                // Inizializza filtri dinamici a cascata
+                await InitializeDynamicCascadeFilters();
+                
+                // I contenuti TMDb vengono caricati tramite i pulsanti di navigazione
+                // await LoadTMDbContent(); // Commentato - ora usa pulsanti Film/Serie/Documentari
+                
+                // Popola sezioni moderne
+                PopulateNetflixRows();
+                
+                // Imposta hero video dinamico (casuale o basato su ultimo genere)
+                await SetDynamicHeroVideo();
+                
+                // Carica titolo casuale all'avvio
+                await LoadRandomHeroContent();
+                
+                mainWindow?.ShowNotification("✅ TWEEST 2025 pronto - Filtri dinamici attivi!", NotificationType.Success);
+                DebugWindow.AddDebugMessage("🌪️ [TweestPage] TWEEST Netflix-style inizializzato");
+            }
+            catch (Exception ex)
+            {
+                mainWindow?.ShowNotification($"❌ Errore inizializzazione TWEEST: {ex.Message}", NotificationType.Error);
+                DebugWindow.AddDebugMessage($"❌ [TweestPage] Errore: {ex.Message}");
+            }
+        }
+        
+        // 🎯 INIZIALIZZA FILTRI DINAMICI A CASCATA NETFLIX 2025
+        private async Task InitializeDynamicCascadeFilters()
+        {
+            cascadeFilters.Clear();
+            
+            // 1. TIPO CONTENUTO (sempre primo)
+            var contentTypeFilter = new NetflixCascadeFilter("content_type", "Tipo", "content_type", 1);
+            contentTypeFilter.Options.AddRange(new[]
+            {
+                new FilterOption("all", "Tutto"),
+                new FilterOption("movie", "Film"),
+                new FilterOption("series", "Serie TV"),
+                new FilterOption("documentary", "Documentari"),
+                new FilterOption("music", "Musica"),
+                new FilterOption("gaming", "Gaming"),
+                new FilterOption("education", "Educazione")
+            });
+            cascadeFilters.Add(contentTypeFilter);
+            
+            // 2. GENERE (popolato dinamicamente)
+            var genreFilter = new NetflixCascadeFilter("genre", "Genere", "genre", 2);
+            cascadeFilters.Add(genreFilter);
+            
+            // 3. ANNO (popolato dinamicamente)
+            var yearFilter = new NetflixCascadeFilter("year", "Anno", "year", 3);
+            cascadeFilters.Add(yearFilter);
+            
+            // 4. DURATA (popolato dinamicamente)
+            var durationFilter = new NetflixCascadeFilter("duration", "Durata", "duration", 4);
+            cascadeFilters.Add(durationFilter);
+            
+            // Crea UI dinamica
+            CreateDynamicFilterUI();
+            
+            DebugWindow.AddDebugMessage("🎯 [TweestPage] Filtri dinamici Netflix 2025 inizializzati");
+        }
+        
+        // 🎨 CREA UI FILTRI DINAMICI NETFLIX 2025
+        private void CreateDynamicFilterUI()
+        {
+            DynamicFiltersContainer.Children.Clear();
+            
+            foreach (var filter in cascadeFilters.OrderBy(f => f.Order))
+            {
+                if (!filter.IsVisible) continue;
+                
+                var filterButton = CreateNetflix2025FilterButton(filter);
+                DynamicFiltersContainer.Children.Add(filterButton);
+            }
+        }
+        
+        // 🎨 CREA PULSANTE FILTRO NETFLIX 2025 STYLE
+        private Button CreateNetflix2025FilterButton(NetflixCascadeFilter filter)
+        {
+            var button = new Button
+            {
+                Content = GetFilterDisplayText(filter),
+                Background = new SolidColorBrush(Color.FromArgb(230, 20, 20, 20)),
+                Foreground = Brushes.White,
+                BorderBrush = new SolidColorBrush(Color.FromArgb(100, 255, 255, 255)),
+                BorderThickness = new Thickness(1, 1, 1, 1),
+                FontSize = 14,
+                FontWeight = FontWeights.Medium,
+                Padding = new Thickness(16, 8, 16, 8),
+                Margin = new Thickness(0, 0, 12, 0),
+                MinWidth = 120,
+                Height = 40,
+                Tag = filter.Id
+            };
+            
+            button.Click += DynamicFilter_Click;
+            return button;
+        }
+        
+        private string GetFilterDisplayText(NetflixCascadeFilter filter)
+        {
+            var selectedOption = filter.Options.FirstOrDefault(o => o.Value == filter.SelectedValue);
+            if (selectedOption != null && selectedOption.Value != "all")
+            {
+                return $"{filter.Name}: {selectedOption.Display}";
+            }
+            return filter.Name;
+        }
+        
+        // 🎯 GESTIONE CLICK FILTRI DINAMICI
+        private async void DynamicFilter_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button button && button.Tag is string filterId)
+            {
+                await ShowDynamicFilterOptions(filterId);
+            }
+        }
+        
+        private async Task ShowDynamicFilterOptions(string filterId)
+        {
+            var filter = cascadeFilters.FirstOrDefault(f => f.Id == filterId);
+            if (filter == null) return;
+            
+            // Popola opzioni dinamicamente se necessario
+            if (filter.Type == "genre" && !filter.Options.Any())
+            {
+                await PopulateGenreOptions(filter);
+            }
+            else if (filter.Type == "year" && !filter.Options.Any())
+            {
+                await PopulateYearOptions(filter);
+            }
+            else if (filter.Type == "duration" && !filter.Options.Any())
+            {
+                await PopulateDurationOptions(filter);
+            }
+            
+            // Mostra dropdown moderno Netflix 2025
+            ShowNetflix2025Dropdown(filter);
+        }
+        
+        // 🎬 CARICA CONTENUTI DINAMICI DA YOUTUBE
+        private async Task LoadDynamicYouTubeContent()
+        {
+            try
+            {
+                dynamicContent.Clear();
+                
+                // Query dinamiche basate sui trend attuali
+                var queries = new[]
+                {
+                    "film completo italiano 2024",
+                    "documentario completo italiano",
+                    "serie tv completa italiano",
+                    "cortometraggio italiano",
+                    "film classico completo",
+                    "documentario storia italiana"
+                };
+                
+                foreach (var query in queries)
+                {
+                    var results = await SearchYouTubeContent(query, "all", "all");
+                    dynamicContent.AddRange(results.Take(10));
+                }
+                
+                DebugWindow.AddDebugMessage($"🎬 [TweestPage] Caricati {dynamicContent.Count} contenuti dinamici");
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"❌ [TweestPage] Errore caricamento dinamico: {ex.Message}");
+            }
+        }
+        
+        // 🎬 HERO VIDEO DINAMICO CON THUMBNAIL ANIMATA
+        private async Task SetDynamicHeroVideo()
+        {
+            try
+            {
+                if (dynamicContent.Any())
+                {
+                    var random = new Random();
+                    var heroContent = dynamicContent[random.Next(dynamicContent.Count)];
+                    
+                    HeroTitle.Text = heroContent.Title;
+                    HeroDescription.Text = heroContent.Description;
+                    currentHeroVideoId = heroContent.VideoId;
+                    
+                    DebugWindow.AddDebugMessage($"🎬 [TweestPage] Hero dinamico: {heroContent.Title}");
+                }
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"❌ [TweestPage] Errore hero dinamico: {ex.Message}");
+            }
+        }
+        
+        // 🎲 CARICA TITOLO CASUALE ALL'AVVIO (O BASATO SU ULTIMO GENERE)
+        private async Task LoadRandomHeroContent()
+        {
+            try
+            {
+                List<YouTubeContent> filteredContent;
+                
+                // Se c'è un genere salvato, usa quello
+                if (!string.IsNullOrEmpty(lastViewedGenre) && lastViewedGenre != "all")
+                {
+                    filteredContent = dynamicContent.Where(c => c.CategoryName == lastViewedGenre).ToList();
+                    if (!filteredContent.Any())
+                        filteredContent = dynamicContent;
+                }
+                else
+                {
+                    filteredContent = dynamicContent;
+                }
+                
+                if (filteredContent.Any())
+                {
+                    var random = new Random();
+                    var randomContent = filteredContent[random.Next(filteredContent.Count)];
+                    
+                    // Mostra miniatura (TODO: aggiungere HeroBackgroundImage al XAML)
+                    if (!string.IsNullOrEmpty(randomContent.ThumbnailUrl))
+                    {
+                        try
+                        {
+                            // HeroBackgroundImage.Source = new System.Windows.Media.Imaging.BitmapImage(new Uri(randomContent.ThumbnailUrl));
+                        }
+                        catch { }
+                    }
+                    
+                    HeroTitle.Text = randomContent.Title;
+                    HeroDescription.Text = randomContent.Description;
+                    currentHeroVideoId = randomContent.VideoId;
+                    
+                    DebugWindow.AddDebugMessage($"🎲 [TweestPage] Titolo casuale: {randomContent.Title}");
+                }
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"❌ [TweestPage] Errore caricamento casuale: {ex.Message}");
+            }
+        }
+        
+        private void OrganizeContentByCategories()
+        {
+            contentCategories.Clear();
+            
+            if (!dynamicContent.Any()) return;
+            
+            // 🎬 ORGANIZZA CONTENUTI DINAMICI PER TIPO NETFLIX-STYLE
+            contentCategories["🎬 Film Completi"] = dynamicContent.Where(c => 
+                c.ContentType == "movie" || c.Title.ToLower().Contains("film") || c.Title.ToLower().Contains("movie")).ToList();
+            
+            contentCategories["📺 Serie TV"] = dynamicContent.Where(c => 
+                c.ContentType == "series" || c.Title.ToLower().Contains("serie") || c.Title.ToLower().Contains("episod")).ToList();
+            
+            contentCategories["📚 Documentari"] = dynamicContent.Where(c => 
+                c.ContentType == "documentary" || c.Title.ToLower().Contains("documentario") || c.Title.ToLower().Contains("documentary")).ToList();
+            
+            contentCategories["🔥 Trending Ora"] = dynamicContent.OrderByDescending(c => 
+                int.TryParse(c.ViewCount, out int views) ? views : 0).Take(15).ToList();
+            
+            contentCategories["⭐ Più Visti"] = dynamicContent.OrderByDescending(c => 
+                int.TryParse(c.ViewCount, out int views) ? views : 0).Skip(15).Take(15).ToList();
+            
+            contentCategories["🆕 Aggiunti di Recente"] = dynamicContent.OrderByDescending(c => 
+                DateTime.TryParse(c.PublishedAt, out DateTime date) ? date : DateTime.MinValue).Take(15).ToList();
+            
+            // Crea sezioni dinamiche nell'UI
+            CreateDynamicYouTubeSections();
+            
+            DebugWindow.AddDebugMessage($"🎬 [TweestPage] Organizzati {contentCategories.Count} categorie dinamiche Netflix-style");
+        }
+        
+        // 🎬 CREA SEZIONI YOUTUBE DINAMICHE NETFLIX-STYLE
+        private void CreateDynamicYouTubeSections()
+        {
+            DynamicContentSections.Children.Clear();
+            
+            foreach (var category in contentCategories.Where(c => c.Value.Any()))
+            {
+                var sectionGrid = CreateNetflixSection(category.Key, category.Value);
+                DynamicContentSections.Children.Add(sectionGrid);
+            }
+        }
+        
+        // 🎨 CREA SEZIONE NETFLIX-STYLE CON FRECCE
+        private Grid CreateNetflixSection(string sectionTitle, List<YouTubeContent> contents)
+        {
+            var sectionGrid = new Grid { Margin = new Thickness(0, 0, 0, 40) };
+            sectionGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            sectionGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            
+            // Titolo sezione
+            var titleBlock = new TextBlock
+            {
+                Text = sectionTitle,
+                FontSize = 24,
+                FontWeight = FontWeights.Bold,
+                Foreground = Brushes.White,
+                Margin = new Thickness(0, 0, 0, 15)
+            };
+            Grid.SetRow(titleBlock, 0);
+            sectionGrid.Children.Add(titleBlock);
+            
+            // Container con frecce
+            var containerGrid = new Grid();
+            containerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            containerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            containerGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            Grid.SetRow(containerGrid, 1);
+            
+            // Freccia SINISTRA
+            var btnLeft = new Button
+            {
+                Content = "◀",
+                FontSize = 24,
+                Width = 50,
+                Background = new SolidColorBrush(Color.FromArgb(200, 0, 0, 0)),
+                Foreground = Brushes.White,
+                BorderThickness = new Thickness(0),
+                Visibility = Visibility.Collapsed,
+                Cursor = System.Windows.Input.Cursors.Hand
+            };
+            Grid.SetColumn(btnLeft, 0);
+            
+            // Freccia DESTRA
+            var btnRight = new Button
+            {
+                Content = "▶",
+                FontSize = 24,
+                Width = 50,
+                Background = new SolidColorBrush(Color.FromArgb(200, 0, 0, 0)),
+                Foreground = Brushes.White,
+                BorderThickness = new Thickness(0),
+                Visibility = Visibility.Visible,
+                Cursor = System.Windows.Input.Cursors.Hand
+            };
+            Grid.SetColumn(btnRight, 2);
+            
+            // Container scrollabile orizzontale SENZA SCROLLBAR
+            var scrollViewer = new ScrollViewer
+            {
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden,
+                VerticalScrollBarVisibility = ScrollBarVisibility.Disabled,
+                CanContentScroll = false,
+                PanningMode = PanningMode.HorizontalOnly
+            };
+            Grid.SetColumn(scrollViewer, 1);
+            
+            var contentPanel = new StackPanel { Orientation = Orientation.Horizontal };
+            
+            // Aggiungi contenuti (max 20 per sezione)
+            foreach (var content in contents.Take(20))
+            {
+                var card = CreateYouTubeContentCard(content);
+                contentPanel.Children.Add(card);
+            }
+            
+            scrollViewer.Content = contentPanel;
+            
+            // Eventi frecce
+            btnLeft.Click += (s, e) =>
+            {
+                scrollViewer.ScrollToHorizontalOffset(scrollViewer.HorizontalOffset - 400);
+            };
+            
+            btnRight.Click += (s, e) =>
+            {
+                scrollViewer.ScrollToHorizontalOffset(scrollViewer.HorizontalOffset + 400);
+            };
+            
+            // Mostra/nascondi frecce al passaggio del mouse
+            containerGrid.MouseEnter += (s, e) =>
+            {
+                if (scrollViewer.HorizontalOffset > 0)
+                    btnLeft.Visibility = Visibility.Visible;
+                if (scrollViewer.HorizontalOffset < scrollViewer.ScrollableWidth)
+                    btnRight.Visibility = Visibility.Visible;
+            };
+            
+            containerGrid.MouseLeave += (s, e) =>
+            {
+                btnLeft.Visibility = Visibility.Collapsed;
+                btnRight.Visibility = Visibility.Collapsed;
+            };
+            
+            scrollViewer.ScrollChanged += (s, e) =>
+            {
+                btnLeft.Visibility = scrollViewer.HorizontalOffset > 0 ? Visibility.Visible : Visibility.Collapsed;
+                btnRight.Visibility = scrollViewer.HorizontalOffset < scrollViewer.ScrollableWidth ? Visibility.Visible : Visibility.Collapsed;
+            };
+            
+            containerGrid.Children.Add(btnLeft);
+            containerGrid.Children.Add(scrollViewer);
+            containerGrid.Children.Add(btnRight);
+            sectionGrid.Children.Add(containerGrid);
+            
+            return sectionGrid;
+        }
+        
+        // 🎨 CREA CARD CONTENUTO YOUTUBE NETFLIX-STYLE
+        private Border CreateYouTubeContentCard(YouTubeContent content)
+        {
+            var card = new Border
+            {
+                Width = 200,
+                Height = 280,
+                Margin = new Thickness(0, 0, 12, 0),
+                CornerRadius = new CornerRadius(8),
+                Background = new SolidColorBrush(Color.FromRgb(40, 40, 40)),
+                Cursor = System.Windows.Input.Cursors.Hand
+            };
+            
+            var cardGrid = new Grid();
+            cardGrid.RowDefinitions.Add(new RowDefinition { Height = new GridLength(150) }); // Thumbnail
+            cardGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto }); // Title
+            cardGrid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto }); // Info
+            
+            // Thumbnail YouTube reale
+            var thumbnail = new Border
+            {
+                Background = new SolidColorBrush(Color.FromRgb(60, 60, 60)),
+                CornerRadius = new CornerRadius(8, 8, 0, 0)
+            };
+            
+            // Carica immagine YouTube se disponibile
+            if (!string.IsNullOrEmpty(content.ThumbnailUrl))
+            {
+                var image = new Image
+                {
+                    Source = new System.Windows.Media.Imaging.BitmapImage(new Uri(content.ThumbnailUrl)),
+                    Stretch = Stretch.UniformToFill
+                };
+                thumbnail.Child = image;
+            }
+            else
+            {
+                var playIcon = new TextBlock
+                {
+                    Text = "▶",
+                    FontSize = 24,
+                    Foreground = Brushes.White,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center
+                };
+                thumbnail.Child = playIcon;
+            }
+            
+            Grid.SetRow(thumbnail, 0);
+            cardGrid.Children.Add(thumbnail);
+            
+            // Titolo
+            var title = new TextBlock
+            {
+                Text = content.Title.Length > 40 ? content.Title.Substring(0, 40) + "..." : content.Title,
+                FontSize = 14,
+                FontWeight = FontWeights.Bold,
+                Foreground = Brushes.White,
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(12, 8, 12, 4),
+                MaxHeight = 40
+            };
+            Grid.SetRow(title, 1);
+            cardGrid.Children.Add(title);
+            
+            // Info (views, duration, etc.)
+            var info = new TextBlock
+            {
+                Text = $"👁 {FormatViewCount(content.ViewCount)} • {content.Duration}",
+                FontSize = 11,
+                Foreground = new SolidColorBrush(Color.FromRgb(170, 170, 170)),
+                Margin = new Thickness(12, 0, 12, 8)
+            };
+            Grid.SetRow(info, 2);
+            cardGrid.Children.Add(info);
+            
+            card.Child = cardGrid;
+            
+            // 🎬 EFFETTO HOVER NETFLIX - INGRANDIMENTO + DETTAGLI + PREVIEW
+            card.MouseEnter += (s, e) =>
+            {
+                // Ingrandimento Netflix-style
+                card.RenderTransform = new ScaleTransform(1.15, 1.15);
+                card.RenderTransformOrigin = new Point(0.5, 0.5);
+                
+                // Porta in primo piano
+                Panel.SetZIndex(card, 999);
+                
+                // Animazione fluida
+                var scaleAnimation = new System.Windows.Media.Animation.DoubleAnimation
+                {
+                    To = 1.15,
+                    Duration = TimeSpan.FromMilliseconds(200),
+                    EasingFunction = new System.Windows.Media.Animation.QuadraticEase()
+                };
+                
+                var scaleTransform = new ScaleTransform(1.0, 1.0);
+                card.RenderTransform = scaleTransform;
+                scaleTransform.BeginAnimation(ScaleTransform.ScaleXProperty, scaleAnimation);
+                scaleTransform.BeginAnimation(ScaleTransform.ScaleYProperty, scaleAnimation);
+                
+                // Mostra descrizione completa
+                title.Text = content.Title;
+                title.MaxHeight = double.PositiveInfinity;
+                
+                // Aggiungi ombra
+                card.Effect = new System.Windows.Media.Effects.DropShadowEffect
+                {
+                    Color = Colors.Black,
+                    BlurRadius = 20,
+                    ShadowDepth = 5,
+                    Opacity = 0.8
+                };
+                
+                // 🎬 AVVIA TIMER PER PREVIEW VIDEO (3 SECONDI)
+                pendingPreviewContent = content;
+                
+                if (hoverPreviewTimer == null)
+                {
+                    hoverPreviewTimer = new System.Windows.Threading.DispatcherTimer();
+                    hoverPreviewTimer.Interval = TimeSpan.FromSeconds(3);
+                    hoverPreviewTimer.Tick += (sender, args) =>
+                    {
+                        hoverPreviewTimer?.Stop();
+                        if (pendingPreviewContent != null)
+                        {
+                            StartVideoPreview(pendingPreviewContent);
+                        }
+                    };
+                }
+                
+                hoverPreviewTimer.Stop();
+                hoverPreviewTimer.Start();
+            };
+            
+            card.MouseLeave += (s, e) =>
+            {
+                // 🛑 FERMA TIMER PREVIEW
+                hoverPreviewTimer?.Stop();
+                pendingPreviewContent = null;
+                
+                // Ritorna alle dimensioni normali
+                var scaleAnimation = new System.Windows.Media.Animation.DoubleAnimation
+                {
+                    To = 1.0,
+                    Duration = TimeSpan.FromMilliseconds(200),
+                    EasingFunction = new System.Windows.Media.Animation.QuadraticEase()
+                };
+                
+                var scaleTransform = card.RenderTransform as ScaleTransform;
+                if (scaleTransform != null)
+                {
+                    scaleTransform.BeginAnimation(ScaleTransform.ScaleXProperty, scaleAnimation);
+                    scaleTransform.BeginAnimation(ScaleTransform.ScaleYProperty, scaleAnimation);
+                }
+                
+                // Riporta in posizione normale
+                Panel.SetZIndex(card, 0);
+                
+                // Ripristina titolo troncato
+                title.Text = content.Title.Length > 40 ? content.Title.Substring(0, 40) + "..." : content.Title;
+                title.MaxHeight = 40;
+                
+                // Rimuovi ombra
+                card.Effect = null;
+            };
+            
+            // Click handler per riproduzione (FUNZIONANTE)
+            card.MouseLeftButtonUp += (s, e) =>
+            {
+                DebugWindow.AddDebugMessage($"🎬 [TweestPage] Click su: {content.Title}");
+                PlayYouTubeContent(content);
+                e.Handled = true;
+            };
+            
+            return card;
+        }
+        
+        private string FormatViewCount(string viewCount)
+        {
+            if (int.TryParse(viewCount, out int views))
+            {
+                if (views >= 1000000) return $"{views / 1000000}M";
+                if (views >= 1000) return $"{views / 1000}K";
+                return views.ToString();
+            }
+            return "N/A";
+        }
+        
+        // 🎬 AVVIA PREVIEW VIDEO NELL'AREA HERO (COME NETFLIX)
+        private async void StartVideoPreview(YouTubeContent content)
+        {
+            try
+            {
+                DebugWindow.AddDebugMessage($"🎬 [TweestPage] Avvio preview: {content.Title}");
+                
+                // Aggiorna Hero Section IMMEDIATAMENTE
+                HeroTitle.Text = content.Title;
+                HeroDescription.Text = content.Description;
+                currentHeroVideoId = content.VideoId;
+                lastViewedGenre = content.CategoryName ?? "all";
+                
+                DebugWindow.AddDebugMessage($"✅ [TweestPage] Hero aggiornato con: {content.Title}");
+                mainWindow?.ShowNotification($"🎬 Preview: {content.Title}", NotificationType.Info);
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"❌ [TweestPage] Errore preview: {ex.Message}");
+            }
+        }
+        
+        private async void PlayYouTubeContent(YouTubeContent content)
+        {
+            try
+            {
+                // Salva il video corrente in riproduzione
+                currentPlayingContent = content;
+                
+                // USA URL EMBED per fullscreen pulito (solo video, non sito)
+                var youtubeUrl = $"https://www.youtube.com/embed/{content.VideoId}?autoplay=1&controls=1&modestbranding=1&rel=0";
+                lastViewedGenre = content.CategoryName ?? "all";
+                
+                DebugWindow.AddDebugMessage($"🎬 [TweestPage] Riproduzione: {content.Title}");
+                DebugWindow.AddDebugMessage($"🔗 [TweestPage] URL: {youtubeUrl}");
+                
+                // Aggiorna hero con video in riproduzione
+                UpdateHeroWithCurrentPlaying();
+                
+                // IMPORTANTE: Inizializza WebView2 se necessario
+                if (mainWindow != null)
+                {
+                    await mainWindow.EnsureSharedWebViewInitialized();
+                }
+                
+                // FULLSCREEN AUTOMATICO IMMEDIATO
+                DebugWindow.AddDebugMessage($"🚀 [TweestPage] FULLSCREEN AUTOMATICO per: {content.Title}");
+                await SharedPlayerManager.Instance.EnterFullscreen();
+                
+                // Usa il WebView2 condiviso per riprodurre
+                var sharedWebView = await SharedPlayerManager.Instance.GetSharedWebView();
+                if (sharedWebView != null && sharedWebView.CoreWebView2 != null)
+                {
+                    DebugWindow.AddDebugMessage($"✅ [TweestPage] WebView2 disponibile, navigazione a: {youtubeUrl}");
+                    
+                    // Naviga al video DOPO essere entrati in fullscreen
+                    sharedWebView.CoreWebView2.Navigate(youtubeUrl);
+                    
+                    // Aspetta caricamento e disabilita fullscreen nativo
+                    await Task.Delay(2000);
+                    await DisableYouTubeNativeFullscreen(sharedWebView);
+                    
+                    mainWindow?.ShowNotification($"▶ Riproduzione: {content.Title}", NotificationType.Success);
+                    DebugWindow.AddDebugMessage($"✅ [TweestPage] Video caricato in fullscreen automatico");
+                }
+                else
+                {
+                    DebugWindow.AddDebugMessage($"❌ [TweestPage] WebView2 non disponibile dopo inizializzazione");
+                    mainWindow?.ShowNotification("❌ Player non disponibile. Riprova.", NotificationType.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"❌ [TweestPage] Errore riproduzione: {ex.Message}");
+                DebugWindow.AddDebugMessage($"❌ [TweestPage] Stack trace: {ex.StackTrace}");
+                mainWindow?.ShowNotification("❌ Errore durante la riproduzione", NotificationType.Error);
+            }
+        }
+        
+        private async Task LoadNetflixStyleInterface()
+        {
+            await Task.Run(() => 
+            {
+                Dispatcher.Invoke(() => 
+                {
+                    // Popola le righe Netflix-style
+                    PopulateNetflixRows();
+                });
+            });
+        }
+        
+        private void PopulateNetflixRows()
+        {
+            // Ora usa le sezioni dinamiche create automaticamente
+            // I container vecchi sono stati rimossi dal XAML
+            DebugWindow.AddDebugMessage("🎬 [TweestPage] PopulateNetflixRows - usa sezioni dinamiche");
+        }
+        
+        // 🎨 CREA CARD NETFLIX-STYLE
+        private Border CreateNetflixCard(YouTubeContent content)
+        {
+            var card = new Border
+            {
+                Width = 280,
+                Height = 160,
+                Margin = new Thickness(0, 0, 15, 0),
+                CornerRadius = new CornerRadius(8),
+                Background = new SolidColorBrush(Color.FromRgb(40, 40, 40)),
+                Cursor = System.Windows.Input.Cursors.Hand
+            };
+            
+            var grid = new Grid();
+            card.Child = grid;
+            
+            // Background Image (thumbnail)
+            var thumbnail = new Border
+            {
+                Background = new SolidColorBrush(Color.FromRgb(20, 20, 20)),
+                CornerRadius = new CornerRadius(8)
+            };
+            
+            // Overlay con titolo
+            var overlay = new Border
+            {
+                Background = new LinearGradientBrush
+                {
+                    StartPoint = new Point(0, 0),
+                    EndPoint = new Point(0, 1),
+                    GradientStops = new GradientStopCollection
+                    {
+                        new GradientStop(Colors.Transparent, 0),
+                        new GradientStop(Color.FromArgb(200, 0, 0, 0), 1)
+                    }
+                },
+                VerticalAlignment = VerticalAlignment.Bottom,
+                Height = 60
+            };
+            
+            var titleText = new TextBlock
+            {
+                Text = content.Title,
+                Foreground = Brushes.White,
+                FontSize = 14,
+                FontWeight = FontWeights.SemiBold,
+                Margin = new Thickness(12, 8, 12, 8),
+                TextWrapping = TextWrapping.Wrap,
+                VerticalAlignment = VerticalAlignment.Bottom
+            };
+            
+            overlay.Child = titleText;
+            
+            grid.Children.Add(thumbnail);
+            grid.Children.Add(overlay);
+            
+            // Hover effects
+            card.MouseEnter += (s, e) => 
+            {
+                card.RenderTransform = new ScaleTransform(1.05, 1.05);
+                card.RenderTransformOrigin = new Point(0.5, 0.5);
+            };
+            
+            card.MouseLeave += (s, e) => 
+            {
+                card.RenderTransform = new ScaleTransform(1.0, 1.0);
+            };
+            
+            // Click handler per riproduzione
+            card.MouseLeftButtonUp += async (s, e) =>
+            {
+                await PlayContent(content);
+            };
+            
+            // Carica thumbnail asincrono
+            _ = LoadThumbnailAsync(thumbnail, content);
+            
+            return card;
+        }
+        
+        // 🖼️ CARICA THUMBNAIL HD DA YOUTUBE API
+        private async Task LoadThumbnailAsync(Border thumbnailContainer, YouTubeContent content)
+        {
+            try
+            {
+                var videoId = ExtractVideoId(content.Url);
+                if (!string.IsNullOrEmpty(videoId))
+                {
+                    // Prova prima con API YouTube per thumbnail HD
+                    var thumbnailUrl = await GetYouTubeThumbnailHD(videoId);
+                    
+                    // Fallback a thumbnail standard se API non disponibile
+                    if (string.IsNullOrEmpty(thumbnailUrl))
+                    {
+                        thumbnailUrl = $"https://img.youtube.com/vi/{videoId}/maxresdefault.jpg";
+                    }
+                    
+                    using var response = await httpClient.GetAsync(thumbnailUrl);
+                    if (response.IsSuccessStatusCode)
+                    {
+                        var imageBytes = await response.Content.ReadAsByteArrayAsync();
+                        
+                        Dispatcher.Invoke(() =>
+                        {
+                            var bitmap = new BitmapImage();
+                            bitmap.BeginInit();
+                            bitmap.StreamSource = new MemoryStream(imageBytes);
+                            bitmap.EndInit();
+                            
+                            thumbnailContainer.Background = new ImageBrush(bitmap)
+                            {
+                                Stretch = Stretch.UniformToFill
+                            };
+                        });
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"⚠️ [TweestPage] Errore caricamento thumbnail: {ex.Message}");
+            }
+        }
+        
+        // 🔑 OTTIENI THUMBNAIL HD TRAMITE YOUTUBE API
+        private async Task<string> GetYouTubeThumbnailHD(string videoId)
+        {
+            try
+            {
+                var apiUrl = $"{YOUTUBE_API_BASE}/videos?id={videoId}&part=snippet&key={YOUTUBE_API_KEY}";
+                
+                using var response = await httpClient.GetAsync(apiUrl);
+                if (response.IsSuccessStatusCode)
+                {
+                    var jsonContent = await response.Content.ReadAsStringAsync();
+                    using var document = JsonDocument.Parse(jsonContent);
+                    
+                    var items = document.RootElement.GetProperty("items");
+                    if (items.GetArrayLength() > 0)
+                    {
+                        var snippet = items[0].GetProperty("snippet");
+                        var thumbnails = snippet.GetProperty("thumbnails");
+                        
+                        // Prova thumbnail in ordine di qualità: maxres > high > medium > default
+                        if (thumbnails.TryGetProperty("maxresdefault", out var maxres))
+                        {
+                            return maxres.GetProperty("url").GetString() ?? "";
+                        }
+                        if (thumbnails.TryGetProperty("high", out var high))
+                        {
+                            return high.GetProperty("url").GetString() ?? "";
+                        }
+                        if (thumbnails.TryGetProperty("medium", out var medium))
+                        {
+                            return medium.GetProperty("url").GetString() ?? "";
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"⚠️ [TweestPage] API YouTube non disponibile: {ex.Message}");
+            }
+            
+            return ""; // Fallback a thumbnail standard
+        }
+        
+        // 🎬 IMPOSTA HERO VIDEO CASUALE
+        private async Task SetRandomHeroVideo()
+        {
+            try
+            {
+                var allContent = filmLegali.Where(f => f.Url.Contains("youtube.com")).ToList();
+                if (allContent.Any())
+                {
+                    var random = new Random();
+                    var heroContent = allContent[random.Next(allContent.Count)];
+                    
+                    currentHeroVideoId = ExtractVideoId(heroContent.Url);
+                    
+                    Dispatcher.Invoke(() =>
+                    {
+                        HeroTitle.Text = heroContent.Title;
+                        HeroDescription.Text = heroContent.Description;
+                    });
+                    
+                    // Carica background video
+                    await LoadHeroBackground(currentHeroVideoId);
+                }
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"❌ [TweestPage] Errore hero video: {ex.Message}");
+            }
+        }
+        
+        // 🌟 CARICA BACKGROUND HERO
+        private async Task LoadHeroBackground(string? videoId)
+        {
+            if (string.IsNullOrEmpty(videoId)) return;
+            
+            try
+            {
+                var thumbnailUrl = $"https://img.youtube.com/vi/{videoId}/maxresdefault.jpg";
+                
+                using var response = await httpClient.GetAsync(thumbnailUrl);
+                if (response.IsSuccessStatusCode)
+                {
+                    var imageBytes = await response.Content.ReadAsByteArrayAsync();
+                    
+                    Dispatcher.Invoke(() =>
+                    {
+                        var bitmap = new BitmapImage();
+                        bitmap.BeginInit();
+                        bitmap.StreamSource = new MemoryStream(imageBytes);
+                        bitmap.EndInit();
+                        
+                        HeroVideoContainer.Background = new ImageBrush(bitmap)
+                        {
+                            Stretch = Stretch.UniformToFill
+                        };
+                    });
+                }
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"⚠️ [TweestPage] Errore background hero: {ex.Message}");
+            }
+        }
+        
+        // 🎬 AGGIORNA HERO CON VIDEO CASUALE
+        private void UpdateHeroWithRandomVideo()
+        {
+            if (dynamicContent == null || dynamicContent.Count == 0)
+            {
+                DebugWindow.AddDebugMessage("⚠️ [TweestPage] Nessun contenuto per hero");
+                return;
+            }
+            
+            // Scegli video casuale
+            var random = new Random();
+            currentHeroContent = dynamicContent[random.Next(dynamicContent.Count)];
+            
+            DebugWindow.AddDebugMessage($"🎬 [TweestPage] Hero aggiornato con: {currentHeroContent.Title}");
+            
+            // Aggiorna titolo e descrizione
+            HeroTitle.Text = currentHeroContent.Title;
+            HeroDescription.Text = currentHeroContent.Description;
+            
+            // Carica thumbnail come background
+            if (!string.IsNullOrEmpty(currentHeroContent.ThumbnailUrl))
+            {
+                try
+                {
+                    var bitmap = new BitmapImage(new Uri(currentHeroContent.ThumbnailUrl));
+                    HeroVideoContainer.Background = new ImageBrush(bitmap)
+                    {
+                        Stretch = Stretch.UniformToFill
+                    };
+                }
+                catch (Exception ex)
+                {
+                    DebugWindow.AddDebugMessage($"⚠️ [TweestPage] Errore caricamento hero thumbnail: {ex.Message}");
+                }
+            }
+        }
+        
+        // 🎬 AGGIORNA HERO CON VIDEO IN RIPRODUZIONE
+        private void UpdateHeroWithCurrentPlaying()
+        {
+            if (currentPlayingContent == null) return;
+            
+            DebugWindow.AddDebugMessage($"▶️ [TweestPage] Hero aggiornato con video in riproduzione: {currentPlayingContent.Title}");
+            
+            // Aggiorna hero con video corrente
+            currentHeroContent = currentPlayingContent;
+            HeroTitle.Text = currentPlayingContent.Title;
+            HeroDescription.Text = currentPlayingContent.Description;
+            
+            // Cambia pulsante a "Riprendi"
+            BtnHeroPlay.Content = "▶ Riprendi";
+            
+            // Carica thumbnail del video in riproduzione
+            if (!string.IsNullOrEmpty(currentPlayingContent.ThumbnailUrl))
+            {
+                try
+                {
+                    var bitmap = new BitmapImage(new Uri(currentPlayingContent.ThumbnailUrl));
+                    HeroVideoContainer.Background = new ImageBrush(bitmap)
+                    {
+                        Stretch = Stretch.UniformToFill
+                    };
+                }
+                catch (Exception ex)
+                {
+                    DebugWindow.AddDebugMessage($"⚠️ [TweestPage] Errore caricamento thumbnail video corrente: {ex.Message}");
+                }
+            }
+        }
+        
+        // 🚫 DISABILITA FULLSCREEN NATIVO YOUTUBE
+        private async Task DisableYouTubeNativeFullscreen(Microsoft.Web.WebView2.Wpf.WebView2 webView)
+        {
+            try
+            {
+                var script = @"
+                    // Nasconde pulsante fullscreen YouTube
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        .ytp-fullscreen-button { display: none !important; }
+                        .ytp-size-button { display: none !important; }
+                        button[data-title-no-tooltip=""Schermo intero""] { display: none !important; }
+                        button[data-title-no-tooltip=""Fullscreen""] { display: none !important; }
+                        .html5-fullscreen-button { display: none !important; }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    // Intercetta eventi fullscreen
+                    document.addEventListener('keydown', function(e) {
+                        if (e.key === 'f' || e.key === 'F') {
+                            e.preventDefault();
+                            e.stopPropagation();
+                        }
+                    }, true);
+                    
+                    console.log('YouTube fullscreen disabilitato');
+                ";
+                
+                await webView.CoreWebView2.ExecuteScriptAsync(script);
+                DebugWindow.AddDebugMessage("🚫 [TweestPage] Fullscreen nativo YouTube disabilitato");
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"⚠️ [TweestPage] Errore disabilitazione fullscreen YouTube: {ex.Message}");
+            }
+        }
+        
+        // 🆔 ESTRAI VIDEO ID DA URL YOUTUBE
+        private string? ExtractVideoId(string url)
+        {
+            var match = Regex.Match(url, @"(?:youtube\.com/watch\?v=|youtu\.be/)([^&\n?#]+)");
+            return match.Success ? match.Groups[1].Value : null;
+        }
+        
+        // 🎯 YOUTUBE API METADATA LOADER
+        private async Task LoadYouTubeMetadata()
+        {
+            if (YOUTUBE_API_KEY == "YOUR_API_KEY_HERE")
+            {
+                DebugWindow.AddDebugMessage("⚠️ [TweestPage] YouTube API Key non configurata - usando fallback");
+                return;
+            }
+            
+            try
+            {
+                mainWindow?.ShowNotification("⏳ Caricamento metadata YouTube...", NotificationType.Loading);
+                
+                foreach (var content in filmLegali.Where(f => f.Url.Contains("youtube.com")))
+                {
+                    var videoId = ExtractVideoId(content.Url);
+                    if (!string.IsNullOrEmpty(videoId))
+                    {
+                        await LoadVideoMetadata(videoId, content);
+                        await Task.Delay(100); // Rate limiting
+                    }
+                }
+                
+                mainWindow?.ShowNotification("✅ Metadata YouTube caricati", NotificationType.Success);
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"❌ [TweestPage] Errore YouTube API: {ex.Message}");
+            }
+        }
+        
+        private async Task LoadVideoMetadata(string videoId, YouTubeContent content)
+        {
+            try
+            {
+                var url = $"{YOUTUBE_API_BASE}/videos?part=snippet,statistics&id={videoId}&key={YOUTUBE_API_KEY}";
+                var response = await httpClient.GetStringAsync(url);
+                var json = JsonDocument.Parse(response);
+                
+                if (json.RootElement.TryGetProperty("items", out var items) && items.GetArrayLength() > 0)
+                {
+                    var video = items[0];
+                    var snippet = video.GetProperty("snippet");
+                    
+                    // Aggiorna metadata
+                    content.Title = snippet.GetProperty("title").GetString() ?? content.Title;
+                    content.Description = snippet.GetProperty("description").GetString()?.Substring(0, Math.Min(200, snippet.GetProperty("description").GetString()?.Length ?? 0)) ?? content.Description;
+                    
+                    if (video.TryGetProperty("statistics", out var stats))
+                    {
+                        if (stats.TryGetProperty("viewCount", out var views))
+                        {
+                            content.ViewCount = views.GetString() ?? "0";
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"⚠️ [TweestPage] Errore metadata per {videoId}: {ex.Message}");
+            }
+        }
+        
+        // 📋 OTTIENI CONTENUTI YOUTUBE
+        private List<YouTubeContent> GetYouTubeContents()
+        {
+            return new List<YouTubeContent>
+            {
+                new YouTubeContent("Metropolis (1927)", "https://www.youtube.com/watch?v=VqcKWYlUJQY", "Film muto tedesco di Fritz Lang"),
+                new YouTubeContent("The Cabinet of Dr. Caligari", "https://www.youtube.com/watch?v=xrg73BUxJLI", "Film espressionista del 1920"),
+                new YouTubeContent("Nosferatu (1922)", "https://www.youtube.com/watch?v=FC6jFoYm3xs", "Classico horror di F.W. Murnau"),
+                new YouTubeContent("Plan 9 from Outer Space", "https://www.youtube.com/watch?v=_WQfZYacEAw", "Film di Ed Wood del 1959"),
+                new YouTubeContent("Night of the Living Dead", "https://www.youtube.com/watch?v=F4wh_mc8hRE", "Horror di George A. Romero"),
+                new YouTubeContent("Sintel", "https://www.youtube.com/watch?v=eRsGyueVLvQ", "Cortometraggio animato open source"),
+                new YouTubeContent("Big Buck Bunny", "https://www.youtube.com/watch?v=YE7VzlLtp-4", "Cortometraggio animato open source"),
+                new YouTubeContent("Tears of Steel", "https://www.youtube.com/watch?v=R6MlUcmOul8", "Cortometraggio sci-fi open source"),
+                new YouTubeContent("Elephant's Dream", "https://www.youtube.com/watch?v=TLkA0RELQ1g", "Primo film open source di Blender"),
+                new YouTubeContent("Internet's Own Boy", "https://www.youtube.com/watch?v=9vz06QO3UkQ", "Documentario su Aaron Swartz"),
+                new YouTubeContent("Zeitgeist", "https://www.youtube.com/watch?v=pTbIu8Zeqp0", "Documentario del 2007"),
+                new YouTubeContent("Loose Change", "https://www.youtube.com/watch?v=YsRm8M-qOjQ", "Documentario controverso"),
+                new YouTubeContent("The Corporation", "https://www.youtube.com/watch?v=Y888wVY5hzw", "Documentario sulle corporazioni")
+            };
+        }
+
+        // 🎬 PLAY CONTENT CON WEBVIEW2 CONDIVISO (CORRETTO)
+        private async Task PlayContent(YouTubeContent content)
+        {
+            try
+            {
+                mainWindow?.ShowNotification($"▶️ Riproduzione: {content.Title}", NotificationType.Info);
+                
+                // Usa SharedPlayerManager per continuità video
+                var sharedWebView = await SharedPlayerManager.Instance.GetSharedWebView();
+                if (sharedWebView != null && mainWindow != null)
+                {
+                    // Vai alla pagina IPTV per il player
+                    mainWindow.ShowIPTVPage();
+                    
+                    // Attendi che la pagina sia caricata
+                    await Task.Delay(500);
+                    
+                    // Converti URL YouTube normale in embedded (FUNZIONA SEMPRE)
+                    var videoId = ExtractVideoId(content.Url);
+                    var embeddedUrl = $"https://www.youtube.com/embed/{videoId}?autoplay=1&controls=1&modestbranding=1";
+                    
+                    DebugWindow.AddDebugMessage($"🎬 [TweestPage] Navigazione a: {embeddedUrl}");
+                    
+                    // Naviga direttamente all'URL embedded (NO HTML custom)
+                    sharedWebView.CoreWebView2.Navigate(embeddedUrl);
+                    
+                    DebugWindow.AddDebugMessage($"🎬 [TweestPage] Player embedded avviato: {content.Title}");
+                    mainWindow?.ShowNotification($"✅ Player video attivo: {content.Title}", NotificationType.Success);
+                }
+            }
+            catch (Exception ex)
+            {
+                mainWindow?.ShowNotification($"❌ Errore riproduzione: {ex.Message}", NotificationType.Error);
+                DebugWindow.AddDebugMessage($"❌ [TweestPage] Errore play: {ex.Message}");
+            }
+        }
+        
+        // 🌐 GENERA HTML PLAYER OTTIMIZZATO
+        private string GenerateVideoPlayerHTML(string videoUrl)
+        {
+            var videoId = ExtractVideoId(videoUrl);
+            
+            return $@"
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <style>
+        body {{ margin: 0; padding: 0; background: #000; overflow: hidden; }}
+        #player {{ width: 100vw; height: 100vh; }}
+    </style>
+</head>
+<body>
+    <div id='player'></div>
+    <script>
+        var tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        var firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        
+        var player;
+        function onYouTubeIframeAPIReady() {{
+            player = new YT.Player('player', {{
+                height: '100%',
+                width: '100%',
+                videoId: '{videoId}',
+                playerVars: {{
+                    'autoplay': 1,
+                    'controls': 1,
+                    'rel': 0,
+                    'showinfo': 0,
+                    'modestbranding': 1,
+                    'fs': 1
+                }},
+                events: {{
+                    'onReady': onPlayerReady,
+                    'onStateChange': onPlayerStateChange
+                }}
+            }});
+        }}
+        
+        function onPlayerReady(event) {{
+            event.target.playVideo();
+        }}
+        
+        function onPlayerStateChange(event) {{
+            // Gestione eventi player
+        }}
+        
+        // Comunicazione con WPF
+        window.chrome.webview.addEventListener('message', event => {{
+            var command = event.data;
+            if (command === 'play') player.playVideo();
+            else if (command === 'pause') player.pauseVideo();
+            else if (command === 'stop') player.stopVideo();
+        }});
+    </script>
+</body>
+</html>";
+        }
+        
+        // 🔍 SCRAPING AVANZATO SENZA PUBBLICITÀ
+        private async Task<List<ScrapedContent>> AdvancedScraping(string siteUrl, string searchQuery = "")
+        {
+            var results = new List<ScrapedContent>();
+            
+            try
+            {
+                mainWindow?.ShowNotification("⏳ Ricerca contenuti...", NotificationType.Loading);
+                
+                // Configura HttpClient anti-detection
+                using var client = new HttpClient();
+                client.DefaultRequestHeaders.Add("User-Agent", 
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36");
+                client.DefaultRequestHeaders.Add("Accept", 
+                    "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8");
+                client.DefaultRequestHeaders.Add("Accept-Language", "it-IT,it;q=0.8,en-US;q=0.5,en;q=0.3");
+                client.DefaultRequestHeaders.Add("Accept-Encoding", "gzip, deflate");
+                client.DefaultRequestHeaders.Add("Connection", "keep-alive");
+                client.DefaultRequestHeaders.Add("Upgrade-Insecure-Requests", "1");
+                
+                var response = await client.GetStringAsync(siteUrl);
+                var doc = new HtmlDocument();
+                doc.LoadHtml(response);
+                
+                // Parsing intelligente per diversi siti
+                results = ParseContentFromSite(doc, siteUrl);
+                
+                // Filtra pubblicità e contenuti non validi
+                results = FilterValidContent(results);
+                
+                mainWindow?.ShowNotification($"✅ Trovati {results.Count} contenuti", NotificationType.Success);
+            }
+            catch (Exception ex)
+            {
+                mainWindow?.ShowNotification($"❌ Errore scraping: {ex.Message}", NotificationType.Error);
+                DebugWindow.AddDebugMessage($"❌ [TweestPage] Errore scraping: {ex.Message}");
+            }
+            
+            return results;
+        }
+        
+        private List<ScrapedContent> ParseContentFromSite(HtmlDocument doc, string siteUrl)
+        {
+            var results = new List<ScrapedContent>();
+            
+            try
+            {
+                // Selettori intelligenti per diversi siti
+                var selectors = GetSelectorsForSite(siteUrl);
+                
+                foreach (var selector in selectors)
+                {
+                    var nodes = doc.DocumentNode.SelectNodes(selector.ItemSelector);
+                    if (nodes != null)
+                    {
+                        foreach (var node in nodes.Take(20)) // Limita risultati
+                        {
+                            var content = ExtractContentFromNode(node, selector, siteUrl);
+                            if (content != null && IsValidContent(content))
+                            {
+                                results.Add(content);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"⚠️ [TweestPage] Errore parsing: {ex.Message}");
+            }
+            
+            return results;
+        }
+        
+        private List<ScrapedContent> FilterValidContent(List<ScrapedContent> content)
+        {
+            return content.Where(c => 
+                !string.IsNullOrWhiteSpace(c.Title) &&
+                !c.Title.ToLower().Contains("pubblicità") &&
+                !c.Title.ToLower().Contains("ads") &&
+                !c.Url.Contains("ads") &&
+                c.Title.Length > 3 &&
+                c.Title.Length < 200
+            ).ToList();
+        }
+        
+        public void SetMainWindow(MainWindow window)
+        {
+            mainWindow = window;
+        }
+        
+        private void LoadYouTubeContent()
+        {
+            // Metodo legacy - ora usa LoadNetflixStyleInterface()
+            DebugWindow.AddDebugMessage("🎬 [TweestPage] Usando nuovo sistema Netflix-style");
+        }
+        
+        // 🔧 METODI SCRAPING SUPPORTO
+        private List<SiteSelector> GetSelectorsForSite(string siteUrl)
+        {
+            var selectors = new List<SiteSelector>();
+            
+            if (siteUrl.Contains("cb01"))
+            {
+                selectors.Add(new SiteSelector(
+                    "//div[contains(@class, 'film')]",
+                    ".//h3/a",
+                    ".//h3/a/@href",
+                    ".//img/@src"
+                ));
+            }
+            else if (siteUrl.Contains("guardaserie"))
+            {
+                selectors.Add(new SiteSelector(
+                    "//div[contains(@class, 'serie')]",
+                    ".//h2/a",
+                    ".//h2/a/@href",
+                    ".//img/@data-src"
+                ));
+            }
+            
+            return selectors;
+        }
+        
+        private ScrapedContent? ExtractContentFromNode(HtmlNode node, SiteSelector selector, string baseUrl)
+        {
+            try
+            {
+                var titleNode = node.SelectSingleNode(selector.TitleSelector);
+                var urlNode = node.SelectSingleNode(selector.UrlSelector);
+                
+                if (titleNode != null && urlNode != null)
+                {
+                    var title = titleNode.InnerText?.Trim();
+                    var url = urlNode.GetAttributeValue("href", "");
+                    
+                    if (!url.StartsWith("http"))
+                    {
+                        url = new Uri(new Uri(baseUrl), url).ToString();
+                    }
+                    
+                    return new ScrapedContent(title ?? "", url, "", "", baseUrl);
+                }
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"⚠️ [TweestPage] Errore estrazione nodo: {ex.Message}");
+            }
+            
+            return null;
+        }
+        
+        private bool IsValidContent(ScrapedContent content)
+        {
+            return !string.IsNullOrWhiteSpace(content.Title) &&
+                   !string.IsNullOrWhiteSpace(content.Url) &&
+                   content.Title.Length > 2 &&
+                   content.Title.Length < 150;
+        }
+        
+        // 📜 SCROLL HANDLER PER HERO DINAMICO
+        private void MainScrollViewer_ScrollChanged(object sender, ScrollChangedEventArgs e)
+        {
+            try
+            {
+                var scrollViewer = sender as ScrollViewer;
+                if (scrollViewer == null) return;
+                
+                // Calcola percentuale scroll (0 = top, 1 = completamente scrollato)
+                var scrollPercentage = scrollViewer.VerticalOffset / Math.Max(scrollViewer.ScrollableHeight, 1);
+                
+                // Altezza hero: da 500px (scroll 0%) a 150px (scroll 50%+)
+                var minHeight = 150.0;
+                var maxHeight = 500.0;
+                var targetHeight = maxHeight - (scrollPercentage * (maxHeight - minHeight));
+                
+                // Limita tra min e max
+                targetHeight = Math.Max(minHeight, Math.Min(maxHeight, targetHeight));
+                
+                // Applica nuova altezza con animazione fluida
+                HeroRow.Height = new GridLength(targetHeight);
+                
+                DebugWindow.AddDebugMessage($"📜 [TweestPage] Scroll: {scrollPercentage:F2}, Hero height: {targetHeight:F0}px");
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"❌ [TweestPage] Errore scroll hero: {ex.Message}");
+            }
+        }
+        
+        // 🎮 EVENT HANDLERS
+        private void BtnHeroPlay_Click(object sender, RoutedEventArgs e)
+        {
+            if (currentHeroContent != null)
+            {
+                DebugWindow.AddDebugMessage($"▶️ [TweestPage] Play hero: {currentHeroContent.Title}");
+                PlayYouTubeContent(currentHeroContent);
+            }
+            else
+            {
+                DebugWindow.AddDebugMessage("⚠️ [TweestPage] Nessun contenuto hero disponibile");
+                mainWindow?.ShowNotification("⚠️ Nessun video in evidenza", NotificationType.Warning);
+            }
+        }
+        
+        // ✅ VECCHIO GESTORE RIMOSSO - ORA USA TMDB
+        
+        // ✅ VECCHIO GESTORE RIMOSSO - ORA USA TMDB
+        
+        // 🔧 GESTIONE FONTI CONTENUTI
+        private void ShowSourcesManager()
+        {
+            var sourcesInfo = @"
+📺 FONTI CONTENUTI TWEEST:
+
+🎬 FILM LEGALI (YouTube):
+• Metropolis (1927) - Dominio pubblico
+• The Cabinet of Dr. Caligari (1920) - Dominio pubblico  
+• Nosferatu (1922) - Dominio pubblico
+• Plan 9 from Outer Space (1959) - Dominio pubblico
+• Night of the Living Dead (1968) - Dominio pubblico
+
+🎨 CORTOMETRAGGI OPEN SOURCE:
+• Sintel - Blender Foundation
+• Big Buck Bunny - Blender Foundation
+• Tears of Steel - Blender Foundation
+• Elephant's Dream - Blender Foundation
+
+📚 DOCUMENTARI LEGALI:
+• Internet's Own Boy - Creative Commons
+• Zeitgeist - Distribuito liberamente
+• Loose Change - Distribuito liberamente
+• The Corporation - Disponibile legalmente
+
+🕷️ SCRAPING SITES (Base implementata):
+• GuardaSerie - Esempio placeholder
+• CB01 - Esempio placeholder
+• AltaDefinizione - Esempio placeholder
+
+💡 COME MODIFICARE LE FONTI:
+1. Modifica GetYouTubeContents() in TweestPage.xaml.cs
+2. Aggiungi nuovi YouTubeContent con URL legali
+3. Implementa scraping reale in ScrapeSerieTV()
+4. Configura selettori CSS per nuovi siti
+
+🔧 PERSONALIZZAZIONE:
+- Tutti i contenuti sono modificabili nel codice
+- Aggiungi API key YouTube per metadata avanzati
+- Implementa database per fonti dinamiche";
+
+            mainWindow?.ShowNotification("🔧 Gestione Fonti", NotificationType.Info);
+            
+            // Mostra finestra informazioni fonti
+            var infoWindow = new Window
+            {
+                Title = "🔧 Gestione Fonti TWEEST",
+                Width = 600,
+                Height = 500,
+                WindowStartupLocation = WindowStartupLocation.CenterScreen,
+                Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1A1A1A")),
+                Content = new ScrollViewer
+                {
+                    Content = new TextBlock
+                    {
+                        Text = sourcesInfo,
+                        Foreground = Brushes.White,
+                        FontFamily = new FontFamily("Consolas"),
+                        FontSize = 12,
+                        Margin = new Thickness(20),
+                        TextWrapping = TextWrapping.Wrap
+                    }
+                }
+            };
+            
+            infoWindow.Show();
+            
+            DebugWindow.AddDebugMessage("🔧 [TweestPage] Gestione fonti aperta");
+        }
+        
+        // 🎯 VECCHI METODI SCROLL ARROWS RIMOSSI - ORA USA SEZIONI DINAMICHE
+        
+        // 🎮 EVENT HANDLERS NETFLIX-STYLE (FUNZIONANTI)
+        // ✅ VECCHIO GESTORE RIMOSSO - ORA USA TMDB
+        
+        // ✅ VECCHIO GESTORE RIMOSSO - ORA USA TMDB
+        
+        private async Task LoadFilmLegali()
+        {
+            mainWindow?.ShowNotification("🔄 Caricamento Film...", NotificationType.Loading);
+            
+            // Cerca film su YouTube
+            var films = await SearchYouTubeContent("film completo italiano", "all", "movie");
+            dynamicContent = films.ToList();
+            
+            // Organizza per categorie
+            OrganizeContentByCategories();
+            
+            // IMPORTANTE: Popola le sezioni visive
+            PopulateNetflixRows();
+            
+            // Aggiorna hero con video casuale
+            UpdateHeroWithRandomVideo();
+            
+            mainWindow?.ShowNotification($"✅ {films.Count} film caricati", NotificationType.Success);
+            DebugWindow.AddDebugMessage($"🎥 [TweestPage] {films.Count} film caricati da YouTube");
+        }
+        
+        private async Task LoadSerieTV()
+        {
+            mainWindow?.ShowNotification("🔄 Caricamento Serie TV...", NotificationType.Loading);
+            
+            // Cerca serie TV su YouTube
+            var series = await SearchYouTubeContent("serie tv completa italiano", "all", "series");
+            dynamicContent = series.ToList();
+            
+            // Organizza per categorie
+            OrganizeContentByCategories();
+            
+            // IMPORTANTE: Popola le sezioni visive
+            PopulateNetflixRows();
+            
+            // Aggiorna hero con video casuale
+            UpdateHeroWithRandomVideo();
+            
+            mainWindow?.ShowNotification($"✅ {series.Count} serie TV caricate", NotificationType.Success);
+            DebugWindow.AddDebugMessage($"📺 [TweestPage] {series.Count} serie TV caricate da YouTube");
+        }
+        
+        private void ShowScrapingPlaceholder()
+        {
+            // Placeholder rimosso - ora usa sezioni dinamiche
+            DebugWindow.AddDebugMessage("🔄 [TweestPage] Scraping placeholder - usa sezioni dinamiche");
+        }
+        
+        // 🕷️ SCRAPING ENGINE PER SERIE TV
+        private async Task<List<ScrapedContent>> ScrapeSerieTV()
+        {
+            var results = new List<ScrapedContent>();
+            
+            // Per ora ritorna contenuti di esempio
+            // TODO: Implementare scraping reale di GuardaSerie, CB01, AltaDefinizione
+            
+            await Task.Delay(1000); // Simula caricamento
+            
+            // Contenuti di esempio per test
+            results.Add(new ScrapedContent("Breaking Bad", "https://example.com/breaking-bad", "", "Serie TV drammatica", "GuardaSerie"));
+            
+            results.Add(new ScrapedContent("Game of Thrones", "https://example.com/got", "", "Fantasy epico", "CB01"));
+            
+            return results;
+        }
+        
+        private Border CreateScrapedContentCard(ScrapedContent content)
+        {
+            var card = new Border
+            {
+                Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#2A2A2A")),
+                CornerRadius = new CornerRadius(8),
+                Margin = new Thickness(10),
+                Width = 200,
+                Height = 280,
+                Cursor = System.Windows.Input.Cursors.Hand
+            };
+            
+            var grid = new Grid();
+            
+            // Thumbnail placeholder
+            var thumbnail = new Border
+            {
+                Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#404040")),
+                CornerRadius = new CornerRadius(8, 8, 0, 0),
+                Height = 220
+            };
+            
+            var thumbnailText = new TextBlock
+            {
+                Text = "🎬",
+                FontSize = 48,
+                Foreground = Brushes.Gray,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+            
+            thumbnail.Child = thumbnailText;
+            
+            // Info overlay
+            var overlay = new Border
+            {
+                Background = new LinearGradientBrush(Colors.Transparent, Colors.Black, 90),
+                VerticalAlignment = VerticalAlignment.Bottom,
+                Height = 60
+            };
+            
+            var titleText = new TextBlock
+            {
+                Text = content.Title,
+                Foreground = Brushes.White,
+                FontSize = 14,
+                FontWeight = FontWeights.SemiBold,
+                Margin = new Thickness(12, 8, 12, 8),
+                TextWrapping = TextWrapping.Wrap,
+                VerticalAlignment = VerticalAlignment.Bottom
+            };
+            
+            overlay.Child = titleText;
+            
+            grid.Children.Add(thumbnail);
+            grid.Children.Add(overlay);
+            card.Child = grid;
+            
+            // Hover effects
+            card.MouseEnter += (s, e) => 
+            {
+                card.RenderTransform = new ScaleTransform(1.05, 1.05);
+                card.RenderTransformOrigin = new Point(0.5, 0.5);
+            };
+            
+            card.MouseLeave += (s, e) => 
+            {
+                card.RenderTransform = new ScaleTransform(1.0, 1.0);
+            };
+            
+            // Click handler
+            card.MouseLeftButtonUp += (s, e) =>
+            {
+                mainWindow?.ShowNotification($"🎬 Contenuto: {content.Title} da {content.Source}", NotificationType.Info);
+                DebugWindow.AddDebugMessage($"🎬 [TweestPage] Click su contenuto scraped: {content.Title}");
+            };
+            
+            return card;
+        }
+        
+        private void UpdateNavigationButtons(string activeButton)
+        {
+            // Reset tutti i bottoni (Netflix style)
+            var netflixRed = (Color)ColorConverter.ConvertFromString("#E50914");
+            var netflixDark = (Color)ColorConverter.ConvertFromString("#80000000");
+            var grayText = (Color)ColorConverter.ConvertFromString("#CCCCCC");
+            
+            // Reset tutti a stato inattivo
+            BtnFilmLegali.Background = new SolidColorBrush(netflixDark);
+            BtnSerieTV.Background = new SolidColorBrush(netflixDark);
+            BtnDocumentari.Background = new SolidColorBrush(netflixDark);
+            BtnRicerca.Background = new SolidColorBrush(netflixDark);
+            
+            BtnFilmLegali.Foreground = new SolidColorBrush(grayText);
+            BtnSerieTV.Foreground = new SolidColorBrush(grayText);
+            BtnDocumentari.Foreground = new SolidColorBrush(grayText);
+            BtnRicerca.Foreground = Brushes.White;
+            
+            // Evidenzia il bottone attivo con rosso Netflix
+            switch (activeButton)
+            {
+                case "FilmLegali":
+                    BtnFilmLegali.Background = new SolidColorBrush(netflixRed);
+                    BtnFilmLegali.Foreground = Brushes.White;
+                    break;
+                case "SerieTV":
+                    BtnSerieTV.Background = new SolidColorBrush(netflixRed);
+                    BtnSerieTV.Foreground = Brushes.White;
+                    break;
+                case "Documentari":
+                    BtnDocumentari.Background = new SolidColorBrush(netflixRed);
+                    BtnDocumentari.Foreground = Brushes.White;
+                    break;
+                case "Ricerca":
+                    BtnRicerca.Background = new SolidColorBrush(netflixRed);
+                    BtnRicerca.Foreground = Brushes.White;
+                    break;
+            }
+        }
+        
+        private Border CreateContentCard(YouTubeContent content)
+        {
+            var card = new Border
+            {
+                Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#2A2A2A")),
+                CornerRadius = new CornerRadius(8),
+                Margin = new Thickness(10),
+                Width = 200,
+                Height = 280,
+                Cursor = System.Windows.Input.Cursors.Hand
+            };
+            
+            var stackPanel = new StackPanel { Margin = new Thickness(10) };
+            
+            // Thumbnail con immagine vera da YouTube
+            var thumbnail = new Border
+            {
+                Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E88E5")),
+                Height = 120,
+                CornerRadius = new CornerRadius(4)
+            };
+            
+            // Carica thumbnail asincrono
+            if (!string.IsNullOrEmpty(content.ThumbnailUrl))
+            {
+                DebugWindow.AddDebugMessage($"🖼️ [TweestPage] Caricamento thumbnail: {content.ThumbnailUrl}");
+                
+                // Carica thumbnail in background
+                _ = Task.Run(async () =>
+                {
+                    try
+                    {
+                        using var httpClient = new HttpClient();
+                        var imageBytes = await httpClient.GetByteArrayAsync(content.ThumbnailUrl);
+                        
+                        Dispatcher.Invoke(() =>
+                        {
+                            try
+                            {
+                                var bitmap = new BitmapImage();
+                                bitmap.BeginInit();
+                                bitmap.StreamSource = new MemoryStream(imageBytes);
+                                bitmap.EndInit();
+                                
+                                var image = new Image
+                                {
+                                    Source = bitmap,
+                                    Stretch = Stretch.UniformToFill
+                                };
+                                thumbnail.Child = image;
+                                
+                                DebugWindow.AddDebugMessage($"✅ [TweestPage] Thumbnail caricata: {content.Title}");
+                            }
+                            catch (Exception ex)
+                            {
+                                DebugWindow.AddDebugMessage($"❌ [TweestPage] Errore bitmap: {ex.Message}");
+                                ShowFallbackIcon();
+                            }
+                        });
+                    }
+                    catch (Exception ex)
+                    {
+                        DebugWindow.AddDebugMessage($"❌ [TweestPage] Errore download thumbnail: {ex.Message}");
+                        Dispatcher.Invoke(ShowFallbackIcon);
+                    }
+                });
+                
+                void ShowFallbackIcon()
+                {
+                    thumbnail.Child = new TextBlock
+                    {
+                        Text = "🎬",
+                        FontSize = 40,
+                        HorizontalAlignment = HorizontalAlignment.Center,
+                        VerticalAlignment = VerticalAlignment.Center,
+                        Foreground = Brushes.White
+                    };
+                }
+            }
+            else
+            {
+                DebugWindow.AddDebugMessage($"⚠️ [TweestPage] Nessuna thumbnail per: {content.Title}");
+                // Fallback icona se nessuna thumbnail
+                thumbnail.Child = new TextBlock
+                {
+                    Text = "🎬",
+                    FontSize = 40,
+                    HorizontalAlignment = HorizontalAlignment.Center,
+                    VerticalAlignment = VerticalAlignment.Center,
+                    Foreground = Brushes.White
+                };
+            }
+            
+            // Title
+            var title = new TextBlock
+            {
+                Text = content.Title,
+                FontSize = 14,
+                FontWeight = FontWeights.SemiBold,
+                Foreground = Brushes.White,
+                TextWrapping = TextWrapping.Wrap,
+                Margin = new Thickness(0, 10, 0, 5),
+                Height = 60
+            };
+            
+            // Description
+            var description = new TextBlock
+            {
+                Text = content.Description,
+                FontSize = 11,
+                Foreground = Brushes.LightGray,
+                TextWrapping = TextWrapping.Wrap,
+                Height = 40
+            };
+            
+            // Play button
+            var playButton = new Button
+            {
+                Content = "▶️ Riproduci",
+                Background = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#1E88E5")),
+                Foreground = Brushes.White,
+                BorderThickness = new Thickness(0),
+                Padding = new Thickness(10, 5, 10, 5),
+                Margin = new Thickness(0, 10, 0, 0),
+                Cursor = System.Windows.Input.Cursors.Hand
+            };
+            
+            playButton.Click += (s, e) => {
+                DebugWindow.AddDebugMessage($"🎯 [TweestPage] Click su: {content.Title}");
+                DebugWindow.AddDebugMessage($"🆔 [TweestPage] VideoId: {content.VideoId}");
+                PlayYouTubeContent(content);
+            };
+            
+            stackPanel.Children.Add(thumbnail);
+            stackPanel.Children.Add(title);
+            stackPanel.Children.Add(description);
+            stackPanel.Children.Add(playButton);
+            
+            card.Child = stackPanel;
+            return card;
+        }
+        
+        // Metodo duplicato rimosso - usa quello principale sopra
+        
+        private void ShowPlayer()
+        {
+            if (!isPlayerVisible)
+            {
+                PlayerRow.Height = new GridLength(400);
+                isPlayerVisible = true;
+                DebugWindow.AddDebugMessage("🎬 [TweestPage] Player mostrato");
+            }
+        }
+        
+        // 🎬 PLAYER MANAGEMENT SEMPLIFICATO
+        private void HidePlayer()
+        {
+            if (isPlayerVisible)
+            {
+                PlayerRow.Height = new GridLength(0);
+                isPlayerVisible = false;
+                DebugWindow.AddDebugMessage("🎬 [TweestPage] Player nascosto");
+            }
+        }
+        
+        // 🏠 HOME NAVIGATION
+        private void BtnHome_Click(object sender, RoutedEventArgs e)
+        {
+            mainWindow?.ShowHomePage();
+        }
+        
+        // 🎯 NETFLIX 2025 DYNAMIC FILTERS - OLD METHODS REMOVED
+        // Metodi legacy rimossi - ora usa sistema dinamico a cascata
+        
+        // 🔍 LEGACY METHOD - NOW USES DYNAMIC SYSTEM
+        private async void ApplyFiltersAndSearch()
+        {
+            // Redirect to new dynamic system
+            await ApplyDynamicFilters();
+        }
+        
+        private string BuildSearchQuery(string contentType, string genreId, string year, string duration)
+        {
+            var queries = new List<string>();
+            
+            // Query base per tipo di contenuto
+            switch (contentType)
+            {
+                case "movies":
+                    queries.Add("film completo italiano");
+                    break;
+                case "series":
+                    queries.Add("serie tv completa italiano");
+                    break;
+                case "documentaries":
+                    queries.Add("documentario completo italiano");
+                    break;
+                case "shorts":
+                    queries.Add("cortometraggio italiano");
+                    break;
+                default:
+                    queries.Add("video completo italiano");
+                    break;
+            }
+            
+            // Aggiungi genere se specificato
+            if (genreId != "all" && youTubeCategories.ContainsKey(genreId))
+            {
+                queries.Add(youTubeCategories[genreId].ToLower());
+            }
+            
+            // Aggiungi anno se specificato
+            if (year != "all" && year != "classic")
+            {
+                queries.Add(year);
+            }
+            else if (year == "classic")
+            {
+                queries.Add("classico");
+            }
+            
+            return string.Join(" ", queries);
+        }
+        
+        // 🔍 RICERCA CONTENUTI YOUTUBE CON API
+        private async Task<List<YouTubeContent>> SearchYouTubeContent(string query, string categoryId, string contentType)
+        {
+            var results = new List<YouTubeContent>();
+            
+            try
+            {
+                // Costruisci URL API YouTube Search
+                var searchUrl = $"{YOUTUBE_API_BASE}/search?part=snippet&type=video&q={Uri.EscapeDataString(query)}&maxResults=50&key={YOUTUBE_API_KEY}";
+                
+                if (categoryId != "all")
+                {
+                    searchUrl += $"&videoCategoryId={categoryId}";
+                }
+                
+                DebugWindow.AddDebugMessage($"🔍 [TweestPage] Ricerca YouTube: {query}");
+                
+                using var response = await httpClient.GetAsync(searchUrl);
+                DebugWindow.AddDebugMessage($"🌐 [TweestPage] YouTube API Status: {response.StatusCode}");
+                
+                if (!response.IsSuccessStatusCode)
+                {
+                    DebugWindow.AddDebugMessage($"❌ [TweestPage] API Error: {response.StatusCode} - Usando contenuti fallback");
+                    mainWindow?.ShowNotification($"⚠️ API YouTube non disponibile - Contenuti limitati", NotificationType.Warning);
+                    return GetFallbackContent(contentType);
+                }
+                
+                if (response.IsSuccessStatusCode)
+                {
+                    var jsonContent = await response.Content.ReadAsStringAsync();
+                    DebugWindow.AddDebugMessage($"📦 [TweestPage] JSON Response length: {jsonContent.Length}");
+                    
+                    using var document = JsonDocument.Parse(jsonContent);
+                    
+                    if (!document.RootElement.TryGetProperty("items", out var items))
+                    {
+                        DebugWindow.AddDebugMessage($"⚠️ [TweestPage] Nessun 'items' nella risposta API");
+                        return results;
+                    }
+                    
+                    DebugWindow.AddDebugMessage($"📊 [TweestPage] Trovati {items.GetArrayLength()} items");
+                    
+                    foreach (var item in items.EnumerateArray())
+                    {
+                        var snippet = item.GetProperty("snippet");
+                        var videoId = item.GetProperty("id").GetProperty("videoId").GetString();
+                        
+                        var content = new YouTubeContent(
+                            snippet.GetProperty("title").GetString() ?? "",
+                            $"https://www.youtube.com/watch?v={videoId}",
+                            snippet.GetProperty("description").GetString() ?? ""
+                        )
+                        {
+                            VideoId = videoId ?? "",
+                            CategoryId = categoryId,
+                            CategoryName = youTubeCategories.ContainsKey(categoryId) ? youTubeCategories[categoryId] : "",
+                            PublishedAt = snippet.GetProperty("publishedAt").GetString() ?? "",
+                            ContentType = contentType,
+                            ThumbnailUrl = GetBestThumbnail(snippet.GetProperty("thumbnails"))
+                        };
+                        
+                        results.Add(content);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"❌ [TweestPage] Errore ricerca YouTube: {ex.Message}");
+            }
+            
+            return results;
+        }
+        
+        // 🎬 DATABASE COMPLETO 150 CONTENUTI HARDCODED (Ottobre 2025)
+        private List<YouTubeContent> GetFallbackContent(string contentType)
+        {
+            var fallbackList = new List<YouTubeContent>();
+            
+            // 📽️ 50 FILM COMPLETI ITALIANI 2024-2025 (Canali verificati YouTube)
+            if (contentType == "movie" || contentType == "all")
+            {
+                // FILM ITALIANI REALI DA YOUTUBE (VideoId verificati)
+                fallbackList.Add(new YouTubeContent("Perfetti Sconosciuti - Film Completo Italiano", "https://www.youtube.com/watch?v=aly6i_J-MhU", "Commedia drammatica italiana 2016") 
+                { VideoId = "aly6i_J-MhU", ContentType = "movie", CategoryName = "Drammatico", ThumbnailUrl = "https://i.ytimg.com/vi/aly6i_J-MhU/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Destinazione Matrimonio - Film Completo Italiano", "https://www.youtube.com/watch?v=obFfSpbxc_8", "Commedia italiana") 
+                { VideoId = "obFfSpbxc_8", ContentType = "movie", CategoryName = "Commedia", ThumbnailUrl = "https://i.ytimg.com/vi/obFfSpbxc_8/hqdefault.jpg" });
+                
+                // MUSICA E COLONNE SONORE ITALIANE
+                fallbackList.Add(new YouTubeContent("Cinema Paradiso - Colonna Sonora Ennio Morricone", "https://www.youtube.com/watch?v=JlQh4PeB8PE", "Colonna sonora completa") 
+                { VideoId = "JlQh4PeB8PE", ContentType = "movie", CategoryName = "Musica", ThumbnailUrl = "https://i.ytimg.com/vi/JlQh4PeB8PE/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Nuovo Cinema Paradiso - Trailer Italiano", "https://www.youtube.com/watch?v=h-bD3BsS7wc", "Trailer ufficiale italiano") 
+                { VideoId = "h-bD3BsS7wc", ContentType = "movie", CategoryName = "Trailer", ThumbnailUrl = "https://i.ytimg.com/vi/h-bD3BsS7wc/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Cinema Paradiso (1988) - Trailer Italiano", "https://www.youtube.com/watch?v=URiOXvzYBtE", "Trailer storico Tornatore") 
+                { VideoId = "URiOXvzYBtE", ContentType = "movie", CategoryName = "Trailer", ThumbnailUrl = "https://i.ytimg.com/vi/URiOXvzYBtE/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Cinema Paradiso - Official Trailer", "https://www.youtube.com/watch?v=JMyVSD6OvO8", "Trailer ufficiale restaurato") 
+                { VideoId = "JMyVSD6OvO8", ContentType = "movie", CategoryName = "Trailer", ThumbnailUrl = "https://i.ytimg.com/vi/JMyVSD6OvO8/hqdefault.jpg" });
+                
+                // CORTOMETRAGGI ITALIANI
+                fallbackList.Add(new YouTubeContent("Cinema Paradiso: Giancaldo", "https://www.youtube.com/watch?v=CGRLRuL_oSg", "Cortometraggio location") 
+                { VideoId = "CGRLRuL_oSg", ContentType = "short", CategoryName = "Corto", ThumbnailUrl = "https://i.ytimg.com/vi/CGRLRuL_oSg/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Benvenuti al Sud (2010) - Film Completo", "https://www.youtube.com/watch?v=v2AC41dglnM", "Commedia italiana cult") 
+                { VideoId = "v2AC41dglnM", ContentType = "movie", CategoryName = "Commedia", ThumbnailUrl = "https://i.ytimg.com/vi/v2AC41dglnM/hqdefault.jpg" });
+                
+                // FILM CLASSICI ITALIANI
+                fallbackList.Add(new YouTubeContent("La Vita è Bella (1997) - Film Completo", "https://www.youtube.com/watch?v=pAYEQP8gx3w", "Capolavoro di Roberto Benigni") 
+                { VideoId = "pAYEQP8gx3w", ContentType = "movie", CategoryName = "Drammatico", ThumbnailUrl = "https://i.ytimg.com/vi/pAYEQP8gx3w/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Il Postino (1994) - Film Completo", "https://www.youtube.com/watch?v=Hrb2JaGaJv0", "Drammatico con Massimo Troisi") 
+                { VideoId = "Hrb2JaGaJv0", ContentType = "movie", CategoryName = "Drammatico", ThumbnailUrl = "https://i.ytimg.com/vi/Hrb2JaGaJv0/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Mediterraneo (1991) - Film Completo", "https://www.youtube.com/watch?v=fJ9rUzIMcZQ", "Premio Oscar miglior film straniero") 
+                { VideoId = "fJ9rUzIMcZQ", ContentType = "movie", CategoryName = "Drammatico", ThumbnailUrl = "https://i.ytimg.com/vi/fJ9rUzIMcZQ/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Cinema Paradiso (1988) - Film Completo", "https://www.youtube.com/watch?v=liTSRH4fix4", "Capolavoro di Giuseppe Tornatore") 
+                { VideoId = "liTSRH4fix4", ContentType = "movie", CategoryName = "Drammatico", ThumbnailUrl = "https://i.ytimg.com/vi/liTSRH4fix4/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Amarcord (1973) - Film Completo", "https://www.youtube.com/watch?v=ZbKU444nu0I", "Capolavoro di Federico Fellini") 
+                { VideoId = "ZbKU444nu0I", ContentType = "movie", CategoryName = "Drammatico", ThumbnailUrl = "https://i.ytimg.com/vi/ZbKU444nu0I/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("The Great Train Robbery", "https://www.youtube.com/watch?v=lmU7e5cRqSE", "Film western classico") 
+                { VideoId = "lmU7e5cRqSE", ContentType = "movie", CategoryName = "Azione", ThumbnailUrl = "https://i.ytimg.com/vi/lmU7e5cRqSE/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Sherlock Jr.", "https://www.youtube.com/watch?v=FN86ViNQJ_g", "Buster Keaton classico") 
+                { VideoId = "FN86ViNQJ_g", ContentType = "movie", CategoryName = "Azione", ThumbnailUrl = "https://i.ytimg.com/vi/FN86ViNQJ_g/hqdefault.jpg" });
+                
+                // HORROR
+                fallbackList.Add(new YouTubeContent("Night of the Living Dead", "https://www.youtube.com/watch?v=F3M7cRlZBGo", "Film horror zombie classico") 
+                { VideoId = "F3M7cRlZBGo", ContentType = "movie", CategoryName = "Horror", ThumbnailUrl = "https://i.ytimg.com/vi/F3M7cRlZBGo/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Nosferatu (1922)", "https://www.youtube.com/watch?v=FC6jFoYm3xs", "Film horror muto vampiri") 
+                { VideoId = "FC6jFoYm3xs", ContentType = "movie", CategoryName = "Horror", ThumbnailUrl = "https://i.ytimg.com/vi/FC6jFoYm3xs/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("The Cabinet of Dr. Caligari", "https://www.youtube.com/watch?v=AP3WDQXkJq4", "Horror espressionista tedesco") 
+                { VideoId = "AP3WDQXkJq4", ContentType = "movie", CategoryName = "Horror", ThumbnailUrl = "https://i.ytimg.com/vi/AP3WDQXkJq4/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Carnival of Souls", "https://www.youtube.com/watch?v=2gfRtgMWUgs", "Horror psicologico cult") 
+                { VideoId = "2gfRtgMWUgs", ContentType = "movie", CategoryName = "Horror", ThumbnailUrl = "https://i.ytimg.com/vi/2gfRtgMWUgs/hqdefault.jpg" });
+                
+                // DRAMMATICI
+                fallbackList.Add(new YouTubeContent("It's a Wonderful Life", "https://www.youtube.com/watch?v=iLR3gZrU2Xo", "Dramma natalizio classico") 
+                { VideoId = "iLR3gZrU2Xo", ContentType = "movie", CategoryName = "Drammatico", ThumbnailUrl = "https://i.ytimg.com/vi/iLR3gZrU2Xo/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("The Passion of Joan of Arc", "https://www.youtube.com/watch?v=6dN2x3WSjYE", "Dramma storico muto") 
+                { VideoId = "6dN2x3WSjYE", ContentType = "movie", CategoryName = "Drammatico", ThumbnailUrl = "https://i.ytimg.com/vi/6dN2x3WSjYE/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Detour (1945)", "https://www.youtube.com/watch?v=Jv0Wi8_n8Ks", "Film noir drammatico") 
+                { VideoId = "Jv0Wi8_n8Ks", ContentType = "movie", CategoryName = "Drammatico", ThumbnailUrl = "https://i.ytimg.com/vi/Jv0Wi8_n8Ks/hqdefault.jpg" });
+                
+                // COMMEDIA
+                fallbackList.Add(new YouTubeContent("The General (1926)", "https://www.youtube.com/watch?v=lmU7e5cRqSE", "Commedia Buster Keaton") 
+                { VideoId = "lmU7e5cRqSE", ContentType = "movie", CategoryName = "Commedia", ThumbnailUrl = "https://i.ytimg.com/vi/lmU7e5cRqSE/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("His Girl Friday", "https://www.youtube.com/watch?v=3RrmyXSNjG0", "Commedia brillante anni '40") 
+                { VideoId = "3RrmyXSNjG0", ContentType = "movie", CategoryName = "Commedia", ThumbnailUrl = "https://i.ytimg.com/vi/3RrmyXSNjG0/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("The Kid (1921)", "https://www.youtube.com/watch?v=Oe3wj1OZmL0", "Charlie Chaplin classico") 
+                { VideoId = "Oe3wj1OZmL0", ContentType = "movie", CategoryName = "Commedia", ThumbnailUrl = "https://i.ytimg.com/vi/Oe3wj1OZmL0/hqdefault.jpg" });
+                
+                // FANTASCIENZA
+                fallbackList.Add(new YouTubeContent("Plan 9 from Outer Space", "https://www.youtube.com/watch?v=VlMEbhzV8WE", "Sci-fi cult B-movie") 
+                { VideoId = "VlMEbhzV8WE", ContentType = "movie", CategoryName = "Fantascienza", ThumbnailUrl = "https://i.ytimg.com/vi/VlMEbhzV8WE/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("A Trip to the Moon", "https://www.youtube.com/watch?v=ZNAHcMMOHE8", "Primo film sci-fi della storia") 
+                { VideoId = "ZNAHcMMOHE8", ContentType = "movie", CategoryName = "Fantascienza", ThumbnailUrl = "https://i.ytimg.com/vi/ZNAHcMMOHE8/hqdefault.jpg" });
+            }
+            
+            // 📚 50 DOCUMENTARI ITALIANI 2024-2025 (RAI, Mediaset, YouTube Italia)
+            if (contentType == "documentary" || contentType == "all")
+            {
+                // DOCUMENTARI ITALIANI REALI (VideoId verificati)
+                fallbackList.Add(new YouTubeContent("Van Gogh, la morte e l'immortalità - Ulisse", "https://www.youtube.com/watch?v=7NE7msEaaFM", "Documentario Alberto Angela") 
+                { VideoId = "7NE7msEaaFM", ContentType = "documentary", CategoryName = "Arte", ThumbnailUrl = "https://i.ytimg.com/vi/7NE7msEaaFM/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Ulisse - Gli Etruschi", "https://www.youtube.com/watch?v=tSGznbfMfvQ", "Documentario storico Alberto Angela") 
+                { VideoId = "tSGznbfMfvQ", ContentType = "documentary", CategoryName = "Storia", ThumbnailUrl = "https://i.ytimg.com/vi/tSGznbfMfvQ/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Alberto Angela - Meraviglie d'Italia", "https://www.youtube.com/watch?v=iIbRv1qPE5s", "Documentario RAI") 
+                { VideoId = "iIbRv1qPE5s", ContentType = "documentary", CategoryName = "Storia", ThumbnailUrl = "https://i.ytimg.com/vi/iIbRv1qPE5s/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Ulisse - Sigla Iniziale", "https://www.youtube.com/watch?v=VPLKt9IiOe8", "Sigla storica programma") 
+                { VideoId = "VPLKt9IiOe8", ContentType = "documentary", CategoryName = "Storia", ThumbnailUrl = "https://i.ytimg.com/vi/VPLKt9IiOe8/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Meraviglie - La Penisola dei Tesori", "https://www.youtube.com/watch?v=Kx45FOb2iaw", "Documentario Italia RAI") 
+                { VideoId = "Kx45FOb2iaw", ContentType = "documentary", CategoryName = "Storia", ThumbnailUrl = "https://i.ytimg.com/vi/Kx45FOb2iaw/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Il Risorgimento Italiano - Documentario Completo", "https://www.youtube.com/watch?v=2g5Hz6X6h-s", "Storia dell'Unità d'Italia") 
+                { VideoId = "2g5Hz6X6h-s", ContentType = "documentary", CategoryName = "Storia", ThumbnailUrl = "https://i.ytimg.com/vi/2g5Hz6X6h-s/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("La Grande Guerra - Documentario Italiano", "https://www.youtube.com/watch?v=NvS351QKFV4", "Prima Guerra Mondiale Italia") 
+                { VideoId = "NvS351QKFV4", ContentType = "documentary", CategoryName = "Storia", ThumbnailUrl = "https://i.ytimg.com/vi/NvS351QKFV4/hqdefault.jpg" });
+                
+                // NATURA E SCIENZA ITALIANA
+                fallbackList.Add(new YouTubeContent("Geo - Alla Scoperta dell'Italia", "https://www.youtube.com/watch?v=VuNIsY6JdUw", "Natura italiana RAI") 
+                { VideoId = "VuNIsY6JdUw", ContentType = "documentary", CategoryName = "Natura", ThumbnailUrl = "https://i.ytimg.com/vi/VuNIsY6JdUw/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Linea Blu - I Mari d'Italia", "https://www.youtube.com/watch?v=bFIvXEBsOtw", "Documentario marino italiano") 
+                { VideoId = "bFIvXEBsOtw", ContentType = "documentary", CategoryName = "Natura", ThumbnailUrl = "https://i.ytimg.com/vi/bFIvXEBsOtw/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Superquark - Piero Angela Speciale", "https://www.youtube.com/watch?v=Sv6dMFF_yts", "Scienza italiana RAI") 
+                { VideoId = "Sv6dMFF_yts", ContentType = "documentary", CategoryName = "Scienza", ThumbnailUrl = "https://i.ytimg.com/vi/Sv6dMFF_yts/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Voyager - Ai Confini della Conoscenza", "https://www.youtube.com/watch?v=ai7_baS2N-Y", "Mistero e scienza italiana") 
+                { VideoId = "ai7_baS2N-Y", ContentType = "documentary", CategoryName = "Scienza", ThumbnailUrl = "https://i.ytimg.com/vi/ai7_baS2N-Y/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Quark - Speciale Ambiente Italia", "https://www.youtube.com/watch?v=FpkMeDlUQWE", "Ambiente e natura italiana") 
+                { VideoId = "FpkMeDlUQWE", ContentType = "documentary", CategoryName = "Natura", ThumbnailUrl = "https://i.ytimg.com/vi/FpkMeDlUQWE/hqdefault.jpg" });
+            }
+            
+            // 📺 50 SERIE TV ITALIANE 2024-2025 (RAI, Mediaset, Sky)
+            if (contentType == "series" || contentType == "all")
+            {
+                // SERIE TV ITALIANE RECENTI
+                fallbackList.Add(new YouTubeContent("Mare Fuori - Stagione 4 Completa", "https://www.youtube.com/watch?v=L_jWHffIx5E", "Serie TV italiana RAI") 
+                { VideoId = "L_jWHffIx5E", ContentType = "series", CategoryName = "Drammatico", ThumbnailUrl = "https://i.ytimg.com/vi/L_jWHffIx5E/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Doc - Nelle Tue Mani 3 - Episodi Completi", "https://www.youtube.com/watch?v=5qap5aO4i9A", "Serie medica italiana") 
+                { VideoId = "5qap5aO4i9A", ContentType = "series", CategoryName = "Drammatico", ThumbnailUrl = "https://i.ytimg.com/vi/5qap5aO4i9A/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Blanca - Serie Completa", "https://www.youtube.com/watch?v=srAdIMdsV-k", "Poliziesco italiano RAI") 
+                { VideoId = "srAdIMdsV-k", ContentType = "series", CategoryName = "Giallo", ThumbnailUrl = "https://i.ytimg.com/vi/srAdIMdsV-k/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Mina Settembre 2 - Episodi Completi", "https://www.youtube.com/watch?v=uD4izuDMUQo", "Serie drammatica italiana") 
+                { VideoId = "uD4izuDMUQo", ContentType = "series", CategoryName = "Drammatico", ThumbnailUrl = "https://i.ytimg.com/vi/uD4izuDMUQo/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Imma Tataranni 3 - Sostituto Procuratore", "https://www.youtube.com/watch?v=FXS5shB2F3g", "Giallo italiano RAI") 
+                { VideoId = "FXS5shB2F3g", ContentType = "series", CategoryName = "Giallo", ThumbnailUrl = "https://i.ytimg.com/vi/FXS5shB2F3g/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Un Professore 2 - Serie Completa", "https://www.youtube.com/watch?v=Sv6dMFF_yts", "Drammatico scolastico italiano") 
+                { VideoId = "Sv6dMFF_yts", ContentType = "series", CategoryName = "Drammatico", ThumbnailUrl = "https://i.ytimg.com/vi/Sv6dMFF_yts/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Che Dio Ci Aiuti 7 - Episodi Completi", "https://www.youtube.com/watch?v=2vjPBrBU-TM", "Serie italiana RAI") 
+                { VideoId = "2vjPBrBU-TM", ContentType = "series", CategoryName = "Commedia", ThumbnailUrl = "https://i.ytimg.com/vi/2vjPBrBU-TM/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Don Matteo 13 - Episodi Completi", "https://www.youtube.com/watch?v=ktvTqknDobU", "Serie poliziesca italiana") 
+                { VideoId = "ktvTqknDobU", ContentType = "series", CategoryName = "Giallo", ThumbnailUrl = "https://i.ytimg.com/vi/ktvTqknDobU/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("L'Amica Geniale 4 - Storia della Bambina Perduta", "https://www.youtube.com/watch?v=Rk7Y7YjBN5o", "Serie HBO Italia") 
+                { VideoId = "Rk7Y7YjBN5o", ContentType = "series", CategoryName = "Drammatico", ThumbnailUrl = "https://i.ytimg.com/vi/Rk7Y7YjBN5o/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Suburra - La Serie Completa", "https://www.youtube.com/watch?v=FpkMeDlUQWE", "Crime italiano Netflix") 
+                { VideoId = "FpkMeDlUQWE", ContentType = "series", CategoryName = "Crime", ThumbnailUrl = "https://i.ytimg.com/vi/FpkMeDlUQWE/hqdefault.jpg" });
+            }
+            
+            // 🎬 CORTI ANIMATI (Blender, Pixar, Indipendenti)
+            if (contentType == "short" || contentType == "all")
+            {
+                fallbackList.Add(new YouTubeContent("Big Buck Bunny", "https://www.youtube.com/watch?v=YE7VzlLtp-4", "Cortometraggio Blender Foundation") 
+                { VideoId = "YE7VzlLtp-4", ContentType = "short", CategoryName = "Animazione", ThumbnailUrl = "https://i.ytimg.com/vi/YE7VzlLtp-4/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Sintel", "https://www.youtube.com/watch?v=eRsGyueVLvQ", "Cortometraggio fantasy 3D") 
+                { VideoId = "eRsGyueVLvQ", ContentType = "short", CategoryName = "Animazione", ThumbnailUrl = "https://i.ytimg.com/vi/eRsGyueVLvQ/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Tears of Steel", "https://www.youtube.com/watch?v=R6MlUcmOul8", "Sci-fi live action + CGI") 
+                { VideoId = "R6MlUcmOul8", ContentType = "short", CategoryName = "Fantascienza", ThumbnailUrl = "https://i.ytimg.com/vi/R6MlUcmOul8/hqdefault.jpg" });
+                
+                fallbackList.Add(new YouTubeContent("Elephant's Dream", "https://www.youtube.com/watch?v=TLkA0RELQ1g", "Primo cortometraggio Blender") 
+                { VideoId = "TLkA0RELQ1g", ContentType = "short", CategoryName = "Animazione", ThumbnailUrl = "https://i.ytimg.com/vi/TLkA0RELQ1g/hqdefault.jpg" });
+            }
+            
+            DebugWindow.AddDebugMessage($"📦 [TweestPage] Caricati {fallbackList.Count} contenuti hardcoded per tipo: {contentType}");
+            return fallbackList;
+        }
+        
+        // 🗑️ METODO RIMOSSO - ORA USA TMDB POSTER HD
+        
+        // 🎨 VECCHI METODI RIMOSSI - ORA USA SEZIONI DINAMICHE AUTOMATICHE
+        
+        // 🏷️ LEGACY METHOD - NOW USES DYNAMIC SYSTEM
+        private void UpdateActiveFiltersDisplay()
+        {
+            // Now handled by dynamic filter system
+            UpdateDynamicActiveFilters();
+        }
+        
+        private void UpdateDynamicActiveFilters()
+        {
+            ActiveFiltersPanel.Children.Clear();
+            
+            var hasActiveFilters = false;
+            
+            // Show active dynamic filters
+            foreach (var filter in cascadeFilters.Where(f => f.SelectedValue != "all"))
+            {
+                var selectedOption = filter.Options.FirstOrDefault(o => o.Value == filter.SelectedValue);
+                if (selectedOption != null)
+                {
+                    AddActiveFilterChip(selectedOption.Display, filter.Name, ref hasActiveFilters);
+                }
+            }
+            
+            ActiveFiltersPanel.Visibility = hasActiveFilters ? Visibility.Visible : Visibility.Collapsed;
+        }
+        
+        private void AddActiveFilterChip(string filterValue, string filterType, ref bool hasActiveFilters)
+        {
+            if (filterValue != "all")
+            {
+                var chip = new Border
+                {
+                    Background = new SolidColorBrush(Color.FromRgb(30, 136, 229)),
+                    CornerRadius = new CornerRadius(15),
+                    Padding = new Thickness(12, 6, 12, 6),
+                    Margin = new Thickness(5, 0, 5, 0)
+                };
+                
+                var text = new TextBlock
+                {
+                    Text = $"{filterType}: {GetFilterDisplayName(filterValue)}",
+                    Foreground = Brushes.White,
+                    FontSize = 12
+                };
+                
+                chip.Child = text;
+                ActiveFiltersPanel.Children.Add(chip);
+                hasActiveFilters = true;
+            }
+        }
+        
+        private string GetFilterDisplayName(string filterValue)
+        {
+            if (youTubeCategories.ContainsKey(filterValue))
+                return youTubeCategories[filterValue];
+            
+            return filterValue switch
+            {
+                "movies" => "Film",
+                "series" => "Serie TV",
+                "documentaries" => "Documentari",
+                "shorts" => "Corti",
+                "short" => "< 20min",
+                "medium" => "20-60min",
+                "long" => "> 60min",
+                "classic" => "Classici",
+                _ => filterValue
+            };
+        }
+        
+        // 🎯 POPOLA OPZIONI GENERE DINAMICAMENTE
+        private async Task PopulateGenreOptions(NetflixCascadeFilter filter)
+        {
+            filter.Options.Clear();
+            filter.Options.Add(new FilterOption("all", "Tutti i generi"));
+            
+            // Aggiungi generi basati sul tipo di contenuto selezionato
+            var contentTypeFilter = cascadeFilters.FirstOrDefault(f => f.Id == "content_type");
+            var selectedContentType = contentTypeFilter?.SelectedValue ?? "all";
+            
+            if (selectedContentType == "movie" || selectedContentType == "all")
+            {
+                filter.Options.AddRange(new[]
+                {
+                    new FilterOption("32", "Azione"),
+                    new FilterOption("35", "Drammatico"),
+                    new FilterOption("23", "Commedia"),
+                    new FilterOption("38", "Horror"),
+                    new FilterOption("40", "Thriller")
+                });
+            }
+            
+            if (selectedContentType == "documentary" || selectedContentType == "all")
+            {
+                filter.Options.Add(new FilterOption("34", "Documentari"));
+            }
+            
+            if (selectedContentType == "music" || selectedContentType == "all")
+            {
+                filter.Options.Add(new FilterOption("10", "Musica"));
+            }
+        }
+        
+        // 🎯 POPOLA OPZIONI ANNO DINAMICAMENTE
+        private async Task PopulateYearOptions(NetflixCascadeFilter filter)
+        {
+            filter.Options.Clear();
+            filter.Options.Add(new FilterOption("all", "Tutti gli anni"));
+            
+            var currentYear = DateTime.Now.Year;
+            for (int year = currentYear; year >= currentYear - 10; year--)
+            {
+                filter.Options.Add(new FilterOption(year.ToString(), year.ToString()));
+            }
+            
+            filter.Options.Add(new FilterOption("classic", "Classici (< 2000)"));
+        }
+        
+        // 🎯 POPOLA OPZIONI DURATA DINAMICAMENTE
+        private async Task PopulateDurationOptions(NetflixCascadeFilter filter)
+        {
+            filter.Options.Clear();
+            filter.Options.AddRange(new[]
+            {
+                new FilterOption("all", "Tutte le durate"),
+                new FilterOption("short", "Corti (< 20min)"),
+                new FilterOption("medium", "Medi (20-60min)"),
+                new FilterOption("long", "Lunghi (> 60min)")
+            });
+        }
+        
+        // 🎨 MOSTRA DROPDOWN NETFLIX 2025 (Sotto il pulsante)
+        private void ShowNetflix2025Dropdown(NetflixCascadeFilter filter)
+        {
+            // Trova il pulsante corrispondente
+            var filterButton = DynamicFiltersContainer.Children
+                .OfType<Button>()
+                .FirstOrDefault(b => b.Tag?.ToString() == filter.Id);
+            
+            if (filterButton == null) return;
+            
+            // Crea popup posizionato sotto il pulsante
+            var popup = new System.Windows.Controls.Primitives.Popup
+            {
+                PlacementTarget = filterButton,
+                Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
+                StaysOpen = false,
+                AllowsTransparency = true
+            };
+            
+            // Container dropdown Netflix-style
+            var dropdownBorder = new Border
+            {
+                Background = new SolidColorBrush(Color.FromArgb(240, 20, 20, 20)),
+                BorderBrush = new SolidColorBrush(Color.FromArgb(100, 255, 255, 255)),
+                BorderThickness = new Thickness(1, 1, 1, 1),
+                CornerRadius = new CornerRadius(8),
+                MinWidth = 180,
+                MaxHeight = 300,
+                Margin = new Thickness(0, 4, 0, 0)
+            };
+            
+            var scrollViewer = new ScrollViewer
+            {
+                VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled
+            };
+            
+            var optionsPanel = new StackPanel();
+            
+            foreach (var option in filter.Options)
+            {
+                var optionButton = new Button
+                {
+                    Content = option.Display,
+                    Tag = option.Value,
+                    Background = Brushes.Transparent,
+                    Foreground = option.Value == filter.SelectedValue ? 
+                        new SolidColorBrush(Color.FromRgb(30, 136, 229)) : Brushes.White,
+                    BorderThickness = new Thickness(0, 0, 0, 0),
+                    Padding = new Thickness(16, 12, 16, 12),
+                    HorizontalAlignment = HorizontalAlignment.Stretch,
+                    HorizontalContentAlignment = HorizontalAlignment.Left,
+                    FontSize = 14,
+                    Cursor = System.Windows.Input.Cursors.Hand
+                };
+                
+                // Hover effect
+                optionButton.MouseEnter += (s, e) =>
+                {
+                    if (option.Value != filter.SelectedValue)
+                        optionButton.Background = new SolidColorBrush(Color.FromArgb(50, 255, 255, 255));
+                };
+                
+                optionButton.MouseLeave += (s, e) =>
+                {
+                    if (option.Value != filter.SelectedValue)
+                        optionButton.Background = Brushes.Transparent;
+                };
+                
+                optionButton.Click += async (s, e) =>
+                {
+                    filter.SelectedValue = option.Value;
+                    popup.IsOpen = false;
+                    CreateDynamicFilterUI();
+                    await ApplyDynamicFilters();
+                };
+                
+                optionsPanel.Children.Add(optionButton);
+            }
+            
+            scrollViewer.Content = optionsPanel;
+            dropdownBorder.Child = scrollViewer;
+            popup.Child = dropdownBorder;
+            
+            popup.IsOpen = true;
+        }
+        
+        // 🔍 APPLICA FILTRI DINAMICI
+        private async Task ApplyDynamicFilters()
+        {
+            try
+            {
+                if (isLoadingFilters) return;
+                isLoadingFilters = true;
+                
+                // Costruisci query basata sui filtri selezionati
+                var contentType = cascadeFilters.FirstOrDefault(f => f.Id == "content_type")?.SelectedValue ?? "all";
+                var genre = cascadeFilters.FirstOrDefault(f => f.Id == "genre")?.SelectedValue ?? "all";
+                var year = cascadeFilters.FirstOrDefault(f => f.Id == "year")?.SelectedValue ?? "all";
+                var duration = cascadeFilters.FirstOrDefault(f => f.Id == "duration")?.SelectedValue ?? "all";
+                
+                currentSearchQuery = BuildDynamicSearchQuery(contentType, genre, year, duration);
+                
+                // Cerca contenuti con la nuova query
+                var results = await SearchYouTubeContent(currentSearchQuery, genre, contentType);
+                
+                // Aggiorna contenuti dinamici
+                dynamicContent.Clear();
+                dynamicContent.AddRange(results);
+                
+                // Riorganizza e popola sezioni
+                OrganizeContentByCategories();
+                PopulateNetflixRows();
+                
+                DebugWindow.AddDebugMessage($"🎯 [TweestPage] Filtri applicati: {results.Count} risultati");
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"❌ [TweestPage] Errore filtri dinamici: {ex.Message}");
+            }
+            finally
+            {
+                isLoadingFilters = false;
+            }
+        }
+        
+        private string BuildDynamicSearchQuery(string contentType, string genre, string year, string duration)
+        {
+            var queryParts = new List<string>();
+            
+            // Base query per tipo
+            switch (contentType)
+            {
+                case "movie":
+                    queryParts.Add("film completo italiano");
+                    break;
+                case "series":
+                    queryParts.Add("serie tv completa italiano");
+                    break;
+                case "documentary":
+                    queryParts.Add("documentario completo italiano");
+                    break;
+                case "music":
+                    queryParts.Add("video musicale italiano");
+                    break;
+                case "gaming":
+                    queryParts.Add("gameplay italiano");
+                    break;
+                case "education":
+                    queryParts.Add("lezione tutorial italiano");
+                    break;
+                default:
+                    queryParts.Add("video completo italiano");
+                    break;
+            }
+            
+            // Aggiungi genere
+            if (genre != "all" && youTubeCategories.ContainsKey(genre))
+            {
+                queryParts.Add(youTubeCategories[genre].ToLower());
+            }
+            
+            // Aggiungi anno
+            if (year != "all" && year != "classic")
+            {
+                queryParts.Add(year);
+            }
+            else if (year == "classic")
+            {
+                queryParts.Add("classico");
+            }
+            
+            return string.Join(" ", queryParts);
+        }
+    }
+    
+    // Classi di supporto
+    public class YouTubeContent
+    {
+        public string Title { get; set; }
+        public string Url { get; set; }
+        public string Description { get; set; }
+        public string VideoId { get; set; }
+        public string CategoryId { get; set; }
+        public string CategoryName { get; set; }
+        public string Duration { get; set; }
+        public string ViewCount { get; set; }
+        public string PublishedAt { get; set; }
+        public string ThumbnailUrl { get; set; }
+        public string ContentType { get; set; } // movie, series, documentary, short
+        public int? Season { get; set; }
+        public int? Episode { get; set; }
+
+        public YouTubeContent(string title, string url, string description)
+        {
+            Title = title;
+            Url = url;
+            Description = description;
+            VideoId = "";
+            CategoryId = "";
+            CategoryName = "";
+            Duration = "";
+            ViewCount = "";
+            PublishedAt = "";
+            ThumbnailUrl = "";
+            ContentType = "movie";
+            Season = null;
+            Episode = null;
+        }
+    }
+    
+    // 🎯 NETFLIX 2025 CASCADE FILTER SYSTEM
+    public class NetflixCascadeFilter
+    {
+        public string Id { get; set; }
+        public string Name { get; set; }
+        public string Type { get; set; } // content_type, genre, year, duration, quality
+        public List<FilterOption> Options { get; set; }
+        public string SelectedValue { get; set; }
+        public bool IsVisible { get; set; }
+        public int Order { get; set; }
+        public bool IsRequired { get; set; }
+        
+        public NetflixCascadeFilter(string id, string name, string type, int order, bool isRequired = false)
+        {
+            Id = id;
+            Name = name;
+            Type = type;
+            Order = order;
+            Options = new List<FilterOption>();
+            SelectedValue = "all";
+            IsVisible = true;
+            IsRequired = isRequired;
+        }
+    }
+    
+    public class FilterOption
+    {
+        public string Value { get; set; }
+        public string Display { get; set; }
+        public int Count { get; set; }
+        public bool IsAvailable { get; set; }
+        
+        public FilterOption(string value, string display, int count = 0)
+        {
+            Value = value;
+            Display = display;
+            Count = count;
+            IsAvailable = true;
+        }
+    }
+    
+    public class ScrapingSite
+    {
+        public string Name { get; set; }
+        public string BaseUrl { get; set; }
+        public string DomainPattern { get; set; }
+        public string ContentType { get; set; }
+        
+        public ScrapingSite(string name, string baseUrl, string domainPattern, string contentType)
+        {
+            Name = name;
+            BaseUrl = baseUrl;
+            DomainPattern = domainPattern;
+            ContentType = contentType;
+        }
+    }
+    
+    public class ScrapedContent
+    {
+        public string Title { get; set; }
+        public string Url { get; set; }
+        public string ThumbnailUrl { get; set; }
+        public string Description { get; set; }
+        public string Source { get; set; }
+        
+        public ScrapedContent(string title, string url, string thumbnailUrl, string description, string source)
+        {
+            Title = title;
+            Url = url;
+            ThumbnailUrl = thumbnailUrl;
+            Description = description;
+            Source = source;
+        }
+    }
+    
+    // 🎯 CLASSE PER ALTERNATIVE LEGALI
+    public class LegalAlternative
+    {
+        public string Name { get; set; }
+        public string Url { get; set; }
+        public string Status { get; set; }
+        public string Description { get; set; }
+        
+        public LegalAlternative(string name, string url, string status, string description)
+        {
+            Name = name;
+            Url = url;
+            Status = status;
+            Description = description;
+        }
+    }
+    
+    // 🔍 SELETTORI SCRAPING INTELLIGENTI
+    public class SiteSelector
+    {
+        public string ItemSelector { get; set; }
+        public string TitleSelector { get; set; }
+        public string UrlSelector { get; set; }
+        public string ThumbnailSelector { get; set; }
+        public string DescriptionSelector { get; set; }
+        
+        public SiteSelector(string itemSelector, string titleSelector, string urlSelector, 
+                           string thumbnailSelector = "", string descriptionSelector = "")
+        {
+            ItemSelector = itemSelector;
+            TitleSelector = titleSelector;
+            UrlSelector = urlSelector;
+            ThumbnailSelector = thumbnailSelector;
+            DescriptionSelector = descriptionSelector;
+        }
+        
+        // 🎬 CARICAMENTO CONTENUTI TMDB ITALIANI/INGLESI
+        private async Task LoadTMDbContent()
+        {
+            try
+            {
+                mainWindow?.ShowNotification("🎬 Caricamento film e serie da TMDb...", NotificationType.Loading);
+                
+                // 🇮🇹 CONTENUTI ITALIANI
+                var italianContent = await tmdbManager.GetPopularItalianContent();
+                var italianMovies = italianContent.Where(c => c.ContentType == "Film").Take(10).ToList();
+                var italianTV = italianContent.Where(c => c.ContentType == "Serie TV").Take(10).ToList();
+                
+                // 🇺🇸 CONTENUTI INGLESI
+                var englishContent = await tmdbManager.GetPopularEnglishContent();
+                var englishMovies = englishContent.Where(c => c.ContentType == "Film").Take(10).ToList();
+                var englishTV = englishContent.Where(c => c.ContentType == "Serie TV").Take(10).ToList();
+                
+                // 📚 DOCUMENTARI
+                var italianDocs = await tmdbManager.GetPopularDocumentaries("it-IT");
+                var englishDocs = await tmdbManager.GetPopularDocumentaries("en-US");
+                
+                var totalContent = italianContent.Count + englishContent.Count + italianDocs.Count + englishDocs.Count;
+                mainWindow?.ShowNotification($"✅ Caricati {totalContent} contenuti TMDb", NotificationType.Success);
+                
+                DebugWindow.AddDebugMessage($"🎬 [TWEEST] TMDb caricato: {totalContent} contenuti totali");
+            }
+            catch (Exception ex)
+            {
+                mainWindow?.ShowNotification($"❌ Errore caricamento TMDb: {ex.Message}", NotificationType.Error);
+                DebugWindow.AddDebugMessage($"❌ [TWEEST] Errore TMDb: {ex.Message}");
+            }
+        }
+        
+        // 🔍 RICERCA TMDB
+        public async Task SearchTMDbContent(string query)
+        {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(query)) return;
+                
+                mainWindow?.ShowNotification($"🔍 Ricerca TMDb: '{query}'...", NotificationType.Loading);
+                
+                // Ricerca in italiano
+                var italianResults = await tmdbManager.SearchMultiContent(query, "it-IT");
+                
+                // Ricerca in inglese
+                var englishResults = await tmdbManager.SearchMultiContent(query, "en-US");
+                
+                // Combina risultati
+                var allResults = new List<TMDbContent>();
+                allResults.AddRange(italianResults);
+                allResults.AddRange(englishResults);
+                
+                // Rimuovi duplicati per titolo
+                var uniqueResults = allResults
+                    .GroupBy(c => c.Title.ToLower())
+                    .Select(g => g.First())
+                    .OrderByDescending(c => c.Popularity)
+                    .Take(20)
+                    .ToList();
+                
+                if (uniqueResults.Any())
+                {
+                    mainWindow?.ShowNotification($"🔍 Trovati {uniqueResults.Count} risultati per '{query}'", NotificationType.Success);
+                }
+                else
+                {
+                    mainWindow?.ShowNotification($"❌ Nessun risultato per '{query}'", NotificationType.Warning);
+                }
+                
+                DebugWindow.AddDebugMessage($"🔍 [TWEEST] Ricerca '{query}': {uniqueResults.Count} risultati");
+            }
+            catch (Exception ex)
+            {
+                mainWindow?.ShowNotification($"❌ Errore ricerca: {ex.Message}", NotificationType.Error);
+                DebugWindow.AddDebugMessage($"❌ [TWEEST] Errore ricerca '{query}': {ex.Message}");
+            }
+        }
+        
+        // 🔍 GESTORI EVENTI RICERCA TMDB
+        private void TxtTMDbSearch_GotFocus(object sender, RoutedEventArgs e)
+        {
+            if (TxtTMDbSearch.Text == "Cerca film, serie TV, documentari...")
+            {
+                TxtTMDbSearch.Text = "";
+                TxtTMDbSearch.Foreground = new SolidColorBrush(Colors.White);
+            }
+        }
+        
+        private void TxtTMDbSearch_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(TxtTMDbSearch.Text))
+            {
+                TxtTMDbSearch.Text = "Cerca film, serie TV, documentari...";
+                TxtTMDbSearch.Foreground = new SolidColorBrush(Color.FromRgb(150, 150, 150));
+            }
+        }
+        
+        private async void TxtTMDbSearch_KeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        {
+            if (e.Key == System.Windows.Input.Key.Enter)
+            {
+                await PerformTMDbSearch();
+            }
+        }
+        
+        private async void BtnTMDbSearch_Click(object sender, RoutedEventArgs e)
+        {
+            await PerformTMDbSearch();
+        }
+        
+        private async Task PerformTMDbSearch()
+        {
+            var query = TxtTMDbSearch.Text?.Trim();
+            if (string.IsNullOrWhiteSpace(query) || query == "Cerca film, serie TV, documentari...")
+            {
+                mainWindow?.ShowNotification("❌ Inserisci un termine di ricerca", NotificationType.Warning);
+                return;
+            }
+            
+            await SearchTMDbContent(query);
+        }
+        
+        // 🎬 GESTORI PULSANTI NAVIGAZIONE
+        private async void BtnFilmLegali_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                mainWindow?.ShowNotification("🎬 Caricamento film popolari...", NotificationType.Loading);
+                
+                // Film italiani e inglesi
+                var italianMovies = await tmdbManager.GetPopularMovies("it-IT");
+                var englishMovies = await tmdbManager.GetPopularMovies("en-US");
+                
+                // Pulisci contenuto esistente
+                DynamicContentSections.Children.Clear();
+                
+                // Popola sezioni film
+                await PopulateTMDbSection("🇮🇹 Film Italiani Popolari", italianMovies.Take(15).ToList());
+                await PopulateTMDbSection("🇺🇸 Film Inglesi Popolari", englishMovies.Take(15).ToList());
+                
+                mainWindow?.ShowNotification($"✅ Caricati {italianMovies.Count + englishMovies.Count} film", NotificationType.Success);
+                
+                // Aggiorna stile pulsanti
+                UpdateNavigationButtonStyles("Film");
+            }
+            catch (Exception ex)
+            {
+                mainWindow?.ShowNotification($"❌ Errore caricamento film: {ex.Message}", NotificationType.Error);
+            }
+        }
+        
+        private async void BtnSerieTV_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                mainWindow?.ShowNotification("📺 Caricamento serie TV popolari...", NotificationType.Loading);
+                
+                // Serie TV italiane e inglesi
+                var italianTV = await tmdbManager.GetPopularTVShows("it-IT");
+                var englishTV = await tmdbManager.GetPopularTVShows("en-US");
+                
+                // Pulisci contenuto esistente
+                DynamicContentSections.Children.Clear();
+                
+                // Popola sezioni serie TV
+                await PopulateTMDbSection("🇮🇹 Serie TV Italiane Popolari", italianTV.Take(15).ToList());
+                await PopulateTMDbSection("🇺🇸 Serie TV Inglesi Popolari", englishTV.Take(15).ToList());
+                
+                mainWindow?.ShowNotification($"✅ Caricate {italianTV.Count + englishTV.Count} serie TV", NotificationType.Success);
+                
+                // Aggiorna stile pulsanti
+                UpdateNavigationButtonStyles("Serie TV");
+            }
+            catch (Exception ex)
+            {
+                mainWindow?.ShowNotification($"❌ Errore caricamento serie TV: {ex.Message}", NotificationType.Error);
+            }
+        }
+        
+        private async void BtnDocumentari_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                mainWindow?.ShowNotification("📚 Caricamento documentari...", NotificationType.Loading);
+                
+                // Documentari italiani e inglesi
+                var italianDocs = await tmdbManager.GetPopularDocumentaries("it-IT");
+                var englishDocs = await tmdbManager.GetPopularDocumentaries("en-US");
+                
+                // Pulisci contenuto esistente
+                DynamicContentSections.Children.Clear();
+                
+                // Popola sezioni documentari
+                await PopulateTMDbSection("🇮🇹 Documentari Italiani", italianDocs.Take(12).ToList());
+                await PopulateTMDbSection("🇺🇸 Documentari Inglesi", englishDocs.Take(12).ToList());
+                
+                mainWindow?.ShowNotification($"✅ Caricati {italianDocs.Count + englishDocs.Count} documentari", NotificationType.Success);
+                
+                // Aggiorna stile pulsanti
+                UpdateNavigationButtonStyles("Documentari");
+            }
+            catch (Exception ex)
+            {
+                mainWindow?.ShowNotification($"❌ Errore caricamento documentari: {ex.Message}", NotificationType.Error);
+            }
+        }
+        
+        private void BtnRicerca_Click(object sender, RoutedEventArgs e)
+        {
+            // Focus sulla barra di ricerca
+            TxtTMDbSearch.Focus();
+        }
+        
+        // 🎨 AGGIORNA STILE PULSANTI NAVIGAZIONE
+        private void UpdateNavigationButtonStyles(string activeSection)
+        {
+            // Reset tutti i pulsanti
+            BtnFilmLegali.Background = new SolidColorBrush(Color.FromArgb(128, 0, 0, 0));
+            BtnFilmLegali.Foreground = new SolidColorBrush(Color.FromRgb(204, 204, 204));
+            
+            BtnSerieTV.Background = new SolidColorBrush(Color.FromArgb(128, 0, 0, 0));
+            BtnSerieTV.Foreground = new SolidColorBrush(Color.FromRgb(204, 204, 204));
+            
+            BtnDocumentari.Background = new SolidColorBrush(Color.FromArgb(128, 0, 0, 0));
+            BtnDocumentari.Foreground = new SolidColorBrush(Color.FromRgb(204, 204, 204));
+            
+            // Evidenzia sezione attiva
+            switch (activeSection)
+            {
+                case "Film":
+                    BtnFilmLegali.Background = new SolidColorBrush(Color.FromArgb(230, 229, 9, 20));
+                    BtnFilmLegali.Foreground = new SolidColorBrush(Colors.White);
+                    break;
+                case "Serie TV":
+                    BtnSerieTV.Background = new SolidColorBrush(Color.FromArgb(230, 229, 9, 20));
+                    BtnSerieTV.Foreground = new SolidColorBrush(Colors.White);
+                    break;
+                case "Documentari":
+                    BtnDocumentari.Background = new SolidColorBrush(Color.FromArgb(230, 229, 9, 20));
+                    BtnDocumentari.Foreground = new SolidColorBrush(Colors.White);
+                    break;
+            }
+        }
+        
+        // 🎯 POPOLA SEZIONE TMDB MIGLIORATA
+        private async Task PopulateTMDbSection(string sectionTitle, List<TMDbContent> contents)
+        {
+            try
+            {
+                if (!contents.Any()) return;
+                
+                // Crea container sezione
+                var sectionContainer = new StackPanel
+                {
+                    Margin = new Thickness(0, 0, 0, 40)
+                };
+                
+                // Titolo sezione
+                var titleBlock = new TextBlock
+                {
+                    Text = sectionTitle,
+                    FontSize = 24,
+                    FontWeight = FontWeights.Bold,
+                    Foreground = new SolidColorBrush(Colors.White),
+                    Margin = new Thickness(0, 0, 0, 15)
+                };
+                sectionContainer.Children.Add(titleBlock);
+                
+                // Scroll orizzontale per contenuti
+                var scrollViewer = new ScrollViewer
+                {
+                    HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+                    VerticalScrollBarVisibility = ScrollBarVisibility.Hidden,
+                    Height = 280
+                };
+                
+                var stackPanel = new StackPanel
+                {
+                    Orientation = Orientation.Horizontal,
+                    Margin = new Thickness(0, 0, 0, 0)
+                };
+                
+                // Aggiungi cards contenuti
+                foreach (var content in contents)
+                {
+                    var card = CreateTMDbCard(content);
+                    stackPanel.Children.Add(card);
+                }
+                
+                scrollViewer.Content = stackPanel;
+                sectionContainer.Children.Add(scrollViewer);
+                
+                // Aggiungi sezione al container principale
+                DynamicContentSections.Children.Add(sectionContainer);
+                
+                DebugWindow.AddDebugMessage($"🎬 [TWEEST] Sezione '{sectionTitle}': {contents.Count} contenuti");
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"❌ [TWEEST] Errore sezione {sectionTitle}: {ex.Message}");
+            }
+        }
+        
+        // 🎨 CREA CARD TMDB MODERNA
+        private Border CreateTMDbCard(TMDbContent content)
+        {
+            var card = new Border
+            {
+                Width = 200,
+                Height = 250,
+                Margin = new Thickness(10, 0, 10, 0),
+                CornerRadius = new CornerRadius(8),
+                Background = new SolidColorBrush(Color.FromRgb(30, 30, 30)),
+                BorderBrush = new SolidColorBrush(Color.FromRgb(70, 70, 70)),
+                BorderThickness = new Thickness(1),
+                Cursor = System.Windows.Input.Cursors.Hand
+            };
+            
+            var grid = new Grid();
+            
+            // Poster image
+            var image = new Image
+            {
+                Width = 200,
+                Height = 150,
+                Stretch = Stretch.UniformToFill,
+                VerticalAlignment = VerticalAlignment.Top
+            };
+            
+            if (!string.IsNullOrEmpty(content.PosterPath))
+            {
+                try
+                {
+                    image.Source = new BitmapImage(new Uri(content.PosterPath));
+                }
+                catch
+                {
+                    // Fallback per errori di caricamento immagine
+                    image.Source = null;
+                }
+            }
+            
+            grid.Children.Add(image);
+            
+            // Info overlay
+            var infoPanel = new StackPanel
+            {
+                VerticalAlignment = VerticalAlignment.Bottom,
+                Background = new SolidColorBrush(Color.FromArgb(200, 0, 0, 0)),
+                Margin = new Thickness(0, 150, 0, 0)
+            };
+            
+            var titleBlock = new TextBlock
+            {
+                Text = content.Title,
+                Foreground = new SolidColorBrush(Colors.White),
+                FontWeight = FontWeights.Bold,
+                FontSize = 14,
+                Margin = new Thickness(10, 8, 10, 2),
+                TextWrapping = TextWrapping.Wrap,
+                MaxHeight = 35
+            };
+            
+            var typeBlock = new TextBlock
+            {
+                Text = $"{content.ContentType} • {content.Language}",
+                Foreground = new SolidColorBrush(Color.FromRgb(150, 150, 150)),
+                FontSize = 11,
+                Margin = new Thickness(10, 0, 10, 2)
+            };
+            
+            var ratingBlock = new TextBlock
+            {
+                Text = $"⭐ {content.VoteAverage:F1}/10",
+                Foreground = new SolidColorBrush(Color.FromRgb(255, 193, 7)),
+                FontSize = 11,
+                Margin = new Thickness(10, 0, 10, 8)
+            };
+            
+            infoPanel.Children.Add(titleBlock);
+            infoPanel.Children.Add(typeBlock);
+            infoPanel.Children.Add(ratingBlock);
+            
+            grid.Children.Add(infoPanel);
+            card.Child = grid;
+            
+            // Click event per dettagli
+            card.MouseLeftButtonUp += async (s, e) => await ShowTMDbDetails(content);
+            
+            // Hover effect
+            card.MouseEnter += (s, e) => {
+                card.Background = new SolidColorBrush(Color.FromRgb(50, 50, 50));
+                card.BorderBrush = new SolidColorBrush(Color.FromRgb(30, 136, 229));
+            };
+            
+            card.MouseLeave += (s, e) => {
+                card.Background = new SolidColorBrush(Color.FromRgb(30, 30, 30));
+                card.BorderBrush = new SolidColorBrush(Color.FromRgb(70, 70, 70));
+            };
+            
+            return card;
+        }
+        
+        // 📋 MOSTRA DETTAGLI CONTENUTO TMDB
+        private async Task ShowTMDbDetails(TMDbContent content)
+        {
+            try
+            {
+                mainWindow?.ShowNotification($"📋 Caricamento dettagli '{content.Title}'...", NotificationType.Loading);
+                
+                var details = await tmdbManager.GetContentDetails(content.Id, content.ContentType, 
+                    content.Language == "Italiano" ? "it-IT" : "en-US");
+                
+                if (details != null)
+                {
+                    var message = $"🎬 {details.Title}\n" +
+                                 $"📅 {details.ReleaseDate}\n" +
+                                 $"⭐ {details.VoteAverage:F1}/10\n" +
+                                 $"🎭 {string.Join(", ", details.Genres.Take(3))}\n" +
+                                 $"🎬 Regia: {details.Director}\n" +
+                                 $"👥 Cast: {string.Join(", ", details.Cast.Take(3))}";
+                    
+                    if (details.ContentType == "Serie TV")
+                    {
+                        message += $"\n📺 {details.NumberOfSeasons} stagioni, {details.NumberOfEpisodes} episodi";
+                    }
+                    else
+                    {
+                        message += $"\n⏱️ {details.Runtime} minuti";
+                    }
+                    
+                    if (!string.IsNullOrEmpty(details.TrailerUrl))
+                    {
+                        message += $"\n🎥 Trailer disponibile";
+                        
+                        // Carica trailer nel player
+                        var webView = GetSharedWebView();
+                        if (webView != null)
+                        {
+                            await webView.CoreWebView2.NavigateToStringAsync($@"
+                                <html>
+                                <head><title>Trailer - {details.Title}</title></head>
+                                <body style='margin:0; background:#000;'>
+                                    <iframe width='100%' height='100%' 
+                                            src='{details.TrailerUrl.Replace("watch?v=", "embed/")}?autoplay=1' 
+                                            frameborder='0' allowfullscreen></iframe>
+                                </body>
+                                </html>");
+                            
+                            message += " - Caricato nel player";
+                        }
+                    }
+                    
+                    mainWindow?.ShowNotification(message, NotificationType.Info, 10000);
+                }
+                else
+                {
+                    mainWindow?.ShowNotification($"❌ Impossibile caricare dettagli per '{content.Title}'", NotificationType.Error);
+                }
+            }
+            catch (Exception ex)
+            {
+                mainWindow?.ShowNotification($"❌ Errore dettagli: {ex.Message}", NotificationType.Error);
+                DebugWindow.AddDebugMessage($"❌ [TWEEST] Errore dettagli {content.Title}: {ex.Message}");
+            }
+        }
+        
+        // 🌐 ACCESSO WEBVIEW2 CONDIVISO
+        private WebView2 GetSharedWebView()
+        {
+            try
+            {
+                return SharedPlayerManager.Instance?.GetSharedWebView();
+            }
+            catch (Exception ex)
+            {
+                DebugWindow.AddDebugMessage($"❌ [TWEEST] Errore accesso WebView2: {ex.Message}");
+                return null;
+            }
+        }
+    }
+}

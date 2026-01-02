@@ -1,0 +1,17 @@
+# Build outputs
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+
+# API Keys (NEVER commit these!)
+api_keys.json
+
+# Visual Studio
+.vs/
+
+# Rider
+.idea/

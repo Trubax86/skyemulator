@@ -1,0 +1,180 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <!-- Bandiera Italia -->
+    <Canvas x:Key="FlagIT" Width="80" Height="60">
+        <Rectangle Width="27" Height="60" Fill="#009246" Canvas.Left="0"/>
+        <Rectangle Width="26" Height="60" Fill="White" Canvas.Left="27"/>
+        <Rectangle Width="27" Height="60" Fill="#CE2B37" Canvas.Left="53"/>
+    </Canvas>
+    
+    <!-- Bandiera UK -->
+    <Canvas x:Key="FlagUK" Width="80" Height="60">
+        <Rectangle Width="80" Height="60" Fill="#012169"/>
+        <!-- Croce bianca diagonale -->
+        <Path Fill="White" Data="M0,0 L80,60 M80,0 L0,60" Stroke="White" StrokeThickness="10"/>
+        <!-- Croce rossa -->
+        <Rectangle Width="80" Height="12" Fill="#C8102E" Canvas.Top="24"/>
+        <Rectangle Width="12" Height="60" Fill="#C8102E" Canvas.Left="34"/>
+    </Canvas>
+    
+    <!-- Bandiera Germania -->
+    <Canvas x:Key="FlagDE" Width="80" Height="60">
+        <Rectangle Width="80" Height="20" Fill="Black" Canvas.Top="0"/>
+        <Rectangle Width="80" Height="20" Fill="#DD0000" Canvas.Top="20"/>
+        <Rectangle Width="80" Height="20" Fill="#FFCE00" Canvas.Top="40"/>
+    </Canvas>
+    
+    <!-- Bandiera Francia -->
+    <Canvas x:Key="FlagFR" Width="80" Height="60">
+        <Rectangle Width="27" Height="60" Fill="#0055A4" Canvas.Left="0"/>
+        <Rectangle Width="26" Height="60" Fill="White" Canvas.Left="27"/>
+        <Rectangle Width="27" Height="60" Fill="#EF4135" Canvas.Left="53"/>
+    </Canvas>
+    
+    <!-- Bandiera Spagna -->
+    <Canvas x:Key="FlagES" Width="80" Height="60">
+        <Rectangle Width="80" Height="15" Fill="#AA151B" Canvas.Top="0"/>
+        <Rectangle Width="80" Height="30" Fill="#F1BF00" Canvas.Top="15"/>
+        <Rectangle Width="80" Height="15" Fill="#AA151B" Canvas.Top="45"/>
+    </Canvas>
+    
+    <!-- Bandiera USA -->
+    <Canvas x:Key="FlagUS" Width="80" Height="60">
+        <Rectangle Width="80" Height="60" Fill="#B22234"/>
+        <Rectangle Width="80" Height="4.6" Fill="White" Canvas.Top="0"/>
+        <Rectangle Width="80" Height="4.6" Fill="White" Canvas.Top="9.2"/>
+        <Rectangle Width="80" Height="4.6" Fill="White" Canvas.Top="18.4"/>
+        <Rectangle Width="80" Height="4.6" Fill="White" Canvas.Top="27.6"/>
+        <Rectangle Width="80" Height="4.6" Fill="White" Canvas.Top="36.8"/>
+        <Rectangle Width="80" Height="4.6" Fill="White" Canvas.Top="46"/>
+        <Rectangle Width="80" Height="4.6" Fill="White" Canvas.Top="55.2"/>
+        <Rectangle Width="32" Height="26" Fill="#3C3B6E" Canvas.Top="0"/>
+    </Canvas>
+    
+    <!-- Bandiera Brasile -->
+    <Canvas x:Key="FlagBR" Width="80" Height="60">
+        <Rectangle Width="80" Height="60" Fill="#009B3A"/>
+        <Path Fill="#FEDF00" Data="M 40,10 L 70,30 L 40,50 L 10,30 Z"/>
+        <Ellipse Width="20" Height="20" Fill="#002776" Canvas.Left="30" Canvas.Top="20"/>
+    </Canvas>
+    
+    <!-- Bandiera Argentina -->
+    <Canvas x:Key="FlagAR" Width="80" Height="60">
+        <Rectangle Width="80" Height="20" Fill="#74ACDF" Canvas.Top="0"/>
+        <Rectangle Width="80" Height="20" Fill="White" Canvas.Top="20"/>
+        <Rectangle Width="80" Height="20" Fill="#74ACDF" Canvas.Top="40"/>
+        <Ellipse Width="12" Height="12" Stroke="#F6B40E" StrokeThickness="1.5" Canvas.Left="34" Canvas.Top="24"/>
+    </Canvas>
+    
+    <!-- Bandiera Portogallo -->
+    <Canvas x:Key="FlagPT" Width="80" Height="60">
+        <Rectangle Width="32" Height="60" Fill="#006600" Canvas.Left="0"/>
+        <Rectangle Width="48" Height="60" Fill="#FF0000" Canvas.Left="32"/>
+        <Ellipse Width="16" Height="16" Stroke="#FFCC00" StrokeThickness="2" Canvas.Left="24" Canvas.Top="22"/>
+    </Canvas>
+    
+    <!-- Bandiera Olanda -->
+    <Canvas x:Key="FlagNL" Width="80" Height="60">
+        <Rectangle Width="80" Height="20" Fill="#AE1C28" Canvas.Top="0"/>
+        <Rectangle Width="80" Height="20" Fill="White" Canvas.Top="20"/>
+        <Rectangle Width="80" Height="20" Fill="#21468B" Canvas.Top="40"/>
+    </Canvas>
+    
+    <!-- Bandiera Belgio -->
+    <Canvas x:Key="FlagBE" Width="80" Height="60">
+        <Rectangle Width="27" Height="60" Fill="Black" Canvas.Left="0"/>
+        <Rectangle Width="26" Height="60" Fill="#FDDA24" Canvas.Left="27"/>
+        <Rectangle Width="27" Height="60" Fill="#EF3340" Canvas.Left="53"/>
+    </Canvas>
+    
+    <!-- Bandiera Polonia -->
+    <Canvas x:Key="FlagPL" Width="80" Height="60">
+        <Rectangle Width="80" Height="30" Fill="White" Canvas.Top="0"/>
+        <Rectangle Width="80" Height="30" Fill="#DC143C" Canvas.Top="30"/>
+    </Canvas>
+    
+    <!-- Bandiera Turchia -->
+    <Canvas x:Key="FlagTR" Width="80" Height="60">
+        <Rectangle Width="80" Height="60" Fill="#E30A17"/>
+        <Ellipse Width="20" Height="20" Fill="White" Canvas.Left="25" Canvas.Top="20"/>
+        <Ellipse Width="16" Height="16" Fill="#E30A17" Canvas.Left="29" Canvas.Top="22"/>
+        <Path Fill="White" Data="M 50,25 L 55,30 L 50,35 L 45,32 L 45,28 Z"/>
+    </Canvas>
+    
+    <!-- Bandiera Grecia -->
+    <Canvas x:Key="FlagGR" Width="80" Height="60">
+        <Rectangle Width="80" Height="6.67" Fill="#0D5EAF" Canvas.Top="0"/>
+        <Rectangle Width="80" Height="6.67" Fill="White" Canvas.Top="6.67"/>
+        <Rectangle Width="80" Height="6.67" Fill="#0D5EAF" Canvas.Top="13.34"/>
+        <Rectangle Width="80" Height="6.67" Fill="White" Canvas.Top="20"/>
+        <Rectangle Width="80" Height="6.67" Fill="#0D5EAF" Canvas.Top="26.67"/>
+        <Rectangle Width="80" Height="6.67" Fill="White" Canvas.Top="33.34"/>
+        <Rectangle Width="80" Height="6.67" Fill="#0D5EAF" Canvas.Top="40"/>
+        <Rectangle Width="80" Height="6.67" Fill="White" Canvas.Top="46.67"/>
+        <Rectangle Width="80" Height="6.67" Fill="#0D5EAF" Canvas.Top="53.34"/>
+    </Canvas>
+    
+    <!-- Bandiera Messico -->
+    <Canvas x:Key="FlagMX" Width="80" Height="60">
+        <Rectangle Width="27" Height="60" Fill="#006847" Canvas.Left="0"/>
+        <Rectangle Width="26" Height="60" Fill="White" Canvas.Left="27"/>
+        <Rectangle Width="27" Height="60" Fill="#CE1126" Canvas.Left="53"/>
+    </Canvas>
+    
+    <!-- Bandiera Colombia -->
+    <Canvas x:Key="FlagCO" Width="80" Height="60">
+        <Rectangle Width="80" Height="30" Fill="#FCD116" Canvas.Top="0"/>
+        <Rectangle Width="80" Height="15" Fill="#003893" Canvas.Top="30"/>
+        <Rectangle Width="80" Height="15" Fill="#CE1126" Canvas.Top="45"/>
+    </Canvas>
+    
+    <!-- Bandiera Perù -->
+    <Canvas x:Key="FlagPE" Width="80" Height="60">
+        <Rectangle Width="27" Height="60" Fill="#D91023" Canvas.Left="0"/>
+        <Rectangle Width="26" Height="60" Fill="White" Canvas.Left="27"/>
+        <Rectangle Width="27" Height="60" Fill="#D91023" Canvas.Left="53"/>
+    </Canvas>
+    
+    <!-- Bandiera Cile -->
+    <Canvas x:Key="FlagCL" Width="80" Height="60">
+        <Rectangle Width="80" Height="30" Fill="White" Canvas.Top="0"/>
+        <Rectangle Width="80" Height="30" Fill="#D52B1E" Canvas.Top="30"/>
+        <Rectangle Width="32" Height="30" Fill="#0039A6" Canvas.Top="0"/>
+        <Path Fill="White" Data="M 16,10 L 18,16 L 24,16 L 19,20 L 21,26 L 16,22 L 11,26 L 13,20 L 8,16 L 14,16 Z"/>
+    </Canvas>
+    
+    <!-- Bandiera Uruguay -->
+    <Canvas x:Key="FlagUY" Width="80" Height="60">
+        <Rectangle Width="80" Height="60" Fill="White"/>
+        <Rectangle Width="80" Height="6.67" Fill="#0038A8" Canvas.Top="0"/>
+        <Rectangle Width="80" Height="6.67" Fill="#0038A8" Canvas.Top="13.34"/>
+        <Rectangle Width="80" Height="6.67" Fill="#0038A8" Canvas.Top="26.67"/>
+        <Rectangle Width="80" Height="6.67" Fill="#0038A8" Canvas.Top="40"/>
+        <Rectangle Width="80" Height="6.67" Fill="#0038A8" Canvas.Top="53.34"/>
+        <Rectangle Width="32" Height="24" Fill="White" Canvas.Top="0"/>
+        <Ellipse Width="12" Height="12" Fill="#FCD116" Canvas.Left="10" Canvas.Top="6"/>
+    </Canvas>
+    
+    <!-- Bandiera Australia -->
+    <Canvas x:Key="FlagAU" Width="80" Height="60">
+        <Rectangle Width="80" Height="60" Fill="#00008B"/>
+        <Rectangle Width="32" Height="24" Fill="#00008B" Canvas.Top="0"/>
+        <Path Fill="White" Data="M0,0 L32,24 M32,0 L0,24" Stroke="White" StrokeThickness="3"/>
+        <Path Fill="#C8102E" Data="M0,0 L32,24 M32,0 L0,24" Stroke="#C8102E" StrokeThickness="1.5"/>
+    </Canvas>
+    
+    <!-- Bandiera Arabia Saudita -->
+    <Canvas x:Key="FlagSA" Width="80" Height="60">
+        <Rectangle Width="80" Height="60" Fill="#165B33"/>
+        <Path Fill="White" Data="M 20,30 L 60,30 L 60,35 L 20,35 Z"/>
+    </Canvas>
+    
+    <!-- Bandiera Repubblica Ceca -->
+    <Canvas x:Key="FlagCZ" Width="80" Height="60">
+        <Rectangle Width="80" Height="30" Fill="White" Canvas.Top="0"/>
+        <Rectangle Width="80" Height="30" Fill="#D7141A" Canvas.Top="30"/>
+        <Path Fill="#11457E" Data="M 0,0 L 40,30 L 0,60 Z"/>
+    </Canvas>
+    
+</ResourceDictionary>

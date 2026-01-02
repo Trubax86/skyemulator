@@ -1,0 +1,156 @@
+<Window x:Class="SKYEmulator.WelcomeDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="🏆 Benvenuto in TWEEST"
+        Height="400" Width="500"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#FF0F0F0F"
+        WindowStyle="None"
+        AllowsTransparency="True">
+
+    <Window.Resources>
+        <!-- Stile per pulsanti -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#FF00C853"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="Margin" Value="10"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="8"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FF00E060"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FF00B04A"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#FF2D2D2D"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#FF424242"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                        Padding="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="#FF00C853"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border x:Name="MainBorder" Background="#FF0F0F0F" CornerRadius="15" BorderBrush="#FF00C853" BorderThickness="2">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="80"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border x:Name="HeaderBorder" Grid.Row="0" Background="#FF00C853" CornerRadius="15,15,0,0">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="🏆" FontSize="32" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                    <TextBlock x:Name="TxtTitle" Text="👋 BENVENUTO IN SKY EMULATOR" 
+                             FontSize="18" FontWeight="Bold" 
+                             Foreground="White" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Content -->
+            <StackPanel Grid.Row="1" Margin="40,30" VerticalAlignment="Center">
+                <TextBlock Text="🎯 Il tuo assistente sportivo personale!" 
+                         FontSize="18" FontWeight="Bold" 
+                         Foreground="#FF00C853" 
+                         HorizontalAlignment="Center" 
+                         Margin="0,0,0,20"/>
+                
+                <TextBlock Text="Per offrirti un'esperienza personalizzata," 
+                         FontSize="14" 
+                         Foreground="White" 
+                         HorizontalAlignment="Center" 
+                         Margin="0,0,0,5"/>
+                
+                <TextBlock Text="come preferisci essere chiamato?" 
+                         FontSize="14" 
+                         Foreground="White" 
+                         HorizontalAlignment="Center" 
+                         Margin="0,0,0,25"/>
+
+                <TextBlock Text="Nome:" 
+                         FontSize="14" 
+                         Foreground="White" 
+                         Margin="0,0,0,8"/>
+                
+                <Border x:Name="InputBorder" 
+                        Background="#FF2D2D2D"
+                        BorderBrush="#FF00C853"
+                        BorderThickness="2"
+                        CornerRadius="8"
+                        Margin="0,0,0,20">
+                    <TextBox x:Name="TxtUserName" 
+                             Background="Transparent"
+                             Foreground="White"
+                             BorderThickness="0"
+                             Padding="15"
+                             FontSize="16"
+                             Text="Inserisci il tuo nome..."
+                             GotFocus="TxtUserName_GotFocus"
+                             LostFocus="TxtUserName_LostFocus"
+                             KeyDown="TxtUserName_KeyDown"/>
+                </Border>
+
+                <TextBlock Text="💡 Esempi: Marco, Giulia, Alessandro..." 
+                         FontSize="12" 
+                         Foreground="#FFAAAAAA" 
+                         HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Footer -->
+            <Border Grid.Row="2" Background="#FF1A1A1A" CornerRadius="0,0,15,15">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Button x:Name="BtnCancel" Content="❌ Annulla" 
+                          Style="{StaticResource ModernButton}" 
+                          Background="#FF424242"
+                          Click="BtnCancel_Click" 
+                          Width="120" Margin="0,0,10,0"/>
+                    <Button x:Name="BtnConfirm" Content="💾 Salva" 
+                          Style="{StaticResource ModernButton}" 
+                          Click="BtnConfirm_Click"
+                          Width="120"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

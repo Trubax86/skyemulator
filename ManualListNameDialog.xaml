@@ -1,0 +1,66 @@
+<Window x:Class="SKYEmulator.ManualListNameDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Nome Lista" Height="250" Width="500"
+        Background="{DynamicResource BrushSkyBlack}" 
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True">
+    
+    <Border Background="#0A1A2E" BorderBrush="{DynamicResource BrushSkyBlue}" BorderThickness="2" CornerRadius="8">
+        <Grid Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,15">
+                <TextBlock Text="📝 Nome Lista IPTV" FontSize="20" FontWeight="SemiBold" 
+                           Foreground="{DynamicResource BrushSkyBlue}" HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Descrizione -->
+            <TextBlock Grid.Row="1" Text="Inserisci un nome per identificare questa lista M3U:" 
+                       FontSize="13" Foreground="{DynamicResource BrushGray}" 
+                       TextWrapping="Wrap" Margin="0,0,0,15" HorizontalAlignment="Center"/>
+
+            <!-- Input Nome -->
+            <Border Grid.Row="2" Background="#1a2332" CornerRadius="6" Padding="12" Margin="0,0,0,20">
+                <TextBox x:Name="TxtListName" 
+                         Background="Transparent" Foreground="White" BorderThickness="0" 
+                         FontSize="14" Text="La Mia Lista IPTV"
+                         GotFocus="TxtListName_GotFocus" LostFocus="TxtListName_LostFocus"/>
+            </Border>
+
+            <!-- Esempi -->
+            <Border Grid.Row="3" Background="#10233F" CornerRadius="6" Padding="10" Margin="0,0,0,15">
+                <StackPanel>
+                    <TextBlock Text="💡 Esempi:" FontSize="11" FontWeight="SemiBold" 
+                               Foreground="{DynamicResource BrushSkyBlue}" Margin="0,0,0,5"/>
+                    <TextBlock Text="• Canali Italiani" FontSize="10" Foreground="#888" Margin="0,2"/>
+                    <TextBlock Text="• Lista Sport HD" FontSize="10" Foreground="#888" Margin="0,2"/>
+                    <TextBlock Text="• Film e Serie TV" FontSize="10" Foreground="#888" Margin="0,2"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Pulsanti -->
+            <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Center">
+                <Border Background="#666" CornerRadius="6" Margin="0,0,10,0">
+                    <Button x:Name="BtnCancel" Content="❌ Annulla" 
+                            Background="Transparent" Foreground="White" BorderThickness="0" 
+                            Padding="20,8" FontSize="13" FontWeight="SemiBold" Click="BtnCancel_Click"/>
+                </Border>
+                <Border Background="{DynamicResource BrushSkyBlue}" CornerRadius="6">
+                    <Button x:Name="BtnSave" Content="💾 Salva" 
+                            Background="Transparent" Foreground="White" BorderThickness="0" 
+                            Padding="20,8" FontSize="13" FontWeight="SemiBold" Click="BtnSave_Click"/>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,460 @@
+<Window x:Class="SKYEmulator.ApiSettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="⚙️ TWEEST - Impostazioni Sistema"
+        Height="600" Width="500"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#FF0F0F0F"
+        WindowStyle="None"
+        AllowsTransparency="True">
+
+    <Window.Resources>
+        <!-- SCROLLBAR MODERNA STILE APP -->
+        <Style x:Key="ModernScrollBar" TargetType="ScrollBar">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Width" Value="8"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid>
+                            <Border Background="Transparent" CornerRadius="4"/>
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.Thumb>
+                                    <Thumb>
+                                        <Thumb.Style>
+                                            <Style TargetType="Thumb">
+                                                <Setter Property="Background" Value="#FF00C853"/>
+                                                <Setter Property="BorderThickness" Value="0"/>
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="Thumb">
+                                                            <Border Background="{TemplateBinding Background}" 
+                                                                    CornerRadius="4"
+                                                                    Opacity="0.6"/>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                                <Style.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter Property="Background" Value="#FF00E060"/>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Thumb.Style>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <!-- Stile per ComboBox moderno -->
+        <Style x:Key="ModernComboBox" TargetType="ComboBox">
+            <Setter Property="Background" Value="#FF2A2A2A"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#FF404040"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="6">
+                                <Grid>
+                                    <ContentPresenter x:Name="ContentSite"
+                                                      IsHitTestVisible="False"
+                                                      Content="{TemplateBinding SelectionBoxItem}"
+                                                      ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                      Margin="{TemplateBinding Padding}"
+                                                      VerticalAlignment="Center"
+                                                      HorizontalAlignment="Left"/>
+                                    <ToggleButton x:Name="ToggleButton"
+                                                  Grid.Column="2"
+                                                  Focusable="false"
+                                                  IsChecked="{Binding Path=IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}"
+                                                  ClickMode="Press"
+                                                  Background="Transparent"
+                                                  BorderThickness="0"
+                                                  HorizontalAlignment="Right"
+                                                  Margin="0,0,10,0">
+                                        <Path x:Name="Arrow"
+                                              Fill="White"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Data="M 0 0 L 4 4 L 8 0 Z"/>
+                                    </ToggleButton>
+                                </Grid>
+                            </Border>
+                            <Popup x:Name="Popup"
+                                   Placement="Bottom"
+                                   IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Slide">
+                                <Grid x:Name="DropDown"
+                                      SnapsToDevicePixels="True"
+                                      MinWidth="{TemplateBinding ActualWidth}"
+                                      MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                    <Border x:Name="DropDownBorder"
+                                            Background="#FF1A1A1A"
+                                            BorderThickness="1"
+                                            BorderBrush="#FF404040"
+                                            CornerRadius="6"/>
+                                    <ScrollViewer Margin="4,6,4,6" SnapsToDevicePixels="True">
+                                        <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+                                </Grid>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <!-- Stile per ComboBoxItem -->
+        <Style x:Key="ModernComboBoxItem" TargetType="ComboBoxItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter Property="Background" Value="#FF00C853"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#FF00A040"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <!-- Stile per pulsanti -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#FF00C853"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FF00E060"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#FF00B04A"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Background" Value="#FF424242"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FF616161"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#FF2D2D2D"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#FF424242"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                        Padding="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="#FF00C853"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border x:Name="MainBorder" Background="#FF0F0F0F" CornerRadius="10" BorderBrush="#FF00C853" BorderThickness="2">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="70"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border x:Name="HeaderBorder" Grid.Row="0" Background="#FF00C853" CornerRadius="10,10,0,0" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+                    <TextBlock Text="⚙️" FontSize="24" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBlock Text="TWEEST - Impostazioni Sistema" 
+                             FontSize="16" FontWeight="Bold" 
+                             Foreground="White" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <Button Grid.Column="1" x:Name="BtnClose" Click="BtnClose_Click"
+                        Background="Transparent" BorderThickness="0"
+                        Width="40" Height="40" Margin="10"
+                        Foreground="White" FontSize="16" FontWeight="Bold"
+                        Content="✕" Cursor="Hand"/>
+                </Grid>
+            </Border>
+
+            <!-- Content -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="20">
+                <ScrollViewer.Resources>
+                    <Style TargetType="ScrollBar" BasedOn="{StaticResource ModernScrollBar}"/>
+                </ScrollViewer.Resources>
+                <StackPanel>
+                    <!-- Sistema TWEEST -->
+                    <TextBlock Text="🏆 Sistema TWEEST" FontSize="16" FontWeight="Bold" 
+                             Foreground="White" Margin="0,0,0,10"/>
+                    
+                    <ComboBox x:Name="CmbAiService" Style="{StaticResource ModernComboBox}"
+                            Margin="0,0,0,20" SelectionChanged="CmbAiService_SelectionChanged">
+                        <ComboBoxItem Content="🚀 Groq (Llama 3.1 8B) - GRATIS" Tag="groq" IsSelected="True" Style="{StaticResource ModernComboBoxItem}"/>
+                        <ComboBoxItem Content="🔥 Together AI (Llama 3.1 8B) - GRATIS" Tag="together" Style="{StaticResource ModernComboBoxItem}"/>
+                        <ComboBoxItem Content="🤗 Hugging Face (Open Source) - GRATIS" Tag="huggingface" Style="{StaticResource ModernComboBoxItem}"/>
+                        <ComboBoxItem Content="🎯 Cohere (100 chiamate/mese) - GRATIS" Tag="cohere" Style="{StaticResource ModernComboBoxItem}"/>
+                        <ComboBoxItem Content="🔮 Google Gemini (Fallback)" Tag="gemini" Style="{StaticResource ModernComboBoxItem}"/>
+                        <ComboBoxItem Content="🧠 OpenAI GPT (A pagamento)" Tag="openai" Style="{StaticResource ModernComboBoxItem}"/>
+                        <ComboBoxItem Content="🚀 Anthropic Claude (A pagamento)" Tag="claude" Style="{StaticResource ModernComboBoxItem}"/>
+                    </ComboBox>
+
+                    <!-- Configurazione Groq -->
+                    <StackPanel x:Name="GroqPanel" Visibility="Visible">
+                        <TextBlock Text="🚀 Configurazione Groq (GRATIS)" FontSize="14" FontWeight="Bold" 
+                                 Foreground="#FF00C853" Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="✅ Sistema TWEEST attivo e configurato!" Foreground="#FF00C853" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <TextBlock Text="API Key:" Foreground="White" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtGroqKey" Style="{StaticResource ModernTextBox}" 
+                               Margin="0,0,0,10" Text="TWEEST SYSTEM" IsReadOnly="True"/>
+                        
+                        <TextBlock Text="Modello:" Foreground="White" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="CmbGroqModel" Style="{StaticResource ModernComboBox}" Margin="0,0,0,10">
+                            <ComboBoxItem Content="llama-3.1-8b-instant (Consigliato)" IsSelected="True" Style="{StaticResource ModernComboBoxItem}"/>
+                            <ComboBoxItem Content="llama-3.2-90b-text-preview" Style="{StaticResource ModernComboBoxItem}"/>
+                            <ComboBoxItem Content="mixtral-8x7b-32768" Style="{StaticResource ModernComboBoxItem}"/>
+                        </ComboBox>
+                        
+                        <TextBlock Text="💡 Limite: 6000 token/minuto GRATIS" Foreground="#FFAAAAAA" FontSize="11" Margin="0,0,0,15"/>
+                    </StackPanel>
+
+                    <!-- Configurazione Together AI -->
+                    <StackPanel x:Name="TogetherPanel" Visibility="Collapsed">
+                        <TextBlock Text="🔥 Configurazione Together AI (GRATIS)" FontSize="14" FontWeight="Bold" 
+                                 Foreground="#FF00C853" Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="API Key:" Foreground="White" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtTogetherKey" Style="{StaticResource ModernTextBox}" 
+                               Margin="0,0,0,10" Text="INSERISCI_QUI_TUA_TOGETHER_KEY"/>
+                        
+                        <TextBlock Text="Modello:" Foreground="White" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="CmbTogetherModel" Style="{StaticResource ModernComboBox}" Margin="0,0,0,10">
+                            <ComboBoxItem Content="meta-llama/Llama-3.1-8B-Instruct-Turbo (Consigliato)" IsSelected="True" Style="{StaticResource ModernComboBoxItem}"/>
+                            <ComboBoxItem Content="meta-llama/Llama-3.1-70B-Instruct-Turbo" Style="{StaticResource ModernComboBoxItem}"/>
+                            <ComboBoxItem Content="mistralai/Mixtral-8x7B-Instruct-v0.1" Style="{StaticResource ModernComboBoxItem}"/>
+                        </ComboBox>
+                        
+                        <TextBlock Text="🔗 Registrati su: https://api.together.xyz/" Foreground="#FF00C853" FontSize="11" Margin="0,0,0,5"/>
+                        <TextBlock Text="💡 Tier gratuito disponibile" Foreground="#FFAAAAAA" FontSize="11" Margin="0,0,0,15"/>
+                    </StackPanel>
+
+                    <!-- Configurazione Hugging Face -->
+                    <StackPanel x:Name="HuggingFacePanel" Visibility="Collapsed">
+                        <TextBlock Text="🤗 Configurazione Hugging Face (GRATIS)" FontSize="14" FontWeight="Bold" 
+                                 Foreground="#FF00C853" Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="API Key:" Foreground="White" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtHuggingFaceKey" Style="{StaticResource ModernTextBox}" 
+                               Margin="0,0,0,10" Text="INSERISCI_QUI_TUA_HF_KEY"/>
+                        
+                        <TextBlock Text="Modello:" Foreground="White" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="CmbHuggingFaceModel" Style="{StaticResource ModernComboBox}" Margin="0,0,0,10">
+                            <ComboBoxItem Content="microsoft/DialoGPT-large (Consigliato)" IsSelected="True" Style="{StaticResource ModernComboBoxItem}"/>
+                            <ComboBoxItem Content="facebook/blenderbot-400M-distill" Style="{StaticResource ModernComboBoxItem}"/>
+                            <ComboBoxItem Content="microsoft/DialoGPT-medium" Style="{StaticResource ModernComboBoxItem}"/>
+                        </ComboBox>
+                        
+                        <TextBlock Text="🔗 Registrati su: https://huggingface.co/settings/tokens" Foreground="#FF00C853" FontSize="11" Margin="0,0,0,5"/>
+                        <TextBlock Text="💡 Modelli open source completamente gratuiti" Foreground="#FFAAAAAA" FontSize="11" Margin="0,0,0,15"/>
+                    </StackPanel>
+
+                    <!-- Configurazione Cohere -->
+                    <StackPanel x:Name="CoherePanel" Visibility="Collapsed">
+                        <TextBlock Text="🎯 Configurazione Cohere (GRATIS)" FontSize="14" FontWeight="Bold" 
+                                 Foreground="#FF00C853" Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="API Key:" Foreground="White" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtCohereKey" Style="{StaticResource ModernTextBox}" 
+                               Margin="0,0,0,10" Text="INSERISCI_QUI_TUA_COHERE_KEY"/>
+                        
+                        <TextBlock Text="Modello:" Foreground="White" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="CmbCohereModel" Style="{StaticResource ModernComboBox}" Margin="0,0,0,10">
+                            <ComboBoxItem Content="command-light (Consigliato)" IsSelected="True" Style="{StaticResource ModernComboBoxItem}"/>
+                            <ComboBoxItem Content="command-r-plus" Style="{StaticResource ModernComboBoxItem}"/>
+                            <ComboBoxItem Content="command-r" Style="{StaticResource ModernComboBoxItem}"/>
+                        </ComboBox>
+                        
+                        <TextBlock Text="🔗 Registrati su: https://dashboard.cohere.ai/" Foreground="#FF00C853" FontSize="11" Margin="0,0,0,5"/>
+                        <TextBlock Text="💡 100 chiamate/mese GRATIS" Foreground="#FFAAAAAA" FontSize="11" Margin="0,0,0,15"/>
+                    </StackPanel>
+
+                    <!-- Configurazione Gemini -->
+                    <StackPanel x:Name="GeminiPanel" Visibility="Collapsed">
+                        <TextBlock Text="🔮 Configurazione Google Gemini (Fallback)" FontSize="14" FontWeight="Bold" 
+                                 Foreground="#FF00C853" Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="⚠️ Spesso bloccato/limitato da Google" Foreground="#FFFF9800" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <TextBlock Text="API Key:" Foreground="White" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtGeminiKey" Style="{StaticResource ModernTextBox}" 
+                               Margin="0,0,0,10" Text="AIzaSyD8eBvthjk_0zM5sYtkt4UyLWmQD6AE8FA"/>
+                        
+                        <TextBlock Text="Modello:" Foreground="White" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="CmbGeminiModel" Style="{StaticResource ModernComboBox}" Margin="0,0,0,10">
+                            <ComboBoxItem Content="gemini-2.0-flash-exp (Consigliato)" IsSelected="True" Style="{StaticResource ModernComboBoxItem}"/>
+                            <ComboBoxItem Content="gemini-1.5-pro" Style="{StaticResource ModernComboBoxItem}"/>
+                            <ComboBoxItem Content="gemini-1.5-flash" Style="{StaticResource ModernComboBoxItem}"/>
+                        </ComboBox>
+                        
+                        <TextBlock Text="💡 Usato solo come fallback se altri provider falliscono" Foreground="#FFAAAAAA" FontSize="11" Margin="0,0,0,15"/>
+                    </StackPanel>
+
+                    <!-- Configurazione OpenAI -->
+                    <StackPanel x:Name="OpenAiPanel" Visibility="Collapsed">
+                        <TextBlock Text="🧠 Configurazione OpenAI GPT" FontSize="14" FontWeight="Bold" 
+                                 Foreground="#FF00C853" Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="API Key:" Foreground="White" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtOpenAiKey" Style="{StaticResource ModernTextBox}" 
+                               Margin="0,0,0,10" Text="sk-..."/>
+                        
+                        <TextBlock Text="Modello:" Foreground="White" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="CmbOpenAiModel" Style="{StaticResource ModernComboBox}" Margin="0,0,0,15">
+                            <ComboBoxItem Content="gpt-4o (Consigliato)" IsSelected="True" Style="{StaticResource ModernComboBoxItem}"/>
+                            <ComboBoxItem Content="gpt-4-turbo" Style="{StaticResource ModernComboBoxItem}"/>
+                            <ComboBoxItem Content="gpt-3.5-turbo" Style="{StaticResource ModernComboBoxItem}"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <!-- Configurazione Claude -->
+                    <StackPanel x:Name="ClaudePanel" Visibility="Collapsed">
+                        <TextBlock Text="🚀 Configurazione Anthropic Claude" FontSize="14" FontWeight="Bold" 
+                                 Foreground="#FF00C853" Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="API Key:" Foreground="White" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtClaudeKey" Style="{StaticResource ModernTextBox}" 
+                               Margin="0,0,0,10" Text="sk-ant-..."/>
+                        
+                        <TextBlock Text="Modello:" Foreground="White" Margin="0,0,0,5"/>
+                        <ComboBox x:Name="CmbClaudeModel" Style="{StaticResource ModernComboBox}" Margin="0,0,0,15">
+                            <ComboBoxItem Content="claude-3-5-sonnet (Consigliato)" IsSelected="True" Style="{StaticResource ModernComboBoxItem}"/>
+                            <ComboBoxItem Content="claude-3-opus" Style="{StaticResource ModernComboBoxItem}"/>
+                            <ComboBoxItem Content="claude-3-haiku" Style="{StaticResource ModernComboBoxItem}"/>
+                        </ComboBox>
+                    </StackPanel>
+
+
+                    <!-- Impostazioni Avanzate -->
+                    <TextBlock Text="⚙️ Impostazioni Avanzate" FontSize="16" FontWeight="Bold" 
+                             Foreground="White" Margin="0,20,0,10"/>
+                    
+                    <CheckBox x:Name="ChkAutoFallback" Content="🔄 Fallback automatico su altri servizi" 
+                            Foreground="White" Margin="0,0,0,10" IsChecked="True"/>
+                    
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <TextBlock Text="🌡️ Temperatura:" Foreground="White" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <Slider x:Name="SliderTemperature" Minimum="0" Maximum="1" Value="0.7" 
+                              Width="150" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TxtTemperature" Text="0.7" Foreground="White" 
+                                 VerticalAlignment="Center" Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <!-- Test Connessione -->
+                    <Border Background="#FF2D2D2D" CornerRadius="5" Padding="15" Margin="0,20,0,0">
+                        <StackPanel>
+                            <TextBlock Text="🧪 Test Connessione" FontSize="14" FontWeight="Bold" 
+                                     Foreground="White" Margin="0,0,0,10"/>
+                            <Button x:Name="BtnTestConnection" Content="🔍 Testa API" 
+                                  Style="{StaticResource SecondaryButton}" 
+                                  Click="BtnTestConnection_Click" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="TxtTestResult" Text="Clicca per testare la connessione API" 
+                                     Foreground="#FFAAAAAA" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer Buttons -->
+            <Border Grid.Row="2" Background="#FF1A1A1A" CornerRadius="0,0,10,10">
+                <Border BorderBrush="#FF404040" BorderThickness="0,1,0,0" CornerRadius="0,0,10,10">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" 
+                              VerticalAlignment="Center" Margin="20,15">
+                        <Button x:Name="BtnCancel" Content="❌ Annulla" 
+                              Style="{StaticResource SecondaryButton}" 
+                              Click="BtnCancel_Click" 
+                              Width="120" Height="40" Margin="0,0,15,0"/>
+                        <Button x:Name="BtnSave" Content="💾 Salva" 
+                              Style="{StaticResource ModernButton}" 
+                              Click="BtnSave_Click"
+                              Width="120" Height="40" Margin="0"/>
+                    </StackPanel>
+                </Border>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

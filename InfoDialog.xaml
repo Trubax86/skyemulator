@@ -1,0 +1,158 @@
+<Window x:Class="SKYEmulator.InfoDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Info"
+        Width="700" Height="550"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="Transparent"
+        AllowsTransparency="True"
+        WindowStartupLocation="CenterOwner">
+    
+    <Border Background="#DD0A1A2E" CornerRadius="16" BorderBrush="#FF0EA5FF" BorderThickness="2">
+        <Border.Effect>
+            <DropShadowEffect Color="#FF0EA5FF" BlurRadius="30" ShadowDepth="0" Opacity="0.6"/>
+        </Border.Effect>
+        
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="70"/>
+            </Grid.RowDefinitions>
+            
+            <!-- Content -->
+            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Margin="40,40,40,20">
+                <StackPanel>
+                    
+                    <!-- Logo e Titolo -->
+                    <StackPanel HorizontalAlignment="Center" Margin="0,0,0,30">
+                        <TextBlock Text="SKY" 
+                                   FontSize="48" 
+                                   FontWeight="Black" 
+                                   Foreground="#FF0EA5FF"
+                                   HorizontalAlignment="Center">
+                            <TextBlock.Effect>
+                                <DropShadowEffect Color="#FF0EA5FF" BlurRadius="20" ShadowDepth="0" Opacity="1"/>
+                            </TextBlock.Effect>
+                        </TextBlock>
+                        <TextBlock Text="EMULATOR" 
+                                   FontSize="32" 
+                                   FontWeight="Bold" 
+                                   Foreground="White"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,-10,0,0"/>
+                        <TextBlock Text="Versione 1.0" 
+                                   FontSize="16" 
+                                   Foreground="#FFAAAAAA"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,10,0,0"/>
+                    </StackPanel>
+                    
+                    <!-- Descrizione -->
+                    <Border Background="#AA16213E" CornerRadius="12" Padding="25" Margin="0,0,0,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FF0EA5FF" BlurRadius="15" ShadowDepth="0" Opacity="0.3"/>
+                        </Border.Effect>
+                        <TextBlock TextWrapping="Wrap" 
+                                   FontSize="14" 
+                                   Foreground="#FFCCCCCC"
+                                   LineHeight="24"
+                                   TextAlignment="Center">
+                            Emulatore Smart TV completo con interfaccia moderna e funzionalità avanzate.
+                            <LineBreak/>
+                            Goditi i tuoi contenuti preferiti in un'esperienza televisiva immersiva.
+                        </TextBlock>
+                    </Border>
+                    
+                    <!-- Funzionalità -->
+                    <Border Background="#AA16213E" CornerRadius="12" Padding="25" Margin="0,0,0,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FF0EA5FF" BlurRadius="15" ShadowDepth="0" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="✨ FUNZIONALITÀ" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#FF0EA5FF" 
+                                       Margin="0,0,0,15"
+                                       HorizontalAlignment="Center"/>
+                            
+                            <StackPanel Margin="20,0">
+                                <TextBlock Text="🎬 TWEEST 3 - Streaming Netflix-style" 
+                                           FontSize="13" 
+                                           Foreground="White" 
+                                           Margin="0,0,0,8"/>
+                                <TextBlock Text="📺 Player IPTV avanzato con sidebar" 
+                                           FontSize="13" 
+                                           Foreground="White" 
+                                           Margin="0,0,0,8"/>
+                                <TextBlock Text="🌐 Integrazione app streaming" 
+                                           FontSize="13" 
+                                           Foreground="White" 
+                                           Margin="0,0,0,8"/>
+                                <TextBlock Text="📱 Gestione app personalizzabile" 
+                                           FontSize="13" 
+                                           Foreground="White" 
+                                           Margin="0,0,0,8"/>
+                                <TextBlock Text="🎨 Temi e personalizzazione" 
+                                           FontSize="13" 
+                                           Foreground="White" 
+                                           Margin="0,0,0,8"/>
+                                <TextBlock Text="🌍 Supporto multilingua" 
+                                           FontSize="13" 
+                                           Foreground="White"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Copyright -->
+                    <TextBlock Text="© 2025 SKY Emulator. Tutti i diritti riservati." 
+                               FontSize="12" 
+                               Foreground="#FF888888"
+                               HorizontalAlignment="Center"
+                               FontStyle="Italic"/>
+                    
+                </StackPanel>
+            </ScrollViewer>
+            
+            <!-- Footer -->
+            <Border Grid.Row="1" Background="#CC16213E" CornerRadius="0,0,16,16" Padding="30,0">
+                <Button Content="Chiudi" 
+                        HorizontalAlignment="Center"
+                        Background="#CC0EA5FF"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Padding="40,12"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Click="BtnClose_Click"
+                        Cursor="Hand">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Background" Value="#CC0EA5FF"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" 
+                                                CornerRadius="8" 
+                                                Padding="{TemplateBinding Padding}">
+                                            <Border.Effect>
+                                                <DropShadowEffect Color="#FF0EA5FF" BlurRadius="15" ShadowDepth="0" Opacity="0.6"/>
+                                            </Border.Effect>
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#FF0EA5FF"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

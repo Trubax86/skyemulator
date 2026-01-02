@@ -1,0 +1,379 @@
+<Window x:Class="SKYEmulator.DisclaimerDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Disclaimer Legale"
+        Width="900" Height="820"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="Transparent"
+        AllowsTransparency="True"
+        WindowStartupLocation="CenterScreen"
+        Closing="Window_Closing"
+        Loaded="Window_Loaded">
+    
+    <Border Background="#DD0A1A2E" CornerRadius="16" BorderBrush="#FFFF9800" BorderThickness="3">
+        <Border.Effect>
+            <DropShadowEffect Color="#FFFF9800" BlurRadius="30" ShadowDepth="0" Opacity="0.6"/>
+        </Border.Effect>
+        
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="100"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="110"/>
+            </Grid.RowDefinitions>
+            
+            <!-- Header Avviso -->
+            <Border Grid.Row="0" Background="#CCFF9800" CornerRadius="16,16,0,0">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="⚠️ DISCLAIMER LEGALE" FontSize="32" FontWeight="Black" Foreground="#FF000000">
+                        <TextBlock.Effect>
+                            <DropShadowEffect Color="#FFFF9800" BlurRadius="10" ShadowDepth="0" Opacity="0.8"/>
+                        </TextBlock.Effect>
+                    </TextBlock>
+                    <TextBlock Text="LEGGERE ATTENTAMENTE PRIMA DI PROCEDERE" 
+                               FontSize="13" 
+                               Foreground="#FF000000" 
+                               FontWeight="SemiBold"
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+            </Border>
+            
+            <!-- Content -->
+            <ScrollViewer x:Name="ContentScroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="40,20" ScrollChanged="ContentScroller_ScrollChanged">
+                <StackPanel>
+                    
+                    <!-- Avviso Principale -->
+                    <Border Background="#AAFF9800" CornerRadius="12" Padding="25" Margin="0,0,0,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FFFF9800" BlurRadius="15" ShadowDepth="0" Opacity="0.3"/>
+                        </Border.Effect>
+                        <TextBlock TextWrapping="Wrap" 
+                                   FontSize="15" 
+                                   Foreground="White"
+                                   FontWeight="SemiBold"
+                                   LineHeight="26"
+                                   TextAlignment="Justify">
+                            <Run Text="ATTENZIONE: "/><Run Text="L'utilizzo di TWEEST 3 e IPTV Player è a TOTALE RISCHIO E PERICOLO dell'utilizzatore finale. " FontWeight="Bold"/>
+                            <Run Text="Il team di sviluppatori di SKY Emulator declina ogni responsabilità sull'uso improprio di queste funzionalità."/>
+                        </TextBlock>
+                    </Border>
+                    
+                    <!-- Scopo Dimostrativo -->
+                    <Border Background="#AA16213E" CornerRadius="12" Padding="25" Margin="0,0,0,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FF0EA5FF" BlurRadius="15" ShadowDepth="0" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="📋 SCOPO DIMOSTRATIVO" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#FF0EA5FF" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <TextBlock TextWrapping="Wrap" 
+                                       FontSize="14" 
+                                       Foreground="#FFCCCCCC"
+                                       LineHeight="24"
+                                       TextAlignment="Justify">
+                                Questa applicazione è fornita <Run FontWeight="Bold">esclusivamente a scopo educativo e dimostrativo</Run>. 
+                                SKY Emulator e TWEEST 3 sono progetti sviluppati per mostrare le capacità tecniche di integrazione 
+                                di servizi streaming e player multimediali in un'interfaccia Smart TV moderna.
+                                <LineBreak/><LineBreak/>
+                                <Run FontWeight="Bold">NON INTENDIAMO IN ALCUN MODO PROMUOVERE O FACILITARE LA PIRATERIA.</Run>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Link Esterni -->
+                    <Border Background="#AA16213E" CornerRadius="12" Padding="25" Margin="0,0,0,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FF0EA5FF" BlurRadius="15" ShadowDepth="0" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="🔗 CONTENUTI ESTERNI" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#FF0EA5FF" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <TextBlock TextWrapping="Wrap" 
+                                       FontSize="14" 
+                                       Foreground="#FFCCCCCC"
+                                       LineHeight="24"
+                                       TextAlignment="Justify">
+                                L'applicazione <Run FontWeight="Bold">NON ospita, NON memorizza e NON distribuisce</Run> alcun contenuto protetto da copyright.
+                                <LineBreak/><LineBreak/>
+                                TWEEST 3 e IPTV Player forniscono <Run FontWeight="Bold">esclusivamente link esterni</Run> a risorse di terze parti 
+                                disponibili pubblicamente su Internet. Gli sviluppatori <Run FontWeight="Bold">non hanno alcun controllo</Run> 
+                                sui contenuti linkati e <Run FontWeight="Bold">non sono responsabili</Run> della loro legalità, qualità o disponibilità.
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Funzionamento Tecnico -->
+                    <Border Background="#AA16213E" CornerRadius="12" Padding="25" Margin="0,0,0,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FF0EA5FF" BlurRadius="15" ShadowDepth="0" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="⚙️ FUNZIONAMENTO TECNICO" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#FF0EA5FF" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <TextBlock TextWrapping="Wrap" 
+                                       FontSize="13" 
+                                       Foreground="#FFCCCCCC"
+                                       LineHeight="22"
+                                       TextAlignment="Justify">
+                                <Run FontWeight="Bold">Come funziona tecnicamente l'applicazione:</Run>
+                                <LineBreak/><LineBreak/>
+                                
+                                <Run FontWeight="Bold">1. TWEEST 3:</Run>
+                                <LineBreak/>
+                                • Utilizza API pubbliche TMDb (The Movie Database) per metadata e immagini
+                                <LineBreak/>
+                                • Effettua ricerche web su siti pubblicamente accessibili tramite browser
+                                <LineBreak/>
+                                • Estrae URL di streaming già presenti su tali siti
+                                <LineBreak/>
+                                • Visualizza i link in un browser integrato (WebView2)
+                                <LineBreak/>
+                                • <Run Foreground="#FF4CAF50">NON carica, NON converte, NON memorizza alcun contenuto video</Run>
+                                <LineBreak/><LineBreak/>
+                                
+                                <Run FontWeight="Bold">2. IPTV Player:</Run>
+                                <LineBreak/>
+                                • Legge file playlist M3U forniti dall'utente
+                                <LineBreak/>
+                                • Analizza gli URL dei canali contenuti nel file
+                                <LineBreak/>
+                                • Passa gli URL al player video di sistema
+                                <LineBreak/>
+                                • <Run Foreground="#FF4CAF50">NON trasmette, NON registra, NON redistribuisce stream</Run>
+                                <LineBreak/><LineBreak/>
+                                
+                                <Run FontWeight="Bold">3. Architettura Tecnica:</Run>
+                                <LineBreak/>
+                                • L'app è un'interfaccia grafica (GUI) che organizza link
+                                <LineBreak/>
+                                • Utilizza componenti Microsoft WebView2 per visualizzare pagine web
+                                <LineBreak/>
+                                • Non contiene decoder video, codec o server streaming
+                                <LineBreak/>
+                                • Tutto il traffico dati avviene direttamente tra l'utente e i server esterni
+                                <LineBreak/>
+                                • <Run Foreground="#FF4CAF50">Gli sviluppatori non vedono, non intercettano, non memorizzano alcun dato</Run>
+                                <LineBreak/><LineBreak/>
+                                
+                                <Run FontWeight="Bold" Foreground="#FFFF9800">ANALOGIA:</Run>
+                                <LineBreak/>
+                                SKY Emulator è come un <Run FontWeight="Bold">browser web con segnalibri organizzati</Run>. 
+                                Così come Google Chrome non è responsabile dei siti che visiti, 
+                                SKY Emulator non è responsabile dei link che l'utente sceglie di aprire.
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Tutela Legale -->
+                    <Border Background="#AA16213E" CornerRadius="12" Padding="25" Margin="0,0,0,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FF0EA5FF" BlurRadius="15" ShadowDepth="0" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="⚖️ TUTELA LEGALE SVILUPPATORI" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#FF0EA5FF" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <TextBlock TextWrapping="Wrap" 
+                                       FontSize="13" 
+                                       Foreground="#FFCCCCCC"
+                                       LineHeight="22"
+                                       TextAlignment="Justify"
+                                       FontStyle="Italic">
+                                <Run FontWeight="Bold">Riferimenti normativi italiani:</Run>
+                                <LineBreak/><LineBreak/>
+                                
+                                <Run FontWeight="Bold">• Art. 171-ter Legge 633/1941 (Legge sul Diritto d'Autore):</Run>
+                                <LineBreak/>
+                                "È punito [...] chiunque abusivamente duplica, riproduce, trasmette o diffonde in pubblico 
+                                con qualsiasi procedimento, in tutto o in parte, un'opera dell'ingegno destinata al circuito televisivo..."
+                                <LineBreak/>
+                                <Run Foreground="#FF4CAF50">→ Gli sviluppatori NON duplicano, riproducono o trasmettono contenuti.</Run>
+                                <LineBreak/><LineBreak/>
+                                
+                                <Run FontWeight="Bold">• Direttiva UE 2001/29/CE (Diritto d'Autore nella Società dell'Informazione):</Run>
+                                <LineBreak/>
+                                "I fornitori di servizi che si limitano a fornire accesso a contenuti di terzi non sono responsabili 
+                                per i contenuti stessi, purché non abbiano conoscenza effettiva dell'illegalità."
+                                <LineBreak/>
+                                <Run Foreground="#FF4CAF50">→ L'applicazione fornisce solo accesso a link esterni pubblici.</Run>
+                                <LineBreak/><LineBreak/>
+                                
+                                <Run FontWeight="Bold">• Sentenza Corte di Giustizia UE C-610/15 (Caso Stichting Brein):</Run>
+                                <LineBreak/>
+                                "La semplice fornitura di hyperlink non costituisce comunicazione al pubblico se il fornitore 
+                                non ha conoscenza dell'illegalità dei contenuti linkati."
+                                <LineBreak/>
+                                <Run Foreground="#FF4CAF50">→ Gli sviluppatori non hanno controllo sui contenuti esterni.</Run>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Responsabilità Utente -->
+                    <Border Background="#AAE50914" CornerRadius="12" Padding="25">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FFE50914" BlurRadius="15" ShadowDepth="0" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="👤 RESPONSABILITÀ DELL'UTENTE" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="White" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <TextBlock TextWrapping="Wrap" 
+                                       FontSize="14" 
+                                       Foreground="White"
+                                       FontWeight="SemiBold"
+                                       LineHeight="24"
+                                       TextAlignment="Justify">
+                                L'UTENTE È L'UNICO RESPONSABILE dell'uso che fa di TWEEST 3 e IPTV Player.
+                                <LineBreak/><LineBreak/>
+                                L'utente si impegna a:
+                                <LineBreak/>
+                                • Rispettare le leggi sul copyright vigenti nel proprio paese
+                                <LineBreak/>
+                                • Non utilizzare l'applicazione per accedere a contenuti protetti illegalmente
+                                <LineBreak/>
+                                • Verificare la legalità dei contenuti prima della fruizione
+                                <LineBreak/>
+                                • Assumersi ogni responsabilità civile e penale derivante dall'uso improprio
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    
+                </StackPanel>
+            </ScrollViewer>
+            
+            <!-- Footer Accettazione -->
+            <Border Grid.Row="2" Background="#CC16213E" CornerRadius="0,0,16,16" Padding="30,15">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="10"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Checkbox Accettazione -->
+                    <CheckBox x:Name="ChkAccept" 
+                              Grid.Row="0"
+                              Content="Ho letto e accetto il disclaimer. Sono consapevole dei rischi e delle mie responsabilità."
+                              Foreground="White"
+                              FontSize="13"
+                              FontWeight="SemiBold"
+                              HorizontalAlignment="Left"
+                              Checked="ChkAccept_Changed"
+                              Unchecked="ChkAccept_Changed"
+                              IsEnabled="False"
+                              ToolTip="Scorri fino in fondo per abilitare"/>
+                    
+                    <!-- Checkbox Non Mostrare Più -->
+                    <CheckBox x:Name="ChkDontShowAgain" 
+                              Grid.Row="2"
+                              Content="✓ Non mostrare più questo disclaimer"
+                              Foreground="#FFCCCCCC"
+                              FontSize="12"
+                              FontStyle="Italic"
+                              HorizontalAlignment="Left"
+                              IsEnabled="False"
+                              ToolTip="Disponibile dopo aver accettato"/>
+                    
+                    <!-- Pulsanti -->
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                        <Button x:Name="BtnDecline"
+                                Content="Rifiuta" 
+                                Background="#AAE50914"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Padding="25,12"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Click="BtnDecline_Click"
+                                Cursor="Hand"
+                                Margin="0,0,15,0">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background" Value="#AAE50914"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" 
+                                                        CornerRadius="8" 
+                                                        Padding="{TemplateBinding Padding}">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#FFE50914"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                        
+                        <Button x:Name="BtnAccept"
+                                Content="Accetto" 
+                                Background="#AA4CAF50"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Padding="30,12"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Click="BtnAccept_Click"
+                                Cursor="Hand"
+                                IsEnabled="False">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="{TemplateBinding Background}" 
+                                                        CornerRadius="8" 
+                                                        Padding="{TemplateBinding Padding}">
+                                                    <Border.Effect>
+                                                        <DropShadowEffect Color="#FF4CAF50" BlurRadius="15" ShadowDepth="0" Opacity="0.6"/>
+                                                    </Border.Effect>
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsEnabled" Value="False">
+                                            <Setter Property="Background" Value="#AA666666"/>
+                                            <Setter Property="Opacity" Value="0.5"/>
+                                        </Trigger>
+                                        <Trigger Property="IsEnabled" Value="True">
+                                            <Setter Property="Background" Value="#AA4CAF50"/>
+                                        </Trigger>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#FF4CAF50"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,289 @@
+<Window x:Class="SKYEmulator.AllDisclaimersDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Disclaimer"
+        Width="950" Height="750"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        Background="Transparent"
+        AllowsTransparency="True"
+        WindowStartupLocation="CenterOwner">
+    
+    <Border Background="#DD0A1A2E" CornerRadius="16" BorderBrush="#FFFF9800" BorderThickness="3">
+        <Border.Effect>
+            <DropShadowEffect Color="#FFFF9800" BlurRadius="30" ShadowDepth="0" Opacity="0.6"/>
+        </Border.Effect>
+        
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="100"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="70"/>
+            </Grid.RowDefinitions>
+            
+            <!-- Header -->
+            <Border Grid.Row="0" Background="#CCFF9800" CornerRadius="16,16,0,0">
+                <Grid Margin="30,0">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="⚠️ DISCLAIMER E AVVISI LEGALI" FontSize="28" FontWeight="Black" Foreground="#FF000000">
+                            <TextBlock.Effect>
+                                <DropShadowEffect Color="#FFFF9800" BlurRadius="10" ShadowDepth="0" Opacity="0.8"/>
+                            </TextBlock.Effect>
+                        </TextBlock>
+                        <TextBlock Text="SKY Emulator v1.0 • TWEEST 3 • IPTV Player" 
+                                   FontSize="12" 
+                                   Foreground="#FF000000" 
+                                   FontWeight="SemiBold"
+                                   Margin="0,5,0,0"/>
+                    </StackPanel>
+                    <Button Content="✕" 
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Background="Transparent"
+                            Foreground="#FF000000"
+                            BorderThickness="0"
+                            FontSize="24"
+                            Padding="15,0"
+                            Click="BtnClose_Click"
+                            Cursor="Hand"/>
+                </Grid>
+            </Border>
+            
+            <!-- Content -->
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="30,20">
+                <StackPanel>
+                    
+                    <!-- Disclaimer Generale SKY Emulator -->
+                    <Border Background="#AA16213E" CornerRadius="12" Padding="25" Margin="0,0,0,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FF0EA5FF" BlurRadius="15" ShadowDepth="0" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="📋 DISCLAIMER GENERALE - SKY EMULATOR" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#FF0EA5FF" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <TextBlock TextWrapping="Wrap" 
+                                       FontSize="13" 
+                                       Foreground="#FFCCCCCC"
+                                       LineHeight="22"
+                                       TextAlignment="Justify">
+                                <Run FontWeight="Bold">SKY Emulator</Run> è un'applicazione sviluppata a <Run FontWeight="Bold">scopo educativo e dimostrativo</Run>.
+                                <LineBreak/><LineBreak/>
+                                L'applicazione fornisce un'interfaccia Smart TV per organizzare e accedere a contenuti multimediali.
+                                Gli sviluppatori <Run FontWeight="Bold">non sono affiliati</Run> con SKY Italia, Netflix, Prime Video o altri servizi menzionati.
+                                <LineBreak/><LineBreak/>
+                                <Run Foreground="#FFFF9800" FontWeight="Bold">L'utente è l'unico responsabile dell'uso che fa dell'applicazione e dei contenuti a cui accede.</Run>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Disclaimer TWEEST 3 -->
+                    <Border Background="#AAFF9800" CornerRadius="12" Padding="25" Margin="0,0,0,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FFFF9800" BlurRadius="15" ShadowDepth="0" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="🎬 DISCLAIMER TWEEST 3" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="White" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <TextBlock TextWrapping="Wrap" 
+                                       FontSize="13" 
+                                       Foreground="White"
+                                       LineHeight="22"
+                                       TextAlignment="Justify">
+                                <Run FontWeight="Bold">TWEEST 3</Run> è un'interfaccia di ricerca e organizzazione di contenuti multimediali.
+                                <LineBreak/><LineBreak/>
+                                
+                                <Run FontWeight="Bold">Funzionamento Tecnico:</Run>
+                                <LineBreak/>
+                                • Utilizza API pubbliche TMDb per metadata e immagini
+                                <LineBreak/>
+                                • Effettua ricerche web su siti pubblicamente accessibili
+                                <LineBreak/>
+                                • Estrae URL di streaming già presenti su tali siti
+                                <LineBreak/>
+                                • Visualizza i link in un browser integrato (WebView2)
+                                <LineBreak/>
+                                • <Run FontWeight="Bold">NON ospita, NON memorizza, NON distribuisce contenuti</Run>
+                                <LineBreak/><LineBreak/>
+                                
+                                <Run FontWeight="Bold" Foreground="#FF000000">IMPORTANTE:</Run>
+                                <LineBreak/>
+                                Gli sviluppatori <Run FontWeight="Bold">non hanno controllo</Run> sui contenuti linkati e 
+                                <Run FontWeight="Bold">non sono responsabili</Run> della loro legalità, qualità o disponibilità.
+                                <LineBreak/><LineBreak/>
+                                
+                                <Run FontWeight="Bold">L'utente è responsabile di:</Run>
+                                <LineBreak/>
+                                • Verificare la legalità dei contenuti nel proprio paese
+                                <LineBreak/>
+                                • Rispettare le leggi sul copyright
+                                <LineBreak/>
+                                • Non utilizzare TWEEST per accedere a contenuti protetti illegalmente
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Disclaimer IPTV Player -->
+                    <Border Background="#AAFF9800" CornerRadius="12" Padding="25" Margin="0,0,0,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FFFF9800" BlurRadius="15" ShadowDepth="0" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="📺 DISCLAIMER IPTV PLAYER" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="White" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <TextBlock TextWrapping="Wrap" 
+                                       FontSize="13" 
+                                       Foreground="White"
+                                       LineHeight="22"
+                                       TextAlignment="Justify">
+                                <Run FontWeight="Bold">IPTV Player</Run> è un lettore di playlist M3U fornite dall'utente.
+                                <LineBreak/><LineBreak/>
+                                
+                                <Run FontWeight="Bold">Funzionamento Tecnico:</Run>
+                                <LineBreak/>
+                                • Legge file playlist M3U forniti dall'utente
+                                <LineBreak/>
+                                • Analizza gli URL dei canali contenuti nel file
+                                <LineBreak/>
+                                • Passa gli URL al player video di sistema
+                                <LineBreak/>
+                                • <Run FontWeight="Bold">NON trasmette, NON registra, NON redistribuisce stream</Run>
+                                <LineBreak/><LineBreak/>
+                                
+                                <Run FontWeight="Bold" Foreground="#FF000000">IMPORTANTE:</Run>
+                                <LineBreak/>
+                                L'applicazione <Run FontWeight="Bold">non fornisce</Run> liste IPTV. 
+                                L'utente deve procurarsi autonomamente playlist M3U <Run FontWeight="Bold">legali e autorizzate</Run>.
+                                <LineBreak/><LineBreak/>
+                                
+                                <Run FontWeight="Bold">L'utente è responsabile di:</Run>
+                                <LineBreak/>
+                                • Procurarsi playlist IPTV legali e autorizzate
+                                <LineBreak/>
+                                • Verificare di avere i diritti per visualizzare i canali
+                                <LineBreak/>
+                                • Rispettare i termini di servizio dei fornitori IPTV
+                                <LineBreak/>
+                                • Non utilizzare playlist pirata o non autorizzate
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Tutela Legale -->
+                    <Border Background="#AA16213E" CornerRadius="12" Padding="25" Margin="0,0,0,20">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FF0EA5FF" BlurRadius="15" ShadowDepth="0" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="⚖️ RIFERIMENTI NORMATIVI" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#FF0EA5FF" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <TextBlock TextWrapping="Wrap" 
+                                       FontSize="12" 
+                                       Foreground="#FFCCCCCC"
+                                       LineHeight="20"
+                                       TextAlignment="Justify"
+                                       FontStyle="Italic">
+                                <Run FontWeight="Bold">• Art. 171-ter Legge 633/1941:</Run> Gli sviluppatori NON duplicano, riproducono o trasmettono contenuti.
+                                <LineBreak/><LineBreak/>
+                                <Run FontWeight="Bold">• Direttiva UE 2001/29/CE:</Run> L'applicazione fornisce solo accesso a link esterni pubblici.
+                                <LineBreak/><LineBreak/>
+                                <Run FontWeight="Bold">• Sentenza C-610/15 (Stichting Brein):</Run> La fornitura di hyperlink non costituisce comunicazione al pubblico.
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- Limitazione Responsabilità -->
+                    <Border Background="#AAE50914" CornerRadius="12" Padding="25">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#FFE50914" BlurRadius="15" ShadowDepth="0" Opacity="0.3"/>
+                        </Border.Effect>
+                        <StackPanel>
+                            <TextBlock Text="⚠️ LIMITAZIONE DI RESPONSABILITÀ" 
+                                       FontSize="18" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="White" 
+                                       Margin="0,0,0,15"/>
+                            
+                            <TextBlock TextWrapping="Wrap" 
+                                       FontSize="13" 
+                                       Foreground="White"
+                                       FontWeight="SemiBold"
+                                       LineHeight="22"
+                                       TextAlignment="Justify">
+                                Gli sviluppatori di SKY Emulator <Run FontWeight="Bold">declinano ogni responsabilità</Run> per:
+                                <LineBreak/><LineBreak/>
+                                • L'uso improprio dell'applicazione
+                                <LineBreak/>
+                                • L'accesso a contenuti illegali o non autorizzati
+                                <LineBreak/>
+                                • Violazioni del copyright commesse dall'utente
+                                <LineBreak/>
+                                • Danni diretti o indiretti derivanti dall'uso dell'applicazione
+                                <LineBreak/>
+                                • Contenuti, qualità o disponibilità di risorse esterne
+                                <LineBreak/><LineBreak/>
+                                
+                                <Run Foreground="#FFFF9800">L'UTENTE UTILIZZA L'APPLICAZIONE A PROPRIO RISCHIO E PERICOLO.</Run>
+                            </TextBlock>
+                        </StackPanel>
+                    </Border>
+                    
+                </StackPanel>
+            </ScrollViewer>
+            
+            <!-- Footer -->
+            <Border Grid.Row="2" Background="#CC16213E" CornerRadius="0,0,16,16" Padding="30,0">
+                <Button Content="Chiudi" 
+                        HorizontalAlignment="Center"
+                        Background="#CC0EA5FF"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Padding="40,12"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Click="BtnClose_Click"
+                        Cursor="Hand">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Background" Value="#CC0EA5FF"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" 
+                                                CornerRadius="8" 
+                                                Padding="{TemplateBinding Padding}">
+                                            <Border.Effect>
+                                                <DropShadowEffect Color="#FF0EA5FF" BlurRadius="15" ShadowDepth="0" Opacity="0.6"/>
+                                            </Border.Effect>
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#FF0EA5FF"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

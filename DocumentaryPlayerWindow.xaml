@@ -1,0 +1,100 @@
+<Window x:Class="SKYEmulator.DocumentaryPlayerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="Documentary Player"
+        WindowState="Maximized"
+        Background="#000"
+        Foreground="#fff"
+        WindowStyle="None"
+        AllowsTransparency="False">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#1a1a1a" BorderBrush="#333" BorderThickness="0,0,0,1" Padding="20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Vertical">
+                    <TextBlock x:Name="TxtTitle" FontSize="18" FontWeight="Bold" Foreground="#fff" Margin="0,0,0,5"/>
+                    <TextBlock x:Name="TxtChannel" FontSize="12" Foreground="#aaa"/>
+                </StackPanel>
+
+                <Button Grid.Column="1" Content="✕ Chiudi" 
+                        Background="#e50914" Foreground="#fff"
+                        BorderThickness="0"
+                        Padding="15,8"
+                        FontSize="12"
+                        Click="BtnClose_Click"
+                        Cursor="Hand"/>
+            </Grid>
+        </Border>
+
+        <!-- Player WebView2 -->
+        <wv2:WebView2 Grid.Row="1" x:Name="WebViewPlayer"/>
+
+        <!-- Footer con info -->
+        <Border Grid.Row="2" Background="#1a1a1a" BorderBrush="#333" BorderThickness="0,1,0,0" Padding="20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="auto"/>
+                    <ColumnDefinition Width="auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Vertical">
+                    <TextBlock x:Name="TxtDescription" FontSize="12" Foreground="#ccc" TextWrapping="Wrap" MaxHeight="60" Margin="0,0,0,5"/>
+                    <Grid Margin="0,0,0,5">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="auto"/>
+                            <ColumnDefinition Width="auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" FontSize="11" Foreground="#888" Margin="0,0,20,0">
+                            <Run Text="👁 "/>
+                            <Run x:Name="TxtViewCount"/>
+                        </TextBlock>
+
+                        <TextBlock Grid.Column="1" FontSize="11" Foreground="#888" Margin="0,0,20,0">
+                            <Run Text="⏱ "/>
+                            <Run x:Name="TxtDuration"/>
+                        </TextBlock>
+
+                        <TextBlock Grid.Column="2" FontSize="11" Foreground="#888">
+                            <Run Text="📅 "/>
+                            <Run x:Name="TxtDate"/>
+                        </TextBlock>
+                    </Grid>
+                </StackPanel>
+
+                <Button Grid.Column="1" x:Name="BtnOpenYouTube"
+                        Content="🔗 Apri su YouTube"
+                        Background="#e50914" Foreground="#fff"
+                        BorderThickness="0"
+                        Padding="15,8"
+                        FontSize="11"
+                        Click="BtnOpenYouTube_Click"
+                        Margin="0,0,10,0"
+                        Cursor="Hand"/>
+
+                <Button Grid.Column="2" x:Name="BtnFullscreen"
+                        Content="⛶ Fullscreen"
+                        Background="#0EA5FF" Foreground="#000"
+                        BorderThickness="0"
+                        Padding="15,8"
+                        FontSize="11"
+                        Click="BtnFullscreen_Click"
+                        Cursor="Hand"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

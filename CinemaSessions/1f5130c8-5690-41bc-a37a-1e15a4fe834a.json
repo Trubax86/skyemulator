@@ -1,0 +1,162 @@
+{
+  "Id": "1f5130c8-5690-41bc-a37a-1e15a4fe834a",
+  "Title": "una serie tv nuova di fantasci...",
+  "CreatedAt": "2025-11-14T18:02:39.077252+01:00",
+  "LastActivity": "2025-11-14T18:57:06.3488671+01:00",
+  "Messages": [
+    {
+      "Id": "641f51d7-7fd8-4a44-ba32-4ae21ba70669",
+      "Role": "user",
+      "Content": "una serie tv nuova di fantascienza e teen",
+      "Timestamp": "2025-11-14T18:03:29.9643524+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "901fb7ad-4883-44f2-97a3-3340a3d3adef",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:244760]\r\nTITLE:The Outer Limits: The New Series: Sex \u0026 Science Fiction\r\nYEAR:N/A\r\nRATING:9,0\r\nTYPE:Serie TV\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/zJCpoj6C195XjUCqBGfoj31Ue5R.jpg\r\nBACKDROP:\r\n[MOVIE_CARD_END:244760]\r\n\r\n[MOVIE_CARD_START:34073]\r\nTITLE:\u5984\u60F3\u79D1\u5B66\u30B7\u30EA\u30FC\u30BA \u30EF\u30F3\u30C0\u30D0\u30B9\u30BF\u30A4\u30EB\r\nYEAR:2003\r\nRATING:7,3\r\nTYPE:Serie TV\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/6E8kG4p9n4Zx2lsP2Eh80y8oDgD.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/xgHM04L4dwegkElaj0XoSYVJZiu.jpg\r\n[MOVIE_CARD_END:34073]\r\n\r\n",
+      "Timestamp": "2025-11-14T18:03:30.6322036+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "e06b210c-113d-4658-8cca-81e8436eff46",
+      "Role": "assistant",
+      "Content": "\u274C **Errore**\n\nNon riesco ad avviare la modalit\u00E0 immersiva al momento.",
+      "Timestamp": "2025-11-14T18:03:39.7100544+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "da7c76ce-f0ea-4c4b-ba84-b2f46087dcb3",
+      "Role": "user",
+      "Content": "una serie di fantascienza adolescenti",
+      "Timestamp": "2025-11-14T18:30:46.312292+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "c4e4f21c-4fd8-4bea-8825-2b24cefedc48",
+      "Role": "assistant",
+      "Content": "\uD83C\uDFAC **Ecco cosa ho trovato per te, Trubax86!**\n\r\n[MOVIE_CARD_START:244760]\r\nTITLE:The Outer Limits: The New Series: Sex \u0026 Science Fiction\r\nYEAR:N/A\r\nRATING:9,0\r\nTYPE:Serie TV\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/zJCpoj6C195XjUCqBGfoj31Ue5R.jpg\r\nBACKDROP:\r\n[MOVIE_CARD_END:244760]\r\n\r\n[MOVIE_CARD_START:34073]\r\nTITLE:\u5984\u60F3\u79D1\u5B66\u30B7\u30EA\u30FC\u30BA \u30EF\u30F3\u30C0\u30D0\u30B9\u30BF\u30A4\u30EB\r\nYEAR:2003\r\nRATING:7,3\r\nTYPE:Serie TV\r\nOVERVIEW:\r\nPOSTER:https://image.tmdb.org/t/p/w500/6E8kG4p9n4Zx2lsP2Eh80y8oDgD.jpg\r\nBACKDROP:https://image.tmdb.org/t/p/w1280/xgHM04L4dwegkElaj0XoSYVJZiu.jpg\r\n[MOVIE_CARD_END:34073]\r\n\r\n",
+      "Timestamp": "2025-11-14T18:30:46.6705503+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "05a61d91-98f4-46e4-86b6-fcd619c8e891",
+      "Role": "user",
+      "Content": "altre?",
+      "Timestamp": "2025-11-14T18:31:08.499976+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "8b044bd8-593a-4539-9722-fa805c21e4ba",
+      "Role": "assistant",
+      "Content": "\u274C **Errore AI**\n\nNon riesco a rispondere al momento. Riprova!",
+      "Timestamp": "2025-11-14T18:31:08.7931012+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "15db991b-a676-430a-9851-17aad802abd5",
+      "Role": "user",
+      "Content": "dammi altri consigli",
+      "Timestamp": "2025-11-14T18:38:01.8547057+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "6ea2b72b-650a-447e-9cec-8974c94c3540",
+      "Role": "assistant",
+      "Content": "\u274C **Errore AI**\n\nNon riesco a rispondere al momento. Riprova!",
+      "Timestamp": "2025-11-14T18:38:02.0666172+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "bb3b046a-ea58-45df-980a-1175192cd38f",
+      "Role": "assistant",
+      "Content": "\u274C **Errore**\n\nNon riesco ad avviare la modalit\u00E0 immersiva perch\u00E9 la finestra principale non \u00E8 disponibile.",
+      "Timestamp": "2025-11-14T18:38:27.6760538+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "4c4fa830-182b-4675-b84b-ab220f6be6ee",
+      "Role": "assistant",
+      "Content": "\u274C **Errore**\n\nNon riesco ad avviare la modalit\u00E0 immersiva perch\u00E9 la finestra principale non \u00E8 disponibile.",
+      "Timestamp": "2025-11-14T18:38:37.4112279+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "c0403229-ab81-4364-813e-7d9652e47901",
+      "Role": "assistant",
+      "Content": "\uD83D\uDD0D Sto cercando informazioni dettagliate su **\u5984\u60F3\u79D1\u5B66\u30B7\u30EA\u30FC\u30BA \u30EF\u30F3\u30C0\u30D0\u30B9\u30BF\u30A4\u30EB\r**...",
+      "Timestamp": "2025-11-14T18:38:42.1511418+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "67cc22b1-5656-4daa-8641-e7ed2a4c82dd",
+      "Role": "user",
+      "Content": "Dammi pi\u00F9 informazioni su \u5984\u60F3\u79D1\u5B66\u30B7\u30EA\u30FC\u30BA \u30EF\u30F3\u30C0\u30D0\u30B9\u30BF\u30A4\u30EB\r (TMDb ID: 34073)",
+      "Timestamp": "2025-11-14T18:38:42.1536057+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "59db946f-3148-4d1d-a08b-aa236f5684fe",
+      "Role": "assistant",
+      "Content": "\u274C **Errore AI**\n\nNon riesco a rispondere al momento. Riprova!",
+      "Timestamp": "2025-11-14T18:38:42.2147767+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "ee18b0a5-5901-4a07-b862-1c2469937a16",
+      "Role": "assistant",
+      "Content": "\u274C **Errore**\n\nNon riesco ad avviare la modalit\u00E0 immersiva perch\u00E9 la finestra principale non \u00E8 disponibile.",
+      "Timestamp": "2025-11-14T18:44:44.0562518+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "46d4080f-d148-46b0-9e55-192a06413242",
+      "Role": "user",
+      "Content": "ci  sei?",
+      "Timestamp": "2025-11-14T18:56:41.2226539+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "2d11b43c-0fbf-42eb-be5e-f38efeebd06c",
+      "Role": "assistant",
+      "Content": "\u274C **Errore AI**\n\nNon riesco a rispondere al momento. Riprova!",
+      "Timestamp": "2025-11-14T18:56:41.5173631+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "3636eb99-91db-4afc-ab2f-96c44369d744",
+      "Role": "user",
+      "Content": "ciao",
+      "Timestamp": "2025-11-14T18:57:06.2688955+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    },
+    {
+      "Id": "ef209bf5-e946-4a82-ad24-687b88714910",
+      "Role": "assistant",
+      "Content": "\u274C **Errore AI**\n\nNon riesco a rispondere al momento. Riprova!",
+      "Timestamp": "2025-11-14T18:57:06.3488659+01:00",
+      "IsScheduleRequest": false,
+      "EventsReferenced": []
+    }
+  ],
+  "Summary": "",
+  "MessageCount": 19
+}

@@ -1,0 +1,766 @@
+<UserControl x:Class="SKYEmulator.HomePage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="1000">
+  
+  <UserControl.Resources>
+    <!-- STILE PULSANTI MENU CON HOVER SCURO -->
+    <Style x:Key="MenuButton" TargetType="Button">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Padding" Value="10,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="border" 
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="6"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                              VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <!-- HOVER: Sfondo semi-trasparente -->
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="border" Property="Background" Value="#330EA5FF"/>
+              </Trigger>
+              <!-- PRESSED: Sfondo più scuro -->
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="border" Property="Background" Value="#220EA5FF"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    
+    <!-- STILE PULSANTI SIDEBAR CON HOVER SCURO -->
+    <Style x:Key="SidebarButton" TargetType="Button">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="10,8"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="border" 
+                    Background="{TemplateBinding Background}"
+                    Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <!-- HOVER: Overlay scuro -->
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="border" Property="Background" Value="#33000000"/>
+              </Trigger>
+              <!-- PRESSED: Overlay più scuro -->
+              <Trigger Property="IsPressed" Value="True">
+                <Setter TargetName="border" Property="Background" Value="#55000000"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    
+    <!-- STILE SCROLLBAR MODERNA AUTO-HIDE ✅ -->
+    <Style x:Key="ModernScrollBar" TargetType="ScrollBar">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="Opacity" Value="0"/> <!-- ✅ NASCOSTA di default -->
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Grid x:Name="GridRoot" Background="Transparent">
+              <Track x:Name="PART_Track" IsDirectionReversed="True">
+                <Track.Thumb>
+                  <Thumb Width="6" Margin="2,0,2,0">
+                    <Thumb.Style>
+                      <Style TargetType="Thumb">
+                        <Setter Property="Template">
+                          <Setter.Value>
+                            <ControlTemplate TargetType="Thumb">
+                              <Border x:Name="ThumbBorder"
+                                      Background="#0EA5FF" 
+                                      CornerRadius="3"
+                                      Opacity="0.6">
+                                <Border.RenderTransform>
+                                  <ScaleTransform ScaleX="1" ScaleY="1"/>
+                                </Border.RenderTransform>
+                              </Border>
+                              <ControlTemplate.Triggers>
+                                <!-- ✅ HOVER: Più largo e più luminoso -->
+                                <Trigger Property="IsMouseOver" Value="True">
+                                  <Setter TargetName="ThumbBorder" Property="Background" Value="#0EA5FF"/>
+                                  <Setter TargetName="ThumbBorder" Property="Opacity" Value="1.0"/>
+                                  <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                      <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ThumbBorder"
+                                                       Storyboard.TargetProperty="(Border.RenderTransform).(ScaleTransform.ScaleX)"
+                                                       To="1.3" Duration="0:0:0.15"/>
+                                      </Storyboard>
+                                    </BeginStoryboard>
+                                  </Trigger.EnterActions>
+                                  <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                      <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="ThumbBorder"
+                                                       Storyboard.TargetProperty="(Border.RenderTransform).(ScaleTransform.ScaleX)"
+                                                       To="1.0" Duration="0:0:0.15"/>
+                                      </Storyboard>
+                                    </BeginStoryboard>
+                                  </Trigger.ExitActions>
+                                </Trigger>
+                              </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                          </Setter.Value>
+                        </Setter>
+                      </Style>
+                    </Thumb.Style>
+                  </Thumb>
+                </Track.Thumb>
+              </Track>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <!-- ✅ APPARE al MouseOver dello ScrollViewer -->
+              <Trigger Property="IsMouseOver" Value="True">
+                <Trigger.EnterActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                     To="1.0" Duration="0:0:0.2"/>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.EnterActions>
+                <Trigger.ExitActions>
+                  <BeginStoryboard>
+                    <Storyboard>
+                      <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                     To="0.0" Duration="0:0:0.5" BeginTime="0:0:1"/>
+                    </Storyboard>
+                  </BeginStoryboard>
+                </Trigger.ExitActions>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </UserControl.Resources>
+  
+  <UserControl.Background>
+    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+      <GradientStop Color="#0A1A2E" Offset="0"/>
+      <GradientStop Color="#16213E" Offset="0.3"/>
+      <GradientStop Color="#1E3A5F" Offset="0.7"/>
+      <GradientStop Color="#0EA5FF" Offset="1"/>
+    </LinearGradientBrush>
+  </UserControl.Background>
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="280"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- Sidebar Sinistra -->
+    <Border Grid.Column="0" Background="#CC0A1A2E" BorderBrush="#1E3A5F" BorderThickness="0,0,1,0">
+      <Grid Margin="20">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto"/>
+          <RowDefinition Height="200"/>
+          <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Titolo Sidebar -->
+        <TextBlock Grid.Row="0" Text="IPTV Live" FontSize="18" FontWeight="SemiBold" 
+                   Foreground="{DynamicResource BrushSkyBlue}" Margin="0,0,0,15"/>
+
+        <!-- Anteprima IPTV -->
+        <Border Grid.Row="1" Background="#000000" CornerRadius="8" BorderBrush="#333" BorderThickness="1">
+          <Grid x:Name="IPTVPreviewContainer">
+            <!-- Placeholder quando non c'è IPTV -->
+            <StackPanel x:Name="NoIPTVPlaceholder" VerticalAlignment="Center" HorizontalAlignment="Center">
+              <TextBlock Text="📺" FontSize="32" HorizontalAlignment="Center" Foreground="#666" Margin="0,0,0,10"/>
+              <TextBlock Text="Nessun canale IPTV" FontSize="12" Foreground="#666" HorizontalAlignment="Center"/>
+              <TextBlock Text="Aggiungi una lista M3U" FontSize="10" Foreground="#444" HorizontalAlignment="Center" Margin="0,5,0,0"/>
+            </StackPanel>
+            
+            <!-- Anteprima canale attivo (nascosto di default) -->
+            <Grid x:Name="IPTVPreviewActive" Visibility="Collapsed">
+              <!-- WebView per anteprima IPTV -->
+              <wv2:WebView2 x:Name="IPTVPreviewPlayer" 
+                           DefaultBackgroundColor="Black"
+                           NavigationCompleted="IPTVPreviewPlayer_NavigationCompleted"/>
+              
+              <!-- Overlay informazioni canale -->
+              <Border Background="#80000000" VerticalAlignment="Top" HorizontalAlignment="Stretch" CornerRadius="8,8,0,0" Padding="8,4">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="🔴 LIVE" FontSize="10" Foreground="#ff4444" Margin="0,0,8,0"/>
+                  <TextBlock x:Name="CurrentChannelName" Text="Canale IPTV" FontSize="11" Foreground="White" FontWeight="SemiBold"/>
+                  <TextBlock Text=" • " FontSize="10" Foreground="#888" Margin="4,0"/>
+                  <TextBlock x:Name="CurrentChannelGroup" Text="Categoria" FontSize="10" Foreground="#888"/>
+                </StackPanel>
+              </Border>
+              
+              <!-- Overlay controlli (al centro, nascosto) -->
+              <Border Background="#80000000" CornerRadius="8" Opacity="0" x:Name="IPTVControlsOverlay">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Orientation="Horizontal">
+                  <Button Content="⏸️" Background="Transparent" Foreground="White" BorderThickness="0" FontSize="16" Margin="5"/>
+                  <Button Content="🔊" Background="Transparent" Foreground="White" BorderThickness="0" FontSize="16" Margin="5"/>
+                  <Button Content="📺" Background="Transparent" Foreground="White" BorderThickness="0" FontSize="16" Margin="5" 
+                          Click="BtnOpenPlayer_Click" ToolTip="Apri Player"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </Grid>
+        </Border>
+
+        <!-- Info e controlli IPTV (visibilità dinamica basata su app) -->
+        <StackPanel x:Name="IPTVControlsStack" Grid.Row="2" Margin="0,15,0,0" Visibility="Collapsed">
+          <Border Background="#FF9800" CornerRadius="6" Margin="0,0,0,8">
+            <Button x:Name="BtnAutoIPTVSidebar" Content="📡 IPTV Manager" 
+                    Style="{StaticResource SidebarButton}"
+                    Click="BtnAutoIPTV_Click"/>
+          </Border>
+
+          <Border Background="#9C27B0" CornerRadius="6" Margin="0,0,0,8">
+            <Button x:Name="BtnDebugSidebar" Content="🔍 Debug Console" 
+                    Style="{StaticResource SidebarButton}"
+                    Click="BtnDebug_Click"/>
+          </Border>
+
+          <Border Background="#F44336" CornerRadius="6" Margin="0,0,0,15">
+            <Button x:Name="BtnClearIPTV" Content="🗑️ Svuota Liste" 
+                    Style="{StaticResource SidebarButton}"
+                    Click="BtnClearIPTV_Click"/>
+          </Border>
+
+          <!-- Stats IPTV -->
+          <Border Background="#1a2332" CornerRadius="6" Padding="10" Margin="0,0,0,10">
+            <StackPanel>
+              <TextBlock x:Name="IPTVStatsChannels" Text="0 canali disponibili" FontSize="11" Foreground="#888" Margin="0,0,0,3"/>
+              <TextBlock x:Name="IPTVStatsGroups" Text="0 categorie" FontSize="11" Foreground="#888" Margin="0,0,0,8"/>
+              <TextBlock x:Name="IPTVCurrentList" Text="Nessuna lista caricata" FontSize="10" Foreground="#0EA5FF" FontWeight="SemiBold"/>
+            </StackPanel>
+          </Border>
+
+          <!-- Gruppi/Categorie IPTV -->
+          <Border Background="#1a2332" CornerRadius="6" Padding="8" Margin="0,0,0,10">
+            <StackPanel>
+              <TextBlock Text="📁 Categorie" FontSize="12" FontWeight="SemiBold" Foreground="#0EA5FF" Margin="0,0,0,8"/>
+              <ScrollViewer x:Name="GroupsScrollViewer" MaxHeight="200" VerticalScrollBarVisibility="Auto">
+                <ScrollViewer.Resources>
+                  <Style TargetType="ScrollBar" BasedOn="{StaticResource ModernScrollBar}"/>
+                </ScrollViewer.Resources>
+                <StackPanel x:Name="IPTVGroupsPanel">
+                  <TextBlock Text="Carica una lista per vedere le categorie" FontSize="10" Foreground="#666" FontStyle="Italic"/>
+                </StackPanel>
+              </ScrollViewer>
+            </StackPanel>
+          </Border>
+
+          <!-- Quick Actions -->
+          <TextBlock Text="Azioni Rapide" FontSize="12" FontWeight="SemiBold" Foreground="#888" Margin="0,10,0,8"/>
+          <StackPanel>
+            <Button Content="🏠 Homepage" Background="Transparent" Foreground="#888" BorderThickness="0" 
+                    HorizontalAlignment="Left" Padding="0,3" FontSize="11" Margin="0,2"/>
+            <Button Content="⚙️ Impostazioni" Background="Transparent" Foreground="#888" BorderThickness="0" 
+                    HorizontalAlignment="Left" Padding="0,3" FontSize="11" Margin="0,2"/>
+            <Button Content="📱 Controllo Remoto" Background="Transparent" Foreground="#888" BorderThickness="0" 
+                    HorizontalAlignment="Left" Padding="0,3" FontSize="11" Margin="0,2"/>
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Area Principale con Grid per Header Fisso + Contenuto Scorrevole -->
+    <Grid Grid.Column="1">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+
+      <!-- HEADER FISSO - Non scorrevole con sfumatura inversa -->
+      <Border Grid.Row="0" BorderBrush="#1E3A5F" BorderThickness="0,0,0,1" Padding="30,20,20,20">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="1,1" EndPoint="0,0">
+            <GradientStop Color="#051219" Offset="0"/>
+            <GradientStop Color="#0A1A2E" Offset="0.3"/>
+            <GradientStop Color="#16213E" Offset="0.7"/>
+            <GradientStop Color="#1E3A5F" Offset="1"/>
+          </LinearGradientBrush>
+        </Border.Background>
+        <Grid>
+          <StackPanel>
+            <TextBlock x:Name="TxtMyApps" Text="Le Mie App" FontSize="32" FontWeight="Light" Foreground="{DynamicResource BrushWhite}" Margin="0,0,0,5"/>
+            <TextBlock x:Name="TxtChoosePlatform" Text="Scegli la tua piattaforma di streaming preferita" FontSize="14" Foreground="{DynamicResource BrushGray}"/>
+          </StackPanel>
+          
+          <!-- Nome Utente e Pulsante Impostazioni -->
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+            <!-- Nome Utente -->
+            <Button x:Name="BtnUserName" 
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Padding="15,8"
+                    Cursor="Hand"
+                    Click="BtnUserName_Click"
+                    VerticalAlignment="Center"
+                    Margin="0,0,10,0">
+              <Button.Style>
+                <Style TargetType="Button">
+                  <Setter Property="Template">
+                    <Setter.Value>
+                      <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="20"
+                                Padding="{TemplateBinding Padding}">
+                          <StackPanel Orientation="Horizontal">
+                            <Ellipse Width="24" Height="24" Fill="#FF0EA5FF" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="TxtUserNameDisplay" 
+                                       Text="Utente" 
+                                       Foreground="White" 
+                                       FontSize="14" 
+                                       FontWeight="Medium"
+                                       VerticalAlignment="Center"/>
+                          </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="#330EA5FF"/>
+                          </Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Setter.Value>
+                  </Setter>
+                </Style>
+              </Button.Style>
+            </Button>
+            
+            <!-- Pulsante Impostazioni -->
+            <Button x:Name="BtnOptionsMenu"
+                  Background="Transparent"
+                  BorderThickness="0"
+                  Padding="10"
+                  Cursor="Hand"
+                  Click="BtnOptionsMenu_Click">
+            <Button.Style>
+              <Style TargetType="Button">
+                <Setter Property="Template">
+                  <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                      <Border x:Name="border" 
+                              Background="{TemplateBinding Background}"
+                              CornerRadius="6"
+                              Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                      </Border>
+                      <ControlTemplate.Triggers>
+                        <!-- HOVER: Sfondo scuro -->
+                        <Trigger Property="IsMouseOver" Value="True">
+                          <Setter TargetName="border" Property="Background" Value="#33FFFFFF"/>
+                        </Trigger>
+                        <!-- PRESSED: Sfondo più scuro -->
+                        <Trigger Property="IsPressed" Value="True">
+                          <Setter TargetName="border" Property="Background" Value="#22FFFFFF"/>
+                        </Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Setter.Value>
+                </Setter>
+              </Style>
+            </Button.Style>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="⚙️" FontSize="20" Foreground="White" VerticalAlignment="Center" Margin="0,0,5,0"/>
+              <TextBlock x:Name="TxtSettings" Text="Impostazioni" FontSize="14" Foreground="White" VerticalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+          </StackPanel>
+          
+          <!-- Menu a tendina (nascosto di default) -->
+          <Border x:Name="OptionsMenuPopup"
+                  Background="#DD16213E"
+                  CornerRadius="12"
+                  BorderBrush="#FF0EA5FF"
+                  BorderThickness="2"
+                  Padding="8"
+                  HorizontalAlignment="Right"
+                  VerticalAlignment="Top"
+                  Margin="0,40,0,0"
+                  Visibility="Collapsed">
+            <Border.Effect>
+              <DropShadowEffect Color="#FF0EA5FF" BlurRadius="20" ShadowDepth="0" Opacity="0.5"/>
+            </Border.Effect>
+            <StackPanel Width="240">
+              <Button x:Name="BtnManageApps" 
+                      Style="{StaticResource MenuButton}"
+                      Click="BtnManageApps_Click">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="📱" FontSize="16" Foreground="White" Margin="0,0,10,0"/>
+                  <TextBlock Text="Aggiungi/Rimuovi App" FontSize="13" Foreground="White"/>
+                </StackPanel>
+              </Button>
+              
+              <Separator Background="#FF0EA5FF" Margin="5,4" Opacity="0.3"/>
+              
+              <Button x:Name="BtnChangeUserName" 
+                      Style="{StaticResource MenuButton}"
+                      Click="BtnChangeUserName_Click">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="👤" FontSize="16" Foreground="White" Margin="0,0,10,0"/>
+                  <TextBlock Text="Cambia Nome Utente" FontSize="13" Foreground="White"/>
+                </StackPanel>
+              </Button>
+              
+              <Button x:Name="BtnSettings" 
+                      Style="{StaticResource MenuButton}"
+                      Click="BtnSettings_Click">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="⚙️" FontSize="16" Foreground="White" Margin="0,0,10,0"/>
+                  <TextBlock Text="Impostazioni" FontSize="13" Foreground="White"/>
+                </StackPanel>
+              </Button>
+
+              <!-- Gestione API IA (Cinema / Sport) -->
+              <Button x:Name="BtnApiSettings"
+                      Style="{StaticResource MenuButton}"
+                      Click="BtnApiSettings_Click">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="🤖" FontSize="16" Foreground="White" Margin="0,0,10,0"/>
+                  <TextBlock Text="Gestione API IA" FontSize="13" Foreground="White"/>
+                </StackPanel>
+              </Button>
+              
+              <Button x:Name="BtnDisclaimer" 
+                      Style="{StaticResource MenuButton}"
+                      Click="BtnDisclaimer_Click">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="⚠️" FontSize="16" Foreground="White" Margin="0,0,10,0"/>
+                  <TextBlock Text="Disclaimer" FontSize="13" Foreground="White"/>
+                </StackPanel>
+              </Button>
+              
+              <Separator Background="#FF0EA5FF" Margin="5,4" Opacity="0.3"/>
+              
+              <Button x:Name="BtnInfo" 
+                      Background="Transparent" 
+                      BorderThickness="0" 
+                      HorizontalContentAlignment="Left"
+                      Padding="10,8"
+                      Cursor="Hand"
+                      Click="BtnInfo_Click">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="ℹ️" FontSize="16" Foreground="White" Margin="0,0,10,0"/>
+                  <TextBlock Text="Info SKY Emulator" FontSize="13" Foreground="White"/>
+                </StackPanel>
+              </Button>
+            </StackPanel>
+          </Border>
+        </Grid>
+      </Border>
+
+      <!-- CONTENUTO SCORREVOLE - Solo griglia app -->
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="30,20,20,20">
+        <ScrollViewer.Resources>
+          <Style TargetType="ScrollBar" BasedOn="{StaticResource ModernScrollBar}"/>
+        </ScrollViewer.Resources>
+        <StackPanel>
+          
+          <!-- Sezione Streaming -->
+          <TextBlock Text="Streaming" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource BrushSkyBlue}" Margin="0,0,0,20"/>
+        
+        <TextBlock Text="IPTV Player" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource BrushSkyBlue}" Margin="0,0,0,10" Visibility="Collapsed"/>
+        
+        <Grid x:Name="AppsGrid">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+
+          <!-- Row 1 - CLUSTER TWEEST IN ALTO -->
+          <!-- TWEEST 3 - Streaming (PRIMA POSIZIONE) -->
+          <Button x:Name="BtnTweest3Home" Grid.Row="0" Grid.Column="0" Style="{StaticResource AppTileButton}" Click="BtnTweest3Home_Click" Margin="0,0,15,15">
+            <StackPanel>
+              <!-- Icona TWEEST Netflix-style -->
+              <Rectangle Width="80" Height="80" RadiusX="12" RadiusY="12" Margin="0,0,0,12">
+                <Rectangle.Fill>
+                  <ImageBrush ImageSource="assets/icon.png" Stretch="UniformToFill"/>
+                </Rectangle.Fill>
+              </Rectangle>
+              <TextBlock Text="TWEEST" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource BrushWhite}" HorizontalAlignment="Center"/>
+              <TextBlock Text="Streaming" FontSize="10" Foreground="#FFE50914" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+          <!-- TWEEST SPORT - Nuova tile accanto a TWEEST 3 -->
+          <Button x:Name="BtnTweestSportHome" Grid.Row="0" Grid.Column="1" Style="{StaticResource AppTileButton}" Click="BtnTweestSportHome_Click" Margin="0,0,15,15">
+            <StackPanel>
+              <Border CornerRadius="12" Width="80" Height="80" Margin="0,0,0,12">
+                <Border.Background>
+                  <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF00873F" Offset="0"/>
+                    <GradientStop Color="#FF00C853" Offset="1"/>
+                  </LinearGradientBrush>
+                </Border.Background>
+                <TextBlock Text="🏆" FontSize="40" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <TextBlock Text="TWEEST SPORT" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource BrushWhite}" HorizontalAlignment="Center"/>
+              <TextBlock Text="Live Eventi" FontSize="10" Foreground="#FF00C853" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+          <!-- TWEEST DOCUMENTARY - Spostato in prima riga accanto a TWEEST SPORT -->
+          <Button x:Name="BtnDocumentaryHome" Grid.Row="0" Grid.Column="2" Style="{StaticResource AppTileButton}" Click="BtnDocumentaryHome_Click" Margin="0,0,15,15">
+            <StackPanel>
+              <Border CornerRadius="12" Width="80" Height="80" Margin="0,0,0,12">
+                <Border.Background>
+                  <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FFFF9800" Offset="0"/>
+                    <GradientStop Color="#FFFFB74D" Offset="1"/>
+                  </LinearGradientBrush>
+                </Border.Background>
+                <TextBlock Text="📚" FontSize="40" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <TextBlock Text="Documentary" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource BrushWhite}" HorizontalAlignment="Center"/>
+              <TextBlock Text="YouTube" FontSize="10" Foreground="#FFFF9800" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+          <!-- Row 2 -->
+          <!-- Prime Video spostato in riga 2 -->
+          <Button x:Name="BtnPrimeHome" Grid.Row="1" Grid.Column="0" Style="{StaticResource AppTileButton}" Click="BtnPrimeHome_Click" Margin="0,0,15,15">
+            <StackPanel>
+              <Rectangle Width="80" Height="80" RadiusX="12" RadiusY="12" Margin="0,0,0,12">
+                <Rectangle.Fill>
+                  <ImageBrush ImageSource="assets/prime video.png" Stretch="UniformToFill"/>
+                </Rectangle.Fill>
+              </Rectangle>
+              <TextBlock Text="Prime Video" FontSize="14" Foreground="{DynamicResource BrushWhite}" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+          <Button x:Name="BtnDisneyHome" Grid.Row="1" Grid.Column="1" Style="{StaticResource AppTileButton}" Click="BtnDisneyHome_Click" Margin="0,0,15,15">
+            <StackPanel>
+              <Rectangle Width="80" Height="80" RadiusX="12" RadiusY="12" Margin="0,0,0,12">
+                <Rectangle.Fill>
+                  <ImageBrush ImageSource="assets/disneyplus.jpg" Stretch="UniformToFill"/>
+                </Rectangle.Fill>
+              </Rectangle>
+              <TextBlock Text="Disney+" FontSize="14" Foreground="{DynamicResource BrushWhite}" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+          <Button x:Name="BtnRaiPlayHome" Grid.Row="1" Grid.Column="2" Style="{StaticResource AppTileButton}" Click="BtnRaiPlayHome_Click" Margin="0,0,15,15">
+            <StackPanel>
+              <Rectangle Width="80" Height="80" RadiusX="12" RadiusY="12" Margin="0,0,0,12">
+                <Rectangle.Fill>
+                  <ImageBrush ImageSource="assets/raiplay.jpg" Stretch="UniformToFill"/>
+                </Rectangle.Fill>
+              </Rectangle>
+              <TextBlock Text="RaiPlay" FontSize="14" Foreground="{DynamicResource BrushWhite}" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+          <Button x:Name="BtnMediasetHome" Grid.Row="1" Grid.Column="3" Style="{StaticResource AppTileButton}" Click="BtnMediasetHome_Click" Margin="0,0,0,15">
+            <StackPanel>
+              <Rectangle Width="80" Height="80" RadiusX="12" RadiusY="12" Margin="0,0,0,12">
+                <Rectangle.Fill>
+                  <ImageBrush ImageSource="assets/infinity mediaset.png" Stretch="UniformToFill"/>
+                </Rectangle.Fill>
+              </Rectangle>
+              <TextBlock Text="Mediaset Infinity" FontSize="14" Foreground="{DynamicResource BrushWhite}" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+          <!-- Row 3 -->
+          <Button x:Name="BtnDiscoveryHome" Grid.Row="2" Grid.Column="0" Style="{StaticResource AppTileButton}" Click="BtnDiscoveryHome_Click" Margin="0,0,15,0">
+            <StackPanel>
+              <Rectangle Width="80" Height="80" RadiusX="12" RadiusY="12" Margin="0,0,0,12">
+                <Rectangle.Fill>
+                  <ImageBrush ImageSource="assets/discovery.jpg" Stretch="UniformToFill"/>
+                </Rectangle.Fill>
+              </Rectangle>
+              <TextBlock Text="Discovery+" FontSize="14" Foreground="{DynamicResource BrushWhite}" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+          <Button x:Name="BtnParamountHome" Grid.Row="2" Grid.Column="1" Style="{StaticResource AppTileButton}" Click="BtnParamountHome_Click" Margin="0,0,15,0">
+            <StackPanel>
+              <Rectangle Width="80" Height="80" RadiusX="12" RadiusY="12" Margin="0,0,0,12">
+                <Rectangle.Fill>
+                  <ImageBrush ImageSource="assets/paramount.jpg" Stretch="UniformToFill"/>
+                </Rectangle.Fill>
+              </Rectangle>
+              <TextBlock Text="Paramount+" FontSize="14" Foreground="{DynamicResource BrushWhite}" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+          <Button x:Name="BtnNowHome" Grid.Row="2" Grid.Column="2" Style="{StaticResource AppTileButton}" Click="BtnNowHome_Click" Margin="0,0,15,0">
+            <StackPanel>
+              <Rectangle Width="80" Height="80" RadiusX="12" RadiusY="12" Margin="0,0,0,12">
+                <Rectangle.Fill>
+                  <ImageBrush ImageSource="assets/nowtv.png" Stretch="UniformToFill"/>
+                </Rectangle.Fill>
+              </Rectangle>
+              <TextBlock Text="NOW TV" FontSize="14" Foreground="{DynamicResource BrushWhite}" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+          <Button x:Name="BtnSkyGoHome" Grid.Row="2" Grid.Column="3" Style="{StaticResource AppTileButton}" Click="BtnSkyGoHome_Click" Margin="0,0,0,0">
+            <StackPanel>
+              <Rectangle Width="80" Height="80" RadiusX="12" RadiusY="12" Margin="0,0,0,12">
+                <Rectangle.Fill>
+                  <ImageBrush ImageSource="assets/skygo.jpg" Stretch="UniformToFill"/>
+                </Rectangle.Fill>
+              </Rectangle>
+              <TextBlock Text="SKY Go" FontSize="14" Foreground="{DynamicResource BrushWhite}" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+          <!-- Row 4 -->
+          <Button x:Name="BtnDAZNHome" Grid.Row="3" Grid.Column="0" Style="{StaticResource AppTileButton}" Click="BtnDAZNHome_Click" Margin="0,0,15,0">
+            <StackPanel>
+              <Rectangle Width="80" Height="80" RadiusX="12" RadiusY="12" Margin="0,0,0,12">
+                <Rectangle.Fill>
+                  <ImageBrush ImageSource="assets/DAzn.png" Stretch="UniformToFill"/>
+                </Rectangle.Fill>
+              </Rectangle>
+              <TextBlock Text="DAZN" FontSize="14" Foreground="{DynamicResource BrushWhite}" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+          <Button x:Name="BtnIPTVPlayerHome" Grid.Row="3" Grid.Column="1" Style="{StaticResource AppTileButton}" Click="BtnIPTVPlayerHome_Click" Margin="0,0,15,0">
+            <StackPanel>
+              <Border CornerRadius="12" Width="80" Height="80" Margin="0,0,0,12" Background="{DynamicResource BrushSkyBlue}">
+                <TextBlock Text="📺" FontSize="40" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <TextBlock Text="IPTV Player" FontSize="14" Foreground="{DynamicResource BrushWhite}" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+          <!-- Netflix (spostato) -->
+          <Button x:Name="BtnNetflixHome" Grid.Row="3" Grid.Column="2" Style="{StaticResource AppTileButton}" Click="BtnNetflixHome_Click" Margin="0,0,15,0">
+            <StackPanel>
+              <Rectangle Width="80" Height="80" RadiusX="12" RadiusY="12" Margin="0,0,0,12">
+                <Rectangle.Fill>
+                  <ImageBrush ImageSource="assets/netflix.png" Stretch="UniformToFill"/>
+                </Rectangle.Fill>
+              </Rectangle>
+              <TextBlock Text="Netflix" FontSize="14" Foreground="{DynamicResource BrushWhite}" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+          <!-- ANDROID APPS - NASCOSTO (logica mantenuta) -->
+          <Button x:Name="BtnAndroidHome" Grid.Row="3" Grid.Column="0" Style="{StaticResource AppTileButton}" Click="BtnAndroidHome_Click" Margin="0,0,15,0" Visibility="Collapsed">
+            <StackPanel>
+              <!-- Icona Android-style -->
+              <Border Width="80" Height="80" CornerRadius="12" Margin="0,0,0,12">
+                <Border.Background>
+                  <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#FF34A853" Offset="0"/>
+                    <GradientStop Color="#FF3DDC84" Offset="1"/>
+                  </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                  <!-- Icona Android -->
+                  <TextBlock Text="🤖" FontSize="48" 
+                            HorizontalAlignment="Center" 
+                            VerticalAlignment="Center"/>
+                  
+                  <!-- Effetto Android -->
+                  <Border Background="#33FFFFFF" CornerRadius="12" Opacity="0.1"/>
+                </Grid>
+              </Border>
+              <TextBlock Text="ANDROID" FontSize="14" FontWeight="SemiBold" Foreground="{DynamicResource BrushWhite}" HorizontalAlignment="Center"/>
+              <TextBlock Text="App Native" FontSize="10" Foreground="#FF34A853" HorizontalAlignment="Center"/>
+            </StackPanel>
+          </Button>
+
+        </Grid>
+
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- FAB Cinema AI (nascosto ma mantenuto per futuro riuso) -->
+    <Button x:Name="BtnCinemaAI" 
+            Grid.Row="1"
+            Grid.Column="1"
+            Width="60" Height="60"
+            HorizontalAlignment="Right" 
+            VerticalAlignment="Bottom"
+            Margin="0,0,30,30"
+            Background="#FF1E88E5"
+            BorderThickness="0"
+            Visibility="Collapsed"
+            Click="BtnCinemaAI_Click"
+            Cursor="Hand"
+            Panel.ZIndex="9999">
+      <Button.Style>
+        <Style TargetType="Button">
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="Button">
+                <Border x:Name="border" 
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="30"
+                        Width="60" Height="60">
+                  <Grid>
+                    <!-- Ombra -->
+                    <Ellipse Fill="#40000000" 
+                             Width="58" Height="58" 
+                             Margin="2,2,0,0"/>
+                    
+                    <!-- Contenuto -->
+                    <ContentPresenter HorizontalAlignment="Center" 
+                                      VerticalAlignment="Center"/>
+                  </Grid>
+                </Border>
+                <ControlTemplate.Triggers>
+                  <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="border" Property="Background" Value="#FF1976D2"/>
+                    <Setter Property="RenderTransform">
+                      <Setter.Value>
+                        <ScaleTransform ScaleX="1.1" ScaleY="1.1"/>
+                      </Setter.Value>
+                    </Setter>
+                  </Trigger>
+                  <Trigger Property="IsPressed" Value="True">
+                    <Setter TargetName="border" Property="Background" Value="#FF1565C0"/>
+                  </Trigger>
+                </ControlTemplate.Triggers>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Style>
+      </Button.Style>
+      
+      <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+        <TextBlock Text="🎬" FontSize="24" 
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Center"
+                   Foreground="White"/>
+      </StackPanel>
+    </Button>
+    </Grid>
+  </Grid>
+</UserControl>
